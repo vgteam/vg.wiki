@@ -18,7 +18,7 @@ Internally, `vg autoindex` has the logic of our best practice indexing pipelines
 
 Most invocations for `vg autoindex` require very little configuration. The primary arguments are the `--workflow`, which indicates which mapper you want to run, and a set of interchange data formats. Files used are within the [`test` directory of vg](https://github.com/vgteam/vg/tree/master/test).
 
-#### Indexing for `vg map`
+### Indexing for `vg map`
 
 ```
 # starting from a FASTA and VCF
@@ -28,7 +28,7 @@ vg autoindex --workflow map --prefix ./output --ref-fasta small/x.fa --vcf small
 vg autoindex --workflow map --prefix ./output --gfa graphs/gfa_with_reference.gfa
 ```
 
-#### Indexing for `vg mpmap` and downstream inference using `rpvg`
+### Indexing for `vg mpmap` and downstream inference using `rpvg`
 
 This invocation creates the indexes required for mapping with `vg mpmap` as well as indexes that are used for transcript inference using [`rpvg`](https://github.com/jonassibbesen/rpvg).
 
@@ -37,7 +37,7 @@ vg autoindex --workflow mpmap --prefix ./output \
     --ref-fasta small/x.fasta --vcf small/x.vcf.gz --tx-gff small/x.gtf
 ```
 
-#### Indexing for `vg giraffe`
+### Indexing for `vg giraffe`
 
 `vg giraffe` is haplotype-based and performs best with phased variants, but indexes can still be constructed with an unphased VCF. 
 
@@ -46,6 +46,15 @@ vg autoindex --workflow mpmap --prefix ./output \
 vg autoindex --workflow sr-giraffe --prefix ./output --ref-fasta small/x.fa --vcf small/x.vcf.gz
 # Long read alignment indexes are slightly different
 vg autoindex --workflow lr-giraffe --prefix ./output --ref-fasta small/x.fa --vcf small/x.vcf.gz
+```
+
+### Indexing for `vg haplotypes`
+
+`vg haplotypes` is our ["haplotype sampling"](https://github.com/vgteam/vg/wiki/Haplotype-Sampling) tool that will produce a personalized pangenome from a larger complex graph. This lets you use reference graphs that can't be indexed for direct read alignment. If you're not using our [all-in-one workflow](https://github.com/vgteam/vg/wiki/Haplotype-Sampling#all-in-one-workflow), you can get the necessary `.hapl` index from a GBZ or GFA with haplotypes.
+
+```
+# Minimal haplotype sampling indexes
+vg autoindex --workflow sampling --prefix ./output --gfa graphs/gfa_with_reference.gfa`
 ```
 
 ## Configuration for computational environment
