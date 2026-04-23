@@ -2,6 +2,6 @@
 
 [[vg Manpage]]
 
-[[File Formats]]
+[[File Types]]
 
 [VG Roadmap](https://github.com/vgteam/vg/wiki/Roadmap)
