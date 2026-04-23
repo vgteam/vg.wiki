@@ -18,6 +18,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Giraffe no longer tries to position-index all haplotypes when showing work. If you need all haplotypes position-indexed for debugging chaining against them, use `--haplotype-positions`.
 * `vg autoindex --gfa` will error if the filename seems gzipped
 * vg CI data is no longer hosted under a user public_html directory
+* `vg autoindex` has a `-w sampling` workflow to make indexes for haplotype sampling
 
 ## Updated Submodules
 
