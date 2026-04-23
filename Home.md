@@ -8,8 +8,10 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 
 ## VG's formats and some basic usage
 
-* [[File Formats]]
+* Formats:
   * [[File Types]]
+  * [[Index types]]
+  * [[Extra details on vg file formats]]
   * [[Graph Alignment Format in vg]] (or [full GAF specification](https://github.com/vgteam/vg/blob/master/doc/static/GAF.md))
 * [[Basic Operations]]
 * [[Working with Long Reads|Mapping long reads with Giraffe]]
@@ -21,7 +23,6 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 ## Graph / index construction
 
 * [[Construction examples]]
-* [[Index types|Index Types]]
 * [[Automatic index construction|Automatic indexing for read mapping and downstream inference]]
 * [[Manual index construction|Index Construction]]
 * [[Building and manipulating GBWTs with vg gbwt|VG GBWT Subcommand]]
