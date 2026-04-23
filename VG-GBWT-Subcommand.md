@@ -1,3 +1,20 @@
+<!-- Reference -->
+
+The `vg gbwt` subcommand can do a lot of things. Some common ones are:
+
+- Create a GBWT from...
+    - ... a [graph & VCF](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand#construction-from-phased-vcf-files)
+    - ... a [GFA](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand#construction-from-gfa-format)
+    - ... a [GBZ](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand#extraction-from-a-gbz-file)
+    - ... a [graph with embedded paths](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand#construction-from-embedded-paths) (e.g. an XG or VG format graph)
+- Edit a GBWT to...
+    - ... [remove a sample](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand#removing-a-sample)
+    - ... [change the reference sample](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand#setting-reference-samples)
+- Create a [GBZ](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand#building-a-useful-gbz)
+- Create an [r-index](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand#r-index-construction-step-6)
+- Extract [metadata](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand#metadata-output-step-7)
+
+
 # Overview
 
 The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexes and GBZ graphs. This wiki page assumes VG **version 1.55.0** or later unless otherwise noted.
@@ -7,7 +24,7 @@ The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexe
 ## File types
 
 * [[GBWT|https://github.com/jltsiren/gbwt]] is an FM-index that can store a large number of similar paths space-efficiently. The default extensions is `.gbwt`.
-* R-index is an optional structure that augments the GBWT for faster `locate()` queries. It is not currently used in the VG toolkit. The default extension is `.ri`.
+* R-index is an optional structure that augments the GBWT for faster `locate()` queries. It is currently used to generate `.hapl` indexes for [haplotype sampling](github.com/vgteam/vg/wiki/Haplotype-Sampling). The default extension is `.ri`.
 * [[GBWTGraph|https://github.com/jltsiren/gbwtgraph]] is a `PathHandleGraph` implementation based of the graph induced by the paths stored in a GBWT index. It provides fast access to node sequences and an option to restrict graph traversals to paths supported by the indexed paths. The default extension is `.gg`, but separate GBWTGraph files are **no longer supported**.
 * [[GBZ|https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md]] is a wrapper for GBWT and GBWTGraph. The file format is more space-efficient than `.gg`. The default extension is `.gbz`.
 * GBWT construction from GFA format may produce a segment-to-node translation table if GFA segments are too long or the segments have string names. The translation is also stored in the GBWTGraph.
