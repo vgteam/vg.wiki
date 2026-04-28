@@ -19,6 +19,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg autoindex --gfa` will error if the filename seems gzipped
 * vg CI data is no longer hosted under a user public_html directory
 * `vg autoindex` has a `-w sampling` workflow to make indexes for haplotype sampling
+* Revised Giraffe chain and alignment scoring. Alignments generated from chains are now no longer scored with the affine gap model used for base-level dynamic programming, but instead are scored with a logged-gap-score, variable-mismatch-penalty model borrowed from minimap2.
+* Calling results from nanopore reads are now better than v1.73.0 again.
 
 ## Updated Submodules
 
