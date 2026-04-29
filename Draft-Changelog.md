@@ -22,6 +22,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Revised Giraffe chain and alignment scoring. Alignments generated from chains are now no longer scored with the affine gap model used for base-level dynamic programming, but instead are scored with a logged-gap-score, variable-mismatch-penalty model borrowed from minimap2.
 * Calling results from nanopore reads are now better than v1.73.0 again.
 * Simplify an internal return value for `align_sequence_between()`.
+* `vg giraffe` will now stop with an error when the minimizers or zipcodes are older than the distance index they were supposedly generated from.
 
 ## Updated Submodules
 
