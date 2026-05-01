@@ -1,37 +1,94 @@
-**N.B.**: This guide won't work for a large whole genomes (like human), but peruse it before heading to [[working-with-a-whole-genome-variation-graph]].
+<!-- !test program bash -eo pipefail -->
 
+<!-- Tutorial -->
 
-            ## Check out all the cool things vg can do!
-            ./bin/vg
+Here's a sampling of a few things you can use `vg` to do. Check out `vg help` for a full list of commands, or see the [manpage](https://github.com/vgteam/vg/wiki/vg-manpage).
 
-            ## see detailed usage instructions for
-            ## any command by typing its name w/ no arguments
-            ./bin/vg construct
-            
-            ## Construct - take a reference genome and a VCF and build a graph
-            ## VCF must be bgzip'ed and tabix-indexed
-            ./bin/vg construct -r reference.fa -v variants.vcf.gz > graph.vg
+These commands use the files in the `vg/test` directory; run from within that directory.
 
-            ## Maybe you want to see what it looks like?
-            ## Better have graphtools installed though.
-            ./bin/vg view -d graph.vg | dot -Tpdf -o graph.pdf
+First, let's [construct](https://github.com/vgteam/vg/wiki/Construction-Examples) a pangenome graph:
 
-            ## Want to map reads? We need two kinds of index first
-            ./bin/vg index -x graph.xg -g graph.gcsa -k 11 graph.vg
+<!-- !test check construct a small graph -->
+```
+# Construct pangenome graph from a multiple sequence alignment
+vg construct --msa small/xy.fa > xy.vg
+# Print out information about the graph
+vg paths --metadata -x xy.vg
+```
 
-            ## Ok, now that we have graph.xg and graph.gcsa we can map some reads.
-            ## for single end reads:
-            ./bin/vg map -x graph.xg -g graph.gcsa -f se_reads.fq > se_reads.gam
+Look, our graph has two paths in it!
 
-            ## For paired-end reads, put your forward reads first and just
-            ## use a second -f for your reverse reads
-            ./bin/vg map -x graph.xg -g graph.gcsa -f pe_reads_1.fq -f pe_reads_2.fq > pe_reads.gam
+```
+#NAME   SENSE   SAMPLE  HAPLOTYPE       LOCUS   PHASE_BLOCK     SUBRANGE
+x       GENERIC NO_SAMPLE_NAME  NO_HAPLOTYPE    x       NO_PHASE_BLOCK  NO_SUBRANGE
+y       GENERIC NO_SAMPLE_NAME  NO_HAPLOTYPE    y       NO_PHASE_BLOCK  NO_SUBRANGE
+```
 
-            ## Want to call some variants in those reads? Try vg genotype.
-            ## First we need to index our new GAM file.
-            ## This will make what looks like a directory,
-            ## named <my_gam>.index/
-            ./bin/vg index -d pe_reads.gam.index -N pe_reads.gam
+We can import graphs from other formats into vg-land too. For example, here we take a GFA and end up with a [fully indexed](https://github.com/vgteam/vg/wiki/Automatic-indexing-for-read-mapping-and-downstream-inference) GBZ.
 
-            ## Now we can genotype our reads. Use -v to get VCF output
-            ./bin/vg genotype -v graph.vg pe_reads.gam.index/ > calls.vcf
+<!-- !test check autoindex a GFA -->
+```
+vg autoindex --workflow sr-giraffe --gfa graphs/cactus-BRCA2.gfa --prefix BRCA2
+```
+
+Now we can [align reads](https://github.com/vgteam/vg/wiki/Mapping-short-reads-with-Giraffe) to that GBZ:
+
+<!-- !test check align to GBZ -->
+```
+vg giraffe --gbz BRCA2.giraffe.gbz --fastq reads/cactus-BRCA2.fastq \
+    --progress --threads 10 > aligned.gam
+```
+
+And print out statistics about those alignments:
+
+<!-- !test check run alignment stats -->
+```
+vg stats -a aligned.gam
+```
+
+Looking good!
+
+```
+Total alignments: 1000
+Total primary: 1000
+Total secondary: 0
+Total aligned: 1000
+Total perfect: 851
+Total gapless (softclips allowed): 1000
+Total paired: 0
+Total properly paired: 0
+Alignment score: mean 109.175, median 110, stdev 2.08432, max 110 (851 reads)
+Mapping quality: mean 59.986, median 60, stdev 0.312736, max 60 (998 reads)
+Insertions: 0 bp in 0 read events
+Deletions: 0 bp in 0 read events
+Substitutions: 165 bp in 165 read events
+Matches: 99835 bp (99.835 bp/alignment)
+Softclips: 0 bp (0% of bases, 0 bp/alignment) in 0 read events
+Total time: 0.0560591 seconds
+Speed: 17838.3 reads/second
+```
+
+Finally, let's compute coverage/depth along the graph:
+
+<!-- !test check coverage -->
+```
+vg pack -x BRCA2.giraffe.gbz --gam aligned.gam --as-table > cov.table
+head cov.table
+```
+
+Some nice info here:
+
+```
+seq.pos node.id node.offset     coverage
+0       1156    0       2
+1       1156    1       2
+2       1156    2       2
+3       1156    3       2
+4       1156    4       2
+5       1156    5       2
+6       1156    6       2
+7       1156    7       2
+8       1156    8       2
+```
+
+This isn't a full list of operations, but hopefully it got you excited about what vg can do. Go forth and explore!
