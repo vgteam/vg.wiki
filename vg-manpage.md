@@ -3,7 +3,7 @@
 
 NAME
 ====
-vg - variation graph tool, vg version v1.73.0 "Ducky".
+vg - variation graph tool, vg version v1.74.0 "Petrie".
 
 
 DESCRIPTION
@@ -117,12 +117,12 @@ usage: vg autoindex [options]
 output:
   -p, --prefix PREFIX    prefix to use for all output [index]
   -w, --workflow NAME    workflow to produce indexes for (may repeat) [map]
-                         {map, mpmap, rpvg, giraffe, sr-giraffe, lr-giraffe}
+                         {map, mpmap, rpvg, sr-giraffe, lr-giraffe, sampling}
 input data:
   -r, --ref-fasta FILE   FASTA file with the reference sequence (may repeat)
   -v, --vcf FILE         VCF file with sequence names matching -r (may repeat)
   -i, --ins-fasta FILE   FASTA file with sequences of INS variants from -v
-  -g, --gfa FILE         GFA file to make a graph from
+  -g, --gfa FILE         GFA file to make a graph from (uncompressed)
   -G, --gbz FILE         GBZ file to make indexes from
   -x, --tx-gff FILE      GTF/GFF file with transcript annotations (may repeat)
   -H, --hap-tx-gff FILE  GTF/GFF file with transcript annotations 
@@ -731,6 +731,7 @@ Step 4: Path cover GBWT construction
 Step 5: GBWTGraph construction (requires an input graph and one input GBWT):
   -g, --graph-name FILE   build GBZ graph and store it in FILE
                           (makes -o unnecessary)
+      --gbz-v1            write GBZ version 1
 
 Step 6: R-index construction (one input GBWT):
   -r, --r-index FILE      build an r-index and store it in FILE
@@ -782,13 +783,20 @@ input options:
                                 for paired-end alignment
       --comments-as-tags        treat comments in name lines as SAM-style tags
                                 and annotate alignments with them
+      --index-basename STR      name prefix for autodetected and generated
+                                graph/index files (default: from graph and
+                                sample)
 haplotype sampling:
+      --haplotype-sampling      use per-sample personalized graph (will be
+                                built if not found)
       --haplotype-name FILE     sample from haplotype information in FILE
-      --kff-name FILE           sample according to kmer counts in FILE
-      --index-basename STR      name prefix for generated graph/index files
-                                (default: from graph name)
+                                (implies --haplotype-sampling)
+      --kff-name FILE           sample according to kmer counts in FILE (implies
+                                --haplotype-sampling)
       --set-reference STR       include this sample as a reference
                                 in the personalized graph (may repeat)
+      --num-haplotypes N        haplotypes candidates to sample (default: 32)
+      --no-diploid-sampling     turn off downsampling candidates to best diploid
 alternate graphs:
   -x, --xg-name FILE            map to this graph (if no -Z / -g),
                                 or use this graph for HTSLib output
@@ -1327,11 +1335,10 @@ usage: vg paths [options]
 input:
   -x, --xg FILE             use the paths and haplotypes in this graph FILE
                             Supports GBZ haplotypes. (also accepts -v, --vg)
-  -g, --gbwt FILE           use the threads in the GBWT index in FILE
-                            (graph also required for most output options;
-                            -g takes priority over -x)
+  -g, --gbwt FILE           use the threads in the GBWT index in FILE instead 
+                            of graph paths (graph also required for most output 
+                            options)
 output graph (.vg format):
-  -V, --extract-vg          output a path-only graph covering the selected paths
   -d, --drop-paths          output a graph with the selected paths removed
   -r, --retain-paths        output a graph with only the selected paths retained
   -n, --normalize-paths     output a graph where equivalent paths in a site are
@@ -1357,20 +1364,20 @@ path selection:
   -R, --reference-paths     select reference paths
   -H, --haplotype-paths     select haplotype paths
       --exclude-sample STR  exclude paths belonging to this sample
-augmented reference computation:
-  -u, --compute-augref      compute augmented reference path cover
+graph reference computation:
+  -u, --compute-gref        compute graph reference path cover
                             (use -Q to select reference paths)
-  -l, --min-augref-len N    minimum augref fragment length [50]
-  -N, --augref-sample STR   create augref paths under a new sample
+  -l, --min-gref-len N      minimum gref fragment length [50]
+  -N, --gref-sample STR     create gref paths under a new sample
                             (copies base paths to new sample,
-                            then adds augref paths).
+                            then adds gref paths).
                             if unspecified, paths get added to target sample.
-      --augref-segs FILE    write augref segment table to FILE
-      --verbose             print augref progress and coverage summary
+      --gref-segs FILE      write gref segment table to FILE
 configuration:
   -o, --overlay             apply a ReferencePathOverlayHelper to the graph
   -t, --threads N           number of threads to use [all available]
-                            applies to -n (snarl finding) and -u (augref)
+                            applies to -n (snarl finding) and -u (gref)
+      --progress, --verbose print progress and gref coverage summary
 
 ```
 
@@ -1602,6 +1609,7 @@ options:
   -b, --bam-output          write BAM instead of GAM to stdout
   -s, --sam-output          write SAM instead of GAM to stdout
   -u, --supplementary       divide into supplementary alignments as necessary
+  -B, --left-align          attempt to left-align indels
   -l, --subpath-local       let the multipath mapping surjection produce local
                             (rather than global) alignments
   -T, --max-tail-len N      only align up to N bases of read tails [10000]
