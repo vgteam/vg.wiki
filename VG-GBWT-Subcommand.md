@@ -5,7 +5,7 @@ The `vg gbwt` subcommand can do a lot of things. Some common ones are:
 - Create a GBWT from...
     - ... a [graph & VCF](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand#construction-from-phased-vcf-files)
     - ... a [GFA](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand#construction-from-gfa-format)
-    - ... a [GBZ](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand#extraction-from-a-gbz-file)
+    - ... a [GBZ](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand#extracting-gbwt-from-a-gbz-file--manipulating-gbz-graphs)
     - ... a [graph with embedded paths](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand#construction-from-embedded-paths) (e.g. an XG or VG format graph)
 - Edit a GBWT to...
     - ... [remove a sample](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand#removing-a-sample)
