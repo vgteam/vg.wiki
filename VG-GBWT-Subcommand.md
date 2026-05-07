@@ -478,7 +478,7 @@ Starting from **version 1.71.0**, newly constructed GBZ graphs will have [stable
 vg gbwt -g graph.gbz --set-pggname -Z graph.gbz
 ```
 
-When GBZ construction creates a subgraph of an existing graph, and the supergraph has a stable name set, the relationship will be stored in the subgraph. Starting from **version 1.75.0**, it is possible to mark such subgraph relationships manually.
+When GBZ construction creates a subgraph of an existing graph, and the supergraph has a stable name set, the relationship will be stored in the subgraph. Starting from **version 1.75.0**, it is possible to mark such subgraph relationships manually with option `--subgraph-of`.
 
 **Example:**
 ```
