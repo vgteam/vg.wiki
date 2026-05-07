@@ -195,7 +195,7 @@ Each GBWT path must have a unique name based on the metadata fields. If the frag
 
 GBWT construction from GFA starts by partitioning the graph into weakly connected components. The components are sorted by minimum node ids. Large components become separate jobs, while consecutive small components are combined into larger jobs. The jobs are started from the largest to the smallest (by the number of nodes), and the resulting GBWTs are automatically merged in the original order using the fast algorithm (see step 2).
 
-## Extraction from a GBZ file
+## Extracting GBWT from a GBZ file / manipulating GBZ graphs
 
 **Example:**
 ```
@@ -206,14 +206,6 @@ vg gbwt -o graph.gbwt -Z graph.gbz
 The GBWT index in a GBZ file can be extracted with option `-Z` / `--gbz-input`. This construction option requires one input arg. See step 5 for extracting the GBWTGraph as well.
 
 The segment to node translation table can also be extracted with option `--translation FILE`.
-
-Starting from **version 1.71.0**, newly constructed GBZ graphs will have [stable graph names](https://github.com/jltsiren/pggname). This information will propagate to (some) other file types, and some vg subcommands use it for determining if the input files are compatible. Option `--set-pggname` can be used for computing the name for an existing graph.
-
-**Example:**
-```
-# Compute the stable graph name for an existing GBZ graph.
-vg gbwt -g graph.gbz --set-pggname -Z graph.gbz
-```
 
 ## Construction from embedded paths
 
@@ -474,6 +466,27 @@ vg gbwt -x x.vg -E -o x.paths.gbwt
 vg gbwt -m x.gbwt x.paths.gbwt -o x.combined.gbwt
 # Produce a GBZ which contains both haplotypes *and* the original graph's embedded paths.
 vg gbwt -x x.vg x.combined.gbwt --gbz-format -g x.gbz
+```
+
+### Stable graph names (pggname)
+
+Starting from **version 1.71.0**, newly constructed GBZ graphs will have [stable graph names](https://github.com/jltsiren/pggname). This information will propagate to (some) other file types, and some vg subcommands use it for determining if the input files are compatible. Option `--set-pggname` can be used for computing the name for an existing graph.
+
+**Example:**
+```
+# Compute the stable graph name for an existing GBZ graph.
+vg gbwt -g graph.gbz --set-pggname -Z graph.gbz
+```
+
+When GBZ construction creates a subgraph of an existing graph, and the supergraph has a stable name set, the relationship will be stored in the subgraph. Starting from **version 1.75.0**, it is possible to mark such subgraph relationships manually.
+
+**Example:**
+```
+# Set pggname in the supergraph, if necessary
+vg gbwt --set-pggname -Z supergraph-input.gbz -g supergraph-output.gbz
+
+#Set pggname and a subgraph relationship in the subgraph
+vg gbwt --subgraph-of supergraph-output.gbz  -Z subgraph-input.gbz -g subgraph-output.gbz
 ```
 
 ### GBZ versions
