@@ -1,6 +1,10 @@
-This wiki describes how to use `vg rna` and related tools for transcriptomic analyses. 
+<!-- Reference -->
 
-**The full-name options in `vg rna` (e.g. `--transcripts`) do not work in vg v1.49.0 and older. For these versions please use instead the corresponding single letter options in `vg rna` (e.g. `-n`).**
+This wiki describes how to use `vg rna` and related tools for transcriptomic analyses.
+
+- [Spliced pangenome graphs](https://github.com/vgteam/vg/wiki/Transcriptomic-analyses/_edit#spliced-pangenome-graphs)
+- [Pantranscriptomes](https://github.com/vgteam/vg/wiki/Transcriptomic-analyses/_edit#pantranscriptomes)
+- [Downstream analysis](https://github.com/vgteam/vg/wiki/Transcriptomic-analyses/_edit#downstream-analyses)
 
 ## Spliced pangenome graphs
 
@@ -52,15 +56,15 @@ vg rna -p --threads <threads> --transcripts annotation.[gtf|gff3] --use-hap-ref 
 
 #### Construction options
 
-**Graph format:** `vg rna` supports any of the handle graph implementations and will use the same format for the graph output as the input (except for GBZ). It is, however, recommended that the PackedGraph format is used as it strikes a good balance between memory usage and graph edit speed. A graph can be converted to the PackedGraph format using `vg convert -p`. If the graph and haplotype input is in GBZ format use `--gbz-format`. When using GBZ the output graph will be in PackedGraph format.
+- **Graph format:** `vg rna` supports any of the handle graph implementations and will use the same format for the graph output as the input (except for GBZ). It is, however, recommended that the PackedGraph format is used as it strikes a good balance between memory usage and graph edit speed. A graph can be converted to the PackedGraph format using `vg convert -p`. If the graph and haplotype input is in GBZ format use `--gbz-format`. When using GBZ the output graph will be in PackedGraph format.
 
-**Transcript annotation:** `vg rna` supports both the GTF and GFF3 transcript annotation format. By default only lines with the *exon* feature (column 4) will be parsed. This can be changed using `--feature-type`. The attribute tag (column 9) that will be used as the transcript id/name can be changed using `--transcript-tag` (default: *transcript_id*).
+- **Transcript annotation:** `vg rna` supports both the GTF and GFF3 transcript annotation format. By default only lines with the *exon* feature (column 4) will be parsed. This can be changed using `--feature-type`. The attribute tag (column 9) that will be used as the transcript id/name can be changed using `--transcript-tag` (default: *transcript_id*).
 
-**Intron database:** Besides transcripts, a database of introns can also be added as splice-junctions to a graph. This can be done using `--introns`. The input format is BED with the start and end being the intron boundaries. If no strand (column 6) is given it will default to +.
+- **Intron database:** Besides transcripts, a database of introns can also be added as splice-junctions to a graph. This can be done using `--introns`. The input format is BED with the start and end being the intron boundaries. If no strand (column 6) is given it will default to +.
 
-**Transcript paths:** Reference transcript paths can be added as embedded paths to the graph using `--add-ref-paths`. Reference transcript paths are transcripts that follow the reference paths defined in the annotation (column 1). 
+- **Transcript paths:** Reference transcript paths can be added as embedded paths to the graph using `--add-ref-paths`. Reference transcript paths are transcripts that follow the reference paths defined in the annotation (column 1). 
 
-**Splicing graph:** By default `vg rna` will construct a spliced pangenome graph that includes the intergenic and intronic regions. If only the exonic regions (splicing graph) are of interest use `--remove-non-gene`. Note that all existing embedded paths will be deleted (including the reference). It is therefore recommended that reference transcript paths are added to the graph using `--add-ref-paths` (see above). 
+- **Splicing graph:** By default `vg rna` will construct a spliced pangenome graph that includes the intergenic and intronic regions. If only the exonic regions (splicing graph) are of interest use `--remove-non-gene`. Note that all existing embedded paths will be deleted (including the reference). It is therefore recommended that reference transcript paths are added to the graph using `--add-ref-paths` (see above). 
 
 ## Pantranscriptomes
 
@@ -102,13 +106,13 @@ vg rna -p --threads <threads> --transcripts annotation.[gtf|gff3] --use-hap-ref 
 
 #### Construction options
 
-**Projection:** `vg rna` supports both haplotypes that are stored in a GBWT index and haplotypes that are embedded as paths in the graph. To project (lift-over) transcripts onto all paths embedded in the graph use `--proj-embed-paths`.  
+- **Projection:** `vg rna` supports both haplotypes that are stored in a GBWT index and haplotypes that are embedded as paths in the graph. To project (lift-over) transcripts onto all paths embedded in the graph use `--proj-embed-paths`.  
 
-**Collapsing:** By default `vg rna` will collapse identical haplotype-specific versions of the same transcript into a single transcript path. This can be changed using `--path-collapse`, which can take three different values: "no" disables collapsing (keep all versions), "haplotype" is the default and "all" enables collapsing across both different transcripts and haplotypes (compares all-against-all). 
+- **Collapsing:** By default `vg rna` will collapse identical haplotype-specific versions of the same transcript into a single transcript path. This can be changed using `--path-collapse`, which can take three different values: "no" disables collapsing (keep all versions), "haplotype" is the default and "all" enables collapsing across both different transcripts and haplotypes (compares all-against-all). 
 
-**Transcript paths:** Projected haplotype-specific transcript paths can be added as embedded paths to the spliced pangenome graph using `--add-hap-paths`. This is generally not recommended for really large path sets.
+- **Transcript paths:** Projected haplotype-specific transcript paths can be added as embedded paths to the spliced pangenome graph using `--add-hap-paths`. This is generally not recommended for really large path sets.
 
-**Pantranscriptome:** A bidirectional pantranscriptome GBWT index, storing each transcript path in both directions, can be created using `--gbwt-bidirectional`. This can make downstream analyses using rpvg (see *Downstream analyses* section) more efficient if the reads are not strand-specific. By default `vg rna` will output both reference and projected transcript paths as part of the pantranscriptome. Reference transcript paths can be excluded using `--out-exclude-ref`.
+- **Pantranscriptome:** A bidirectional pantranscriptome GBWT index, storing each transcript path in both directions, can be created using `--gbwt-bidirectional`. This can make downstream analyses using rpvg (see *Downstream analyses* section) more efficient if the reads are not strand-specific. By default `vg rna` will output both reference and projected transcript paths as part of the pantranscriptome. Reference transcript paths can be excluded using `--out-exclude-ref`.
 
 ## Downstream analyses
 
@@ -116,7 +120,7 @@ All of the standard tools in the vg toolkit also work on spliced pangenome graph
 
 ### RNA-seq mapping
 
-To map RNA-seq reads to a spliced pangenome graph we recommend using `vg mpmap` as it has been specifically optimized for RNA-seq data. More information on how to run `vg mpmap` with RNA-seq data can be found in the [Multipath alignments and vg mpmap](https://github.com/vgteam/vg/wiki/Multipath-alignments-and-vg-mpmap) wiki.
+To map RNA-seq reads to a spliced pangenome graph we recommend using `vg mpmap` as it has been specifically optimized for RNA-seq data. More information on how to run `vg mpmap` with RNA-seq data can be found in the [Multipath alignments and vg mpmap](https://github.com/vgteam/vg/wiki/Multipath-alignments-and-vg-mpmap) wiki. However, `vg mpmap` can only work with short reads; `vg giraffe` will align long reads but has no dedicated RNA handling. See [[Long‐read RNA‐seq with pre‐existing pangenome]].
 
 ### Transcript quantification 
 
