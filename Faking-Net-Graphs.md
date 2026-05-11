@@ -1,10 +1,12 @@
+<!-- How-to guide -->
+
 ## Explanation
 
 If you have a `SnarlDistanceIndex` or another `SnarlDecomposition` implementation, it will present you with a "net graph". For each snarl, the snarl's **net graph** is the graph that connects the child chains of the snarl and the insides of the snarl's bounding nodes.
 
 If you don't actually have a `SnarlDecomposition` (for example, if you are trying to build one), you might need to fake the net graph yourself. You can do this as long as you know:
 * The bounding node IDs and orientations for the snarl
-* The start end end node IDs and orientations along each chain in the snarl
+* The start aend end node IDs and orientations along each chain in the snarl
 * The backing `HandleGraph` that the snarl is in.
 
 If you also have child nodes in your snarl directly, which aren't wrapped in 0-snarl, single node chains like the `SnarlDecomposition` presents, then you need to know about them too.
