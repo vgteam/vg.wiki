@@ -5,7 +5,7 @@
 
 Many users will not need to construct their own graphs and will instead be using a publicly-released reference, such as from the [HRPC](https://humanpangenome.org/data/). However, if you wish to construct your own graphs, this page will walk you through the process.
 
-You'll need to [install `vg`](https://github.com/vgteam/vg?tab=readme-ov-file#installation) first and have it on your PATH. This page will walk you through indexing an example graph using files in `test/wiki-data/mock-hs37d5/data`. If you want to substitute in your own data, then make sure it has the same shape as the test data ([README](https://github.com/vgteam/vg/blob/master/test/wiki-data/README.md)). All chromosomes have `chr<#/X/Y/MT>.vcf.gz` and associated `.tbi` indexes, along with files `hs37d5.fa`, `hs37d5.fa.fai`, and `sim.fq`.
+You'll need to [install `vg`](https://github.com/vgteam/vg?tab=readme-ov-file#installation) first and have it on your PATH. This page indexes an example graph using files in `test/wiki-data/mock-hs37d5/data`. If you want to substitute in your own data, then make sure it has the same shape as the test data ([README](https://github.com/vgteam/vg/blob/master/test/wiki-data/README.md)). All chromosomes have `chr<#/X/Y/MT>.vcf.gz` and associated `.tbi` indexes, along with files `hs37d5.fa`, `hs37d5.fa.fai`, and `sim.fq`.
 
 If actually working with whole-genome data set `${LARGE_DISK_TMP}` to a temporary directory with at least 1.5 TB space.
 
@@ -97,6 +97,8 @@ echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 ```
 
 ## GBWT construction
+
+A [GBWT index](https://github.com/vgteam/vg/wiki/Index-Types#gbwt) will store paths in the graph. These steps will get you one that stores alt paths (note the `-L`/`--xg-alts` option in `vg index`; if you don't need that, then you can just use the XG from the previous step.
 
 ```
 #!/bin/bash
