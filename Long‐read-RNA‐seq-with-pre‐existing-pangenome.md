@@ -1,4 +1,7 @@
 <!-- !test program bash -eo pipefail -->
+
+<!-- Tutorial -->
+
 This tutorial by @faithokamoto supplements ["Transcriptomic analyses"](https://github.com/vgteam/vg/wiki/Transcriptomic-analyses) by providing complete steps for long-read RNA-seq (e.g. [Kinnex](https://www.pacb.com/technology/kinnex/)) quantification with a pan-transcriptome made from a `.gbz` pangenome.
 
 All example files here are assumed to be in the working directory. Input files provided by the user are called `graph.gbz`, `annotations.ref.gff3`, and `reads.fastq`.
