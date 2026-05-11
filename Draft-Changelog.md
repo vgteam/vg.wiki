@@ -8,6 +8,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 * Added a little test file of reads for new Quickstart page
 * `vg gbwt` option `--subgraph-of` for marking a GBZ graph a subgraph of another.
+* Fixed a bug with minimizer indexing that impacted recombination-aware mapping with Giraffe
 
 ## Updated Submodules
 
