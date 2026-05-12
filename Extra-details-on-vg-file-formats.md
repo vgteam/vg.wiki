@@ -50,12 +50,28 @@ The backing structures of the `vgt::VG` format are [Protobuf](https://developers
 This format is the actual graph object, just stored in a file. We use the graph for things like `vg view`, and we can modify it with `vg mod`. We often operate on graph indices though for the sake of efficiency.
 
 ### `.xg` (XG lightweight graph / path index)
-[XG](https://github.com/vgteam/xg.git) can be thought of as a succinct (i.e. lightweight or low-memory) representation of the graph it indexes. The xg index contains the paths of the graph and the nodes and edges, though not their sequences; the structure of the graph is conserved but the actual sequence is removed.
+[XG](https://github.com/vgteam/xg.git) can be thought of as a immutable but succinct (i.e. lightweight or low-memory) representation of the graph it indexes. The xg index contains the paths of the graph and the nodes and edges, though not their sequences; the structure of the graph is conserved but the actual sequence is removed.
 
-XG uses succinct data structures to accomplish this, and the translation between the graph and these structures is a bit complicated so we'll leave its description to elsewhere in the wiki. However, the basic idea is this - you can perform queries like getting the distance between two nodes, or get adjacent nodes, or find the in degree of a node, all using just the xg index of a graph. You'll use the xg index for mapping reads but also for a variety of functions that leverage its speed compared to operating on the raw graph.
+The basic idea you can perform queries like getting the distance between two nodes, or get adjacent nodes, or find the in degree of a node, all using just the xg index of a graph. It is typically used in **mappers** and other applications that do not modify the graph. Multiple graphs can be combined into a single XG index with `vg index -x`. By default, the variants (alt paths) created with `vg construct -a` are not stored as paths in the XG index. They can be included with option `-L`. A single graph can be converted into XG format with `vg convert -x`. 
+
+### `.gbz` (GBWTGraph / GBZ)
+
+GBWTGraph is an immutable graph induced by the paths stored in an GBWT index. It uses the GBWT for graph topology and stores the sequences in the graph itself. Nodes and edges of the original graph not used on any GBWT path are not included in the GBWTGraph. Because any changes to the GBWT index make the GBWTGraph invalid, **standalone GBWTGraph files are no longer supported**.
+
+GBZ is a wrapper that stores a GBWT index and the corresponding GBWTGraph. While the GBWTGraph file format corresponds closely to the in-memory representation of the data, GBZ compresses the sequences and is much more space-efficient. GBZs can be built with `vg gbwt -g` (step 5 of the [`vg gbwt` pipeline](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand)).
+
+A GBWTGraph often contains many haplotypes. Since the introduction of path senses in version 1.41.0, `vg convert` will include the haplotypes when converting a GBWTGraph / GBZ graph to other graph types. This can make the resulting graph excessively large. To avoid including the haplotypes, use `vg convert` with option `-H` / `--drop-haplotypes`.
 
 ### `.gcsa` (GCSA generalized compressed suffix array index)
-The GCSA/GCSA2 index is equivalent to the `.sa` file produced by `bwa index`. This contains a suffix array which allows quick lookup of where specific sequences are in the graph. This allows us to map reads against the graph, and this is where you'll see the GCSA index come up.
+The GCSA/GCSA2 index is equivalent to the `.sa` file produced by `bwa index`. This contains an FM-index of a pruned de Bruijn graph that approximates the original graph which allows quick lookup of where specific sequences are. This allows us to map reads against the graph (`vg map` and `vg mpmap`), and this is where you'll see the GCSA index come up. Queries up to a certain length (typically 256 bp) map perfectly to the original graph (or its subgraph if the graph was complex and had to be pruned). Longer queries may yield false positives. In most applications, **GCSA also needs the LCP array** (`.gcsa.lcp`) for additional functionality. A GCSA index can be built with `vg index -g`. The inputs are typically pruned single-chromosome graphs.
+
+### `.gbwt` (GBWT)
+
+The GBWT is an FM-index that stores similar paths space-efficiently. In most applications, it is used for storing (real or artificial) **haplotypes**. A GBWT index may also contain metadata with structured (sample, contig, haplotype, fragment) names for each path. Paths with sample name `_gbwt_ref` are often interpreted as generic paths.
+
+Steps 1-2 of the [`vg gbwt` pipeline](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand) build a GBWT index from several input types, including phased VCF (`-v`), GFA (`-G`), GBZ (`-Z`), embedded paths in a graph (`-E`), and GAM/GAF (`-A` / `-A --gam-format`).
+
+**Note:** Older materials may refer to the paths stored in a GBWT index as threads, which can easily be confused with computational threads. This separation between full paths and lightweight threads existed, because GBWT paths have more limited functionality and often cannot be used in places that expect a proper path. This distinction has been obsolete since the introduction of the [[Path Metadata Model]].
 
 ### `.gam` (Graph Alignment / Map, `vg`'s BAM)
 GAM is `vg`'s BAM equivalent, providing the relevant information to determine where a sequence (e.g. a read) mapped in the graph. It supports paired end reads by interleaving them in the GAM. It is again usually in binary (and compressed) form, but a quick `vg view` will expose what it looks like. In binary format, the type tag string is `GAM`, but it contains `Alignment` Protobuf objects. A GAM from `vg giraffe` will have an embedded JSON blob of aligner parameters in it, so when reading a GAM manually it is important to look for the `GAM` type tag!
@@ -76,8 +92,21 @@ GAF is a text-based sequence-to-graph alignment format with tab-separated fields
 ### `.dot` (DOT format for graphtools viz)
 DOT is a standard format used by graphtools, a package for graph visualization designed by AT&T labs a long, long time ago. It's kind of human readable, but it's best used as an intermediate between vg and a PDF or SVG file.
 
+### `.dist` (Distance index)
 
-### GFA (Graph Fragment / Assembly format)
+A distance index stores a hierarchical snarl decomposition of the graph and uses it for computing shortest distances between positions in the graph. The index is built with `vg index -j`. For space/time efficiency when building this index, you can choose to omit storing distances within large snarls (`--snarl-limit X`) or within any nested snarls at all (`--no-nested-distances`). However, these should be avoided for mapping. 
+
+### `.zipcodes` (Zipcodes file)
+
+A zipcodes file stores "zipcode" information for seed kmers in the graph, when that information is too long to embed directly in the minimizer index (see below). The zipcodes file is built with `vg minimizer` at the same time as the minimizer index, by using the `-z`/`--zipcode-name` option. We use different seed k/w values for short or long reads, so these indexes will typically be named `.shortread.zipcodes` or `.longread.zipcodes`.
+
+### `.withzip.min` (Minimizer index)
+
+A minimizer index stores a subset of kmers from the haplotypes and the corresponding graph positions in a hash table. The positions must be annotated with distance information for faster distance index queries. Minimizer indexes are built with `vg minimizer`. The construction requires a GBZ graph.
+
+The `.withzip` part indicates that the minimizer index has embedded zipcode information and is paired with a zipcodes file (see above).
+
+### `.gfa` (Graph Fragment / Assembly format)
 [GFA](https://github.com/GFA-spec/GFA-spec) is a format that's designed to allow data interchange between programs which operate on sequence graphs. These might include assemblers; pangenomics programs like vg; toolkits for manipulating the format like RGFA, gfatools and gfakluge; or visualization programs like Bandage. By allowing interoperability between these different programs GFA enables some really cool workflows - imagine performing a *de novo* assembly, outputting it as a graph in GFA, then using `vg` to map reads against it before visualizing with Bandage. GFA is a big step toward building an entire community and ecosystem of graph-based tools.
 
 GFA is sort of human readable; check out the docs for a proper schema description.
@@ -97,3 +126,23 @@ Another convention is support for a PanSN-style format for `P` line path names. 
 ### `vectorize` output (vectors and vowpal_wabbit formats for input to machine learning algorithms)
 There is a lot of information contained in reads mapped to a graph. We can use mappings to a graph as the basis
 for machine learning algorithms using `vg vectorize`. In essence, a mapping to the graph describes some information about the genotype of a sample. We can associate specific mappings (e.g. a causal SNP) with class labels (e.g. phenotypes) and train learning algorithms to recognize reads supporting specific labels based on their mappings.
+
+## Workflows
+
+Most users should produce their index files by using the streamlined [`vg autoindex` command](https://github.com/vgteam/vg/wiki/Automatic-indexing-for-read-mapping-and-downstream-inference).
+
+### `vg map` and `vg mpmap`
+
+The `vg map` and `vg mpmap` workflows require a graph (usually XG index) and a GCSA index with the LCP array. They may also uses a GBWT index with haplotypes for (potentially) more accurate alignment scores.
+
+### `vg giraffe`
+
+Giraffe requires the following indexes:
+
+* A GBZ graph containing:
+  * GBWT index with haplotypes. The GBWT should be augmented with artificial haplotypes for decoys etc (`vg gbwt -a`). If the number of haplotypes is large (hundreds or more), it is usually better to downsample them (`vg gbwt -l`; also augments the result).
+  * The corresponding GBWTGraph.
+* A distance index.
+* A minimizer index annotated with information from the distance index.
+
+Note that the zipcode/minimizer indexes area different for the short read and long read modes due to different values of `k`. The long-read indexes will be named `.longread.zipcodes` and `.longread.withzip.min`, with short read ones named similarly.
