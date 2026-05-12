@@ -48,23 +48,6 @@ vg construct -r reference.fa -v variants.vcf.gz > graph.vg
 
 The `reference.fa` file also needs an index, `reference.fa.fai`, but that file will be created by `vg construct` if it is not already present.
 
-### Detour: Using `vg msga` instead of `vg construct`
-
-If you don't have a reference genome but do have some polished long reads, you could try a progressive assembly using `vg msga`.
-
-```
-vg msga -f polished_contigs.fa > graph.vg
-```
-
-We'll save the [details of `msga` for another wiki page](https://github.com/vgteam/vg/wiki/Long-read-assemblies-using-vg-msga), but in short we can imagine it doing the following steps:
-
-1. Make a 'flat' graph of the first read.
-2. Align the second read to this graph.
-3. Incorporate new paths introduced by the second read into the graph.
-4. Reindex the graph and continue the process with reads 3, 4, 5...N.
-
-We've now seen how to create graphs, both flat ones and those containing reference variation. Now we'll talk about indexing, an essential step if we want to map reads.
-
 ## Index your graph
 Indexing a graph is directly analogous to indexing a linear reference with `bwa index`; we need to create ways to efficiently look up entities in the graph if we want to map reads.
 
