@@ -10,7 +10,6 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 
 * Formats:
   * [[File Types]]
-  * [[Index types]]
   * [[Extra details on vg file formats]]
   * [[Graph Alignment Format in vg]] (or [full GAF specification](https://github.com/vgteam/vg/blob/master/doc/static/GAF.md))
   * [[Multipath alignments and the GAMP format]]
