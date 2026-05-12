@@ -1,15 +1,30 @@
-# General
-
 This page gives an overview of manual index construction for graphs based on VCF files. It assumes VG **version 1.34.0** or later, unless mentioned otherwise. 
 
 Many users may want to consider [[automatic indexing|Automatic indexing for read mapping and downstream inference]] with `vg autoindex` as an alternative to `vg index`. `vg autoindex` provides a simplified interface based on the downstream mapping tool you want to run rather than the index you want to create. Internally, `vg autoindex` uses the best practices developed in the VG team's own work.
 
 See also:
 
-* [[Index types|Index Types]].
 * [[Example scripts|Construction Examples]] for building the indexes for a 1000GP graph.
 * [[vg gbwt|VG GBWT Subcommand]] pipeline.
 * [[Indexing huge datasets|Indexing Huge Datasets]] (e.g. tens of thousands of human samples).
+
+## Workflows
+
+### `vg map` and `vg mpmap`
+
+The `vg map` and `vg mpmap` workflows require a graph (usually XG index) and a GCSA index with the LCP array. They may also uses a GBWT index with haplotypes for (potentially) more accurate alignment scores.
+
+### `vg giraffe`
+
+Giraffe requires the following indexes:
+
+* A GBZ graph containing:
+  * GBWT index with haplotypes. The GBWT should be augmented with artificial haplotypes for decoys etc (`vg gbwt -a`). If the number of haplotypes is large (hundreds or more), it is usually better to downsample them (`vg gbwt -l`; also augments the result).
+  * The corresponding GBWTGraph.
+* A distance index.
+* A minimizer index annotated with information from the distance index.
+
+Note that the zipcode/minimizer indexes area different for the short read and long read modes due to different values of `k`. The long-read indexes will be named `.longread.zipcodes` and `.longread.withzip.min`, with short read ones named similarly.
 
 ## Multithreading
 
