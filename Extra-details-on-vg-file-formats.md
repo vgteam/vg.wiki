@@ -4,6 +4,28 @@ vg has a variety of formats, some unique to the world of graphs and others direc
 
 **If you are looking for a more comprehensive list of different file types, see [[File Types]].**
 
+- [General file format notes](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#general-file-format-notes)
+    - [A note on Protobuf quirks](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#a-note-on-protobuf-quirks)
+    - [vg's Protobuf framing format](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#vgs-protobuf-framing-format)
+    - [Special graphs terminology](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#special-graphs-terminology)
+- [Alignments](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#alignments)
+    - [`.gaf` (Graph Alignment Format)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gaf-graph-alignment-format)
+    - [`.gam` (Graph Alignment / Map, `vg`'s BAM)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gam-graph-alignment--map-vgs-bam)
+    - [`.gam.index` (An on-disk index for GAM)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gamindex-an-on-disk-index-for-gam)
+- [Indexes](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#indexes)
+    - [`.gcsa` (GCSA generalized compressed suffix array index)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gcsa-gcsa-generalized-compressed-suffix-array-index)
+    - [`.dist` (Distance index)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#dist-distance-index)
+    - [`.gbwt` (GBWT)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gbwt-gbwt)
+    - [`.withzip.min` (Minimizer index)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#withzipmin-minimizer-index)
+    - [`.zipcodes` (Zipcodes file)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#zipcodes-zipcodes-file)
+- [Graphs](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#graphs)
+    - [`.gbz` (GBWTGraph / GBZ)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gbz-gbwtgraph--gbz)
+    - [`.gfa` (Graph Fragment / Assembly format)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gfa-graph-fragment--assembly-format)
+    - [`.vg` or `.pg` (HashGraph, PackedGraph, or Protobuf graph format)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#vg-or-pg-hashgraph-packedgraph-or-protobuf-graph-format)
+    - [`.xg` (XG lightweight graph / path index)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#xg-xg-lightweight-graph--path-index)
+- [`.dot` (DOT format for graphtools viz)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#dot-dot-format-for-graphtools-viz)
+- [`vectorize` output (vectors and vowpal_wabbit formats for input to machine learning algorithms)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#vectorize-output-vectors-and-vowpal_wabbit-formats-for-input-to-machine-learning-algorithms)
+
 ## General file format notes
 
 ### A note on Protobuf quirks
@@ -99,6 +121,18 @@ A GBWTGraph often contains many haplotypes. Since the introduction of path sense
 #### `.gfa` (Graph Fragment / Assembly format)
 [GFA](https://github.com/GFA-spec/GFA-spec) is a format that's designed to allow data interchange between programs which operate on sequence graphs. These might include assemblers; pangenomics programs like vg; toolkits for manipulating the format like RGFA, gfatools and gfakluge; or visualization programs like Bandage. By allowing interoperability between these different programs GFA enables some really cool workflows - imagine performing a *de novo* assembly, outputting it as a graph in GFA, then using `vg` to map reads against it before visualizing with Bandage. GFA is a big step toward building an entire community and ecosystem of graph-based tools.
 
+##### vg extensions to GFA
+
+The vg tool can understand plain GFA and rGFA. It also supports some conventions not specified in the GFA standard.
+
+One of these is an `RS` tag on the GFA header, which vg interprets as a space-separated list of "reference samples". GFA paths and walks associated with these samples will be interpreted by `vg` as reference-sense paths, and will, for example, be used as default targets for "surjection" to output aligned reads in linear-reference formats. For example, a GFA header of:
+```
+H	VN:Z:1.1	RS:Z:GRCh37 GRCh38
+```
+would specify that the `GRCh37` and `GRCh38` samples should be interpreted as embedded linear references, while any other samples should be interpreted as observed haplotypes.
+
+Another convention is support for a PanSN-style format for `P` line path names. A path named `GRCh38#0#chr1` will be interpreted as belonging to sample `GRCh38`, phase/haplotype 0, and contig `chr1`. This allows P and W lines to be used more interchangeably, and allows P lines to be associated with samples (which may in turn appear in an `RS` tag).
+
 GFA is sort of human readable; check out the docs for a proper schema description.
 
 #### `.vg` or `.pg` (HashGraph, PackedGraph, or Protobuf graph format)
@@ -114,21 +148,9 @@ This format is the actual graph object, just stored in a file. We use the graph 
 
 The basic idea you can perform queries like getting the distance between two nodes, or get adjacent nodes, or find the in degree of a node, all using just the xg index of a graph. It is typically used in **mappers** and other applications that do not modify the graph. Multiple graphs can be combined into a single XG index with `vg index -x`. By default, the variants (alt paths) created with `vg construct -a` are not stored as paths in the XG index. They can be included with option `-L`. A single graph can be converted into XG format with `vg convert -x`. 
 
-#### vg extensions to GFA
-
-The vg tool can understand plain GFA and rGFA. It also supports some conventions not specified in the GFA standard.
-
-One of these is an `RS` tag on the GFA header, which vg interprets as a space-separated list of "reference samples". GFA paths and walks associated with these samples will be interpreted by `vg` as reference-sense paths, and will, for example, be used as default targets for "surjection" to output aligned reads in linear-reference formats. For example, a GFA header of:
-```
-H	VN:Z:1.1	RS:Z:GRCh37 GRCh38
-```
-would specify that the `GRCh37` and `GRCh38` samples should be interpreted as embedded linear references, while any other samples should be interpreted as observed haplotypes.
-
-Another convention is support for a PanSN-style format for `P` line path names. A path named `GRCh38#0#chr1` will be interpreted as belonging to sample `GRCh38`, phase/haplotype 0, and contig `chr1`. This allows P and W lines to be used more interchangeably, and allows P lines to be associated with samples (which may in turn appear in an `RS` tag).
+### `.dot` (DOT format for graphtools viz)
+DOT is a standard format used by graphtools, a package for graph visualization designed by AT&T labs a long, long time ago. It's kind of human readable, but it's best used as an intermediate between vg and a PDF or SVG file.
 
 ### `vectorize` output (vectors and vowpal_wabbit formats for input to machine learning algorithms)
 There is a lot of information contained in reads mapped to a graph. We can use mappings to a graph as the basis
 for machine learning algorithms using `vg vectorize`. In essence, a mapping to the graph describes some information about the genotype of a sample. We can associate specific mappings (e.g. a causal SNP) with class labels (e.g. phenotypes) and train learning algorithms to recognize reads supporting specific labels based on their mappings.
-
-### `.dot` (DOT format for graphtools viz)
-DOT is a standard format used by graphtools, a package for graph visualization designed by AT&T labs a long, long time ago. It's kind of human readable, but it's best used as an intermediate between vg and a PDF or SVG file.
