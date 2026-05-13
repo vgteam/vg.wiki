@@ -9,6 +9,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Put back the code to finalize giraffe's paired end distribution after trying enough reads.
 * vg CI builds of ARM containers should no longer segfault when upgrading libc
 * Alignment scoring and mapping quality computation have been broken out of `GSSWAligner` and moved to `AlignmentScorer` and `MappingQualityCalculator`.
+* `vg depth` will now work on `.gbz` files.
 
 ## Updated Submodules
 
