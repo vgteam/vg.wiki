@@ -10,6 +10,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg CI builds of ARM containers should no longer segfault when upgrading libc
 * Alignment scoring and mapping quality computation have been broken out of `GSSWAligner` and moved to `AlignmentScorer` and `MappingQualityCalculator`.
 * `vg depth` will now work on `.gbz` files.
+* `vg stats` returns correct aggregate stats even when some values are negative
 
 ## Updated Submodules
 
