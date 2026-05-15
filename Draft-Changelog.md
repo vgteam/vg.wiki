@@ -12,6 +12,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg depth` will now work on `.gbz` files.
 * `vg stats` returns correct aggregate stats even when some values are negative
 * `vg filter --tsv-out` has a `softclip_total` option for convenience (`softclip_end` + `softclip_start`)
+* Speed up minimizer index construction.
 
 ## Updated Submodules
 
