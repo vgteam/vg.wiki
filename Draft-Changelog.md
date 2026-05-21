@@ -13,6 +13,11 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg stats` returns correct aggregate stats even when some values are negative
 * `vg filter --tsv-out` has a `softclip_total` option for convenience (`softclip_end` + `softclip_start`)
 * Speed up minimizer index construction.
+* The `vg giraffe` `--rec-penalty-chain` parameter has been split into `--rec-penalty` (for chaining), `--rec-consistency-bonus` (a bonus for haplotype consistency used during chaining but not incorporated into the chain score), and `--rec-penalty-aln` (used to penalize alignment scores per recombination).
+* Recombination-aware minimizer indexing is now always on when there are few enough haplotypes and the GBZ being indexed is not a path cover. Passing `--rec-mode` to `vg minimizer` now just makes it fail if recombination-aware minimizer indexing *isn't* on (because of too many haplotypes or the presence of synthetic path cover paths).
+* Recombination-aware mapping is now the default in `vg giraffe`, if a recombination-aware minimizer index file is loaded and you are using the `hifi` or `r10` presets. To turn it off, pass `--no-rec-mode`. There's no longer a distinction between `.path` minimizer and zipcodes files and normal ones.
+* The `hifi` and `r10` presets for `vg giraffe` have been updated with tuned recombination penalty settings.
+* `vg giraffe` no longer produces alignments with nonempty path and negative or zero score. Potential alignment that would reach or go below a score of 0 (perhaps because of `--rec-penalty-aln`) will be removed, and if needed an unmapped alignment record will be emitted for the read.
 
 ## Updated Submodules
 
