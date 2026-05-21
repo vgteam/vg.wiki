@@ -18,6 +18,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Recombination-aware mapping is now the default in `vg giraffe`, if a recombination-aware minimizer index file is loaded and you are using the `hifi` or `r10` presets. To turn it off, pass `--no-rec-mode`. There's no longer a distinction between `.path` minimizer and zipcodes files and normal ones.
 * The `hifi` and `r10` presets for `vg giraffe` have been updated with tuned recombination penalty settings.
 * `vg giraffe` no longer produces alignments with nonempty path *and* negative or zero score. Potential alignment that would reach or go below a score of 0 (perhaps because of `--rec-penalty-aln`) will be removed, and if needed an unmapped alignment record will be emitted for the read.
+* Significant time and memory optimizations to `vg giraffe` chaining/long-read mode
 
 ## Updated Submodules
 
