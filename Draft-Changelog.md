@@ -19,6 +19,10 @@ When you do a release, copy the changelog from this page and clear it out.
 * The `hifi` and `r10` presets for `vg giraffe` have been updated with tuned recombination penalty settings.
 * `vg giraffe` no longer produces alignments with nonempty path *and* negative or zero score. Potential alignment that would reach or go below a score of 0 (perhaps because of `--rec-penalty-aln`) will be removed, and if needed an unmapped alignment record will be emitted for the read.
 * Significant time and memory optimizations to `vg giraffe` chaining/long-read mode
+* `--comments-as-tags` is now under test with `vg giraffe`'s chaining codepath
+* Surject tests now test SAM tags in GAM with an actual `vg surject` command line
+* `vg surject` now preserves unrecognized GAF tags as tags on output alignments (and GAF input in general retains tags)
+* `vg giraffe` chaining mode now properly retains input tags on unmapped reads
 
 ## Updated Submodules
 
