@@ -23,7 +23,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Surject tests now test SAM tags in GAM with an actual `vg surject` command line
 * `vg surject` now preserves unrecognized GAF tags as tags on output alignments (and GAF input in general retains tags)
 * `vg giraffe` chaining mode now properly retains input tags on unmapped reads
-* `vg giraffe --track-provenance` should no longer crash with complaints about the filters.
+* `vg giraffe --track-provenance` should no longer crash with complaints about the filters. (Fixes an unreleased regression.)
 
 ## Updated Submodules
 
