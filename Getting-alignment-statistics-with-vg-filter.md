@@ -59,4 +59,4 @@ Some statistics are pulled directly from the GAM, though not all GAM fields are 
 * `softclip_total`: number of bases soft-clipped off both ends combined, i.e. `softclip_start` + `softclip_end` (calculated on the fly)
 * `time_used`: time in seconds spent on mapping (pulled from GAM)  
 
-Please request additional fields by opening an [issue](https://github.com/vgteam/vg/issues). To see what fields present are in your gam, you can run `vg -aGj [reads.gam] | head -n 1` to get a json of the first read in you file.
+Please request additional fields by opening an [issue](https://github.com/vgteam/vg/issues). To see what fields present are in your gam, you can run `vg view -aGj [reads.gam] | head -n 1` to get a json of the first read in you file.
