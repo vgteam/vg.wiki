@@ -14,15 +14,14 @@ vg giraffe -f small/x.fa_1.fastq -Z graph.giraffe.gbz > mapped.gam
 # Convert (to a more flexible format)
 vg convert graph.giraffe.gbz -p > graph.pg
 
-# Pileup/augment
+# Note where reads land in graph
 vg augment graph.pg mapped.gam -m 4 -q 5 -Q 5 -A mapped.aug.gam > graph.aug.pg
 
-# Some more indexes
+# Read pileup/depth
 vg pack -x graph.aug.pg -g mapped.aug.gam -o graph.aug.pack
-vg snarls graph.aug.pg > graph.aug.snarls
 
 # Call
-vg call graph.aug.pg -r graph.aug.snarls -k graph.aug.pack > mapped.vcf 
+vg call graph.aug.pg -k graph.aug.pack > mapped.vcf 
 ```
             
 Let's walk through a basic `vg` pipeline like the one above step-by-step to help illustrate what all it can do.
@@ -68,7 +67,6 @@ There are two variant callers in `vg`. The `vg call` variant caller relies on a 
 vg augment graph.pg mapped.gam -m 4 -q 5 -Q 5 -A mapped.aug.gam > graph.aug.pg
 
 vg pack -x graph.aug.pg -g mapped.aug.gam -o graph.aug.pack
-vg snarls graph.aug.pg > graph.aug.snarls
 
 vg call graph.aug.pg -r graph.aug.snarls -k graph.aug.pack > mapped.vcf 
 ```
