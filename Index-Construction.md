@@ -8,6 +8,31 @@ See also:
 * [[vg gbwt|VG GBWT Subcommand]] pipeline.
 * [[Indexing huge datasets|Indexing Huge Datasets]] (e.g. tens of thousands of human samples).
 
+Table of contents (sub-subsections left out for brevity):
+
+- [Workflows](https://github.com/vgteam/vg/wiki/Index-Construction#workflows)
+    - [`vg giraffe`](https://github.com/vgteam/vg/wiki/Index-Construction#vg-giraffe)
+    - [`vg map` and `vg mpmap`](https://github.com/vgteam/vg/wiki/Index-Construction#vg-map-and-vg-mpmap)
+- [Things to consider](https://github.com/vgteam/vg/wiki/Index-Construction#things-to-consider)
+    - [Multithreading](https://github.com/vgteam/vg/wiki/Index-Construction#multithreading)
+    - [Helper files](https://github.com/vgteam/vg/wiki/Index-Construction#helper-files)
+    - [Temporary files](https://github.com/vgteam/vg/wiki/Index-Construction#temporary-files)
+    - [Haplotype paths](https://github.com/vgteam/vg/wiki/Index-Construction#haplotype-paths)
+- [Indexes for `vg map` with a small graph](https://github.com/vgteam/vg/wiki/Index-Construction#indexes-for-vg-map-with-a-small-graph)
+    - [Simple graph](https://github.com/vgteam/vg/wiki/Index-Construction#simple-graph)
+    - [Complex graph](https://github.com/vgteam/vg/wiki/Index-Construction#complex-graph)
+- [Indexes for `vg map` with a large graph](https://github.com/vgteam/vg/wiki/Index-Construction#indexes-for-vg-map-with-a-large-graph)
+    - [1. Graph construction](https://github.com/vgteam/vg/wiki/Index-Construction#1-graph-construction)
+    - [2. Node ids](https://github.com/vgteam/vg/wiki/Index-Construction#2-node-ids)
+    - [3. GBWT construction](https://github.com/vgteam/vg/wiki/Index-Construction#3-gbwt-construction)
+    - [4. XG construction](https://github.com/vgteam/vg/wiki/Index-Construction#4-xg-construction)
+    - [5. Graph pruning](https://github.com/vgteam/vg/wiki/Index-Construction#5-graph-pruning)
+    - [6. GCSA construction](https://github.com/vgteam/vg/wiki/Index-Construction#6-gcsa-construction)
+- [Other indexes](https://github.com/vgteam/vg/wiki/Index-Construction#other-indexes)
+    - [GBZ graph](https://github.com/vgteam/vg/wiki/Index-Construction#gbz-graph)
+    - [Distance index](https://github.com/vgteam/vg/wiki/Index-Construction#distance-index)
+    - [Minimizer index and zipcodes file](https://github.com/vgteam/vg/wiki/Index-Construction#minimizer-index-and-zipcodes-file)
+
 ## Workflows
 
 ### `vg giraffe`
