@@ -47,6 +47,7 @@ Some statistics are pulled directly from the GAM, though not all GAM fields are 
 * `correctly_mapped`: `True` if a read was correctly mapped, `False` otherwise (pulled from GAM) \- **requires a known-truth mapping location**, e.g. for simulated reads  
 * `correctness`: `correct` if a read was correctly mapped, `off_reference` if it was set to have no truth, `incorrect` otherwise (pulled from GAM) \- **requires a known-truth mapping location**, e.g. for simulated reads
 * `identity`: identity score (% of non-clipped read bases which are matches) of mapping (pulled from GAM) \- **will be `0` if read is not mapped**
+* `is_aligned`: `True` if a read is mapped/aligned, `False` if it is unmapped (pulled from GAM)  
 * `is_perfect`: `1` if an alignment is “perfect” (consisting of only matches and no mismatches, indels, or soft clips), `0` otherwise (calculated on the fly)
 * `length`: length of read sequence (pulled from GAM)  
 * `mapping_quality`: [MQ](https://genome.sph.umich.edu/wiki/Mapping_Quality_Scores) score (pulled from GAM)  
