@@ -1,6 +1,6 @@
-This page gives an overview of manual index construction for graphs based on VCF files. It assumes VG **version 1.34.0** or later, unless mentioned otherwise. 
+<!-- How-to guide -->
 
-Many users may want to consider [[automatic indexing|Automatic indexing for read mapping and downstream inference]] with `vg autoindex` as an alternative to `vg index`. `vg autoindex` provides a simplified interface based on the downstream mapping tool you want to run rather than the index you want to create. Internally, `vg autoindex` uses the best practices developed in the VG team's own work.
+This page gives an overview of manual index construction for graphs based on VCF files. These workflows are intended for advanced users who need more precise control of the indexing process. **Most people should use [[automatic indexing|Automatic indexing for read mapping and downstream inference]] with `vg autoindex`** as an alternative to `vg index`. `vg autoindex` provides a simplified interface based on the downstream mapping tool you want to run rather than the index you want to create. Internally, `vg autoindex` uses the best practices developed in the VG team's own work.
 
 See also:
 
@@ -10,37 +10,39 @@ See also:
 
 ## Workflows
 
-### `vg map` and `vg mpmap`
-
-The `vg map` and `vg mpmap` workflows require a graph (usually XG index) and a GCSA index with the LCP array. They may also uses a GBWT index with haplotypes for (potentially) more accurate alignment scores.
-
 ### `vg giraffe`
 
 Giraffe requires the following indexes:
 
-* A GBZ graph containing:
-  * GBWT index with haplotypes. The GBWT should be augmented with artificial haplotypes for decoys etc (`vg gbwt -a`). If the number of haplotypes is large (hundreds or more), it is usually better to downsample them (`vg gbwt -l`; also augments the result).
+* A [GBZ graph](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gbz-gbwtgraph--gbz) containing:
+  * [GBWT index](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gbwt-gbwt) with haplotypes. The GBWT should be augmented with artificial haplotypes for decoys etc (`vg gbwt -a`). If the number of haplotypes is large (hundreds or more), it is usually better to downsample them (`vg gbwt -l`; also augments the result).
   * The corresponding GBWTGraph.
-* A distance index.
-* A minimizer index annotated with information from the distance index.
+* A [distance index](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#dist-distance-index).
+* A [minimizer index](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#withzipmin-minimizer-index) annotated with information from the distance index.
 
 Note that the zipcode/minimizer indexes area different for the short read and long read modes due to different values of `k`. The long-read indexes will be named `.longread.zipcodes` and `.longread.withzip.min`, with short read ones named similarly.
 
-## Multithreading
+### `vg map` and `vg mpmap`
+
+The `vg map` and `vg mpmap` workflows require a graph (usually [XG index](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#xg-xg-lightweight-graph--path-index)) and a [GCSA index](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gcsa-gcsa-generalized-compressed-suffix-array-index) with the LCP array. They may also uses a [GBWT index](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gbwt-gbwt) with haplotypes for (potentially) more accurate alignment scores.
+
+## Things to consider
+
+### Multithreading
 
 * GBWT construction uses two parallel threads for each construction job. `vg gbwt` may create multiple parallel jobs, which can be limited with option `--num-jobs`.
 * Parts of GCSA construction are multithreaded using OpenMP. The number of threads defaults to the number of cores, but it can be changed with command line option `-t` or with environment variable `OMP_NUM_THREADS`.
 * Parts of `vg prune` are also multithreaded using OpenMP.
 * Minimizer index construction is multithreaded using OpenMP.
 
-## Helper files
+### Helper files
 
 These files are used internally in various workflows. They can be safely deleted once the workflow has finished. Old files are probably no longer valid.
 
 * Node mappings: Created by `vg ids`, updated by `vg prune -u`, used in GCSA construction. When `vg prune -u` simplifies the graph, it creates duplicates of original nodes. The node mapping is used to create a GCSA index that maps kmers to the original nodes.
 * Kmer files: Created by `vg kmers` or as temporary files in GCSA construction (see below). In the former case, the typical extension is `.graph`.
 
-## Temporary files
+### Temporary files
 
 GCSA construction creates large temporary files. These files typically take hundreds of megabytes for each 1 Mbp of sequence in the graph.
 
@@ -61,7 +63,7 @@ Temporary files use the following naming schemes:
 * `gbwt-<counter>-<random>`: Temporary GBWT indexes created by `vg gbwt`.
 * `xg-<random>/xg-<random>*`: Temporary files used for XG construction.
 
-### Temporary directory
+#### Temporary directory
 
 The directory for the temporary files is chosen according to the following rules:
 
@@ -73,7 +75,7 @@ The directory for the temporary files is chosen according to the following rules
 6. Environment variable `USERPROFILE`.
 7. Directory `/tmp`.
 
-### Deleting temporary files
+#### Deleting temporary files
 
 When VG exits or fails in a controlled way, the temporary files are deleted. If VG crashes or is interrupted, some of the temporary files may remain. It is usually a good idea to remove the temporary files after GCSA construction:
 
@@ -93,7 +95,7 @@ rm -rf $TMPDIR/xg-*
 
 The above assumes that the temporary directory has been set using environment variable `TMPDIR`.
 
-## Haplotype paths
+### Haplotype paths
 
 GBWT construction (`vg gbwt -v`) transforms a phased VCF file into a collection of haplotype paths in the graph. Every time there is a phase break, the construction starts a new path. There are three major causes of phase breaks:
 
@@ -105,15 +107,15 @@ If options `--discard-overlaps` and `--force-phasing` are both used, VG will typ
 
 The size of the GBWT construction buffers can be changed to `N` million nodes with option `--buffer-size N` (default 100). The size should be increased for large chromosomes with a large number or variants and when generating chromosome-length haplotypes. The buffers typically use 6`N` to 8`N` megabytes. For best performance, buffer size should be tens of times larger than most paths (e.g. `--buffer-size 500` or `--buffer-size 1000` if typical path length is 20 million nodes).
 
-# Indexes for `vg map` with a small graph
+## Indexes for `vg map` with a small graph
 
 Small graphs (e.g. individual chromosomes or genomes smaller than 100 Mbp) are usually stored in a single `.vg` file. Indexing them is straightforward.
 
-## Simple graph
+### Simple graph
 
 If the graph does not contain complex regions (e.g. regions with many variants close to each other), we can usually index it directly.
 
-### Without haplotypes
+#### Without haplotypes
 
 The following command builds both XG and GCSA indexes:
 
@@ -121,7 +123,7 @@ The following command builds both XG and GCSA indexes:
 vg index -x graph.xg -g graph.gcsa graph.vg
 ```
 
-### With haplotypes
+#### With haplotypes
 
 At the moment, we can only build the GBWT index from a VCF file with phased genotypes. The construction requires that the VG graph contains paths corresponding to the variants. Such graphs can be built with the `-a` option:
 
@@ -136,13 +138,13 @@ vg index -x graph.xg -g graph.gcsa graph.vg
 vg gbwt -x graph.vg -o graph.gbwt -v variants.vcf.gz
 ```
 
-## Complex graph
+### Complex graph
 
 If the graph is complex, we must prune (simplify) it with `vg prune` before building the GCSA index. Pruning uses heuristics to identify complex regions and removes then completely. If we have a reference, a set of paths, or a set of haplotypes, we can replace the pruned regions with simplified versions of them.
 
 Pruning a graph requires enumerating all 24 bp paths in the graph. If the graph is too complex, this may take a very long time. In such cases, it is possible to speed up the pruning by first removing all high-degree nodes. This can be achieved with option `-M 32`, which removes nodes with degree over 32. 
 
-### Without a reference or haplotypes
+#### Without a reference or haplotypes
 
 If there is no reference, we cannot avoid losing the complex regions completely from the index. We build the XG index for the original graph and the GCSA index for the pruned graph.
 
@@ -155,7 +157,7 @@ rm -f graph.pruned.vg
 
 As the pruned graph is no longer needed, we can safely remove it.
 
-### With a reference but without haplotypes
+#### With a reference but without haplotypes
 
 If we have a reference embedded as a path in the VG graph (e.g. from option `-r` in `vg construct`), we can restore it to the graph after pruning. The index will still lose all variation in the complex regions, but at least we have something in them.
 
@@ -168,7 +170,7 @@ rm -f graph.pruned.vg
 
 Note that if the graph contains other paths in addition to the reference, they will be restored as well.
 
-### With haplotypes
+#### With haplotypes
 
 If we have a set of haplotypes, we can unfold each complex region into a set of paths corresponding to distinct haplotypes in that region. This way, we can include all observed variation in the GCSA index.
 
@@ -188,7 +190,7 @@ vg index -g graph.gcsa -f node_mapping graph.pruned.vg
 rm -f graph.pruned.vg node_mapping
 ```
 
-### With many paths
+#### With many paths
 
 We can unfold paths in a graph without a GBWT index This is primarily useful for graphs based on multiple alignment of sequences. Each of the sequences is embedded as a path in the graph, and pruning with `-r` would most likely just undo the pruning.
 
@@ -201,17 +203,17 @@ vg index -g graph.gcsa -f node_mapping graph.pruned.vg
 rm -f graph.pruned.vg node_mapping
 ```
 
-# Indexes for `vg map` with a large graph
+## Indexes for `vg map` with a large graph
 
 Large graphs should be stored in multiple `.vg` files, e.g. in one file per chromosome. This saves memory, and many operations can also be parallelized to save time. On the other hand, working with the graph is often more complicated.
 
 In the following examples, we assume a genome with chromosomes 1 to 22, X, and Y. There is a shared reference file `reference.fa` and a separate VCF file (e.g. `chr12.vcf.gz`) for each chromosome.
 
-## 1. Graph construction
+### 1. Graph construction
 
 We build a separate `.vg` file for each chromosome. Option `-R` selects a region of the genome, while option `-C` confirms that the region is a chromosome, disabling heuristics that could make wrong guesses. Earlier instructions limited node size to 32 bases with `-m 32` to improve GCSA performance, but that is no longer necessary.
 
-### Without haplotypes
+#### Without haplotypes
 
 ```
 for i in $(seq 1 22; echo X; echo Y); do
@@ -225,7 +227,7 @@ Because graph construction uses much less memory than index construction, we can
 (seq 1 22; echo X; echo Y) | parallel -j 24 "vg construct -r reference.fa -v chr{}.vcf.gz -R $i -C > chr{}.vg"
 ```
 
-### With haplotypes
+#### With haplotypes
 
 Again, we need option `-a`:
 
@@ -236,11 +238,11 @@ Again, we need option `-a`:
 
 Note that this is much slower than graph construction without `-a`: about 6 hours for the 1000GP human graph.
 
-## 2. Node ids
+### 2. Node ids
 
 After construction, each `.vg` file has its own node id space, and node ids overlap between the files. Before continuing, we first need to transform the graphs to a shared id space with `vg ids -j`.
 
-### Without haplotypes
+#### Without haplotypes
 
 ```
 vg ids -j $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
@@ -248,7 +250,7 @@ vg ids -j $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
 
 Running `vg ids -j` multiple times is not recommended, as subsequent runs create gaps in the node id space.
 
-### With haplotypes or with many paths
+#### With haplotypes or with many paths
 
 We need to produce an empty node mapping to tell `vg prune` where the ids of duplicated nodes should start from:
 
@@ -261,13 +263,13 @@ This takes around 3 hours for the 1000GP human graph.
 
 `vg prune` modifies the node mapping, so it is better to have a backup if we have to prune the graphs again with different parameters. It is also possible to recreate the empty mapping with `vg ids -m` (without option `-j`), but it is much slower than using a backup.
 
-## 3. GBWT construction
+### 3. GBWT construction
 
-### Without haplotypes
+#### Without haplotypes
 
 We do not need a GBWT index if we do not have haplotypes.
 
-### With haplotypes
+#### With haplotypes
 
 First we need to collect all graphs into a single file. In this case, we use a temporary XG index that also stores the variant paths:
 
@@ -286,7 +288,7 @@ GBWT construction uses around 100 MB of memory for every 1 Mbp of sequence in th
 
 The total time is around 15 hours for the 1000GP graphs.
 
-## 4. XG construction
+### 4. XG construction
 
 We build a single XG index `all.xg` for the entire genome.
 
@@ -294,17 +296,17 @@ We build a single XG index `all.xg` for the entire genome.
 vg index -x all.xg $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
 ```
 
-## 5. Graph pruning
+### 5. Graph pruning
 
 We must prune the complex regions of the graph before building a GCSA index.
 
 Pruning a graph requires enumerating all 24 bp paths in the graph. If the graph is too complex, this may take a very long time. In such cases, it is possible to speed up the pruning by first removing all high-degree nodes. This can be achieved with option `-M 32`, which removes nodes with degree over 32.
 
-### Simple graph
+#### Simple graph
 
 No pruning is necessary.
 
-### Complex graph without a reference or haplotypes
+#### Complex graph without a reference or haplotypes
 
 ```
 for i in $(seq 1 22; echo X; echo Y); do
@@ -314,7 +316,7 @@ done
 
 Because pruning loads the VG graph in memory, memory usage is high: typically 100-200 MB for each 1 Mbp of sequence in the graph. Some parts are also multithreaded. Even though the pruning jobs are independent, parallelization options are limited on a single system. 
 
-### Complex graph with a reference but without haplotypes
+#### Complex graph with a reference but without haplotypes
 
 ```
 for i in $(seq 1 22; echo X; echo Y); do
@@ -324,7 +326,7 @@ done
 
 Note that if the graph contains other paths in addition to the reference, they will be restored as well.
 
-### Complex graph with haplotypes
+#### Complex graph with haplotypes
 
 We start with an empty node mapping and update it with `-a -m`:
 
@@ -337,7 +339,7 @@ done
 
 Note that because all indexing jobs update the same node mapping, they must be run sequentially. Pruning the 1000GP graphs takes 3-4 hours.
 
-### Complex graph with many paths
+#### Complex graph with many paths
 
 As with haplotypes, we start with an empty node mapping and update it with `-a -m`:
 
@@ -350,17 +352,17 @@ done
 
 Note that because all indexing jobs update the same node mapping, they must be run sequentially.
 
-## 6. GCSA construction
+### 6. GCSA construction
 
 We can finally build the GCSA index `all.gcsa` (with `all.gcsa.lcp`).
 
-### Simple graph
+#### Simple graph
 
 ```
 vg index -g all.gcsa $(for i in $(seq 22; echo X; echo Y); do echo chr${i}.vg; done)
 ```
 
-### Complex graph without haplotypes
+#### Complex graph without haplotypes
 
 ```
 vg index -g all.gcsa $(for i in $(seq 22; echo X; echo Y); do echo chr${i}.pruned.vg; done)
@@ -368,7 +370,7 @@ vg index -g all.gcsa $(for i in $(seq 22; echo X; echo Y); do echo chr${i}.prune
 
 The pruned graphs (`chr*.pruned.vg`) are no longer necessary and can be safely deleted. On the other hand, we may want to keep them around if we need to rebuild the GCSA index.
 
-### Complex graph with haplotypes or with many paths
+#### Complex graph with haplotypes or with many paths
 
 We use the node mapping from `vg prune` to map the duplicate nodes to the corresponding originals:
 
@@ -380,9 +382,9 @@ GCSA construction takes around 30 hours for the 1000GP graphs.
 
 The pruned graphs (`chr*.pruned.vg`) and the node mapping `mapping` are no longer necessary and can be safely deleted. On the other hand, we may want to keep them around if we need to rebuild the GCSA index.
 
-# Other indexes
+## Other indexes
 
-## GBZ graph
+### GBZ graph
 
 We can quickly build a GBZ graph from any GBWT index and the corresponding graph:
 
@@ -406,7 +408,7 @@ vg gbwt -x graph.xg -g graph.gg graph.gbwt
 
 If the GBWT is changed in any way, the GBWTGraph will most likely become invalid.
 
-## Distance index
+### Distance index
 
 The distance index can be built directly from the graph. (graph.pg, xg, vg, ...). The command to build a distance index is as follows:
 
@@ -414,7 +416,7 @@ The distance index can be built directly from the graph. (graph.pg, xg, vg, ...)
 vg index -j graph.dist graph.xg
 ```
 
-## Minimizer index and zipcodes file
+### Minimizer index and zipcodes file
 
 Minimizer index construction requires a GBZ graph and a distance index, and also generates an associated zipcodes file
 
