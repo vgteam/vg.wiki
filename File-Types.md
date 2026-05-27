@@ -2,7 +2,7 @@
 
 The vg ecosystem uses a lot of file formats. Some are new and not consistently used yet, and some are old and still required for some less-popular operations.
 
-Some of these are described in more detail at "[[Extra details on vg file formats]]" and [[Index Types]]. If a filetype's name is a link, it leads to a page with extra information.
+Some of these are described in more detail at "[[Extra details on vg file formats]]". If a filetype's name is a link, it leads to a page with extra information.
 
 ## Reference Formats
 
