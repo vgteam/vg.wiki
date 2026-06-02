@@ -25,6 +25,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe` chaining mode now properly retains input tags on unmapped reads
 * `vg giraffe --track-provenance` should no longer crash with complaints about the filters. (Fixes an unreleased regression.)
 * Add option `vg filter --tsv-out "is_aligned"` to return whether a read has an alignment
+* Add new `vg giraffe` filter for low-scoring MAPQ 0 R10 reads
 
 ## Updated Submodules
 
