@@ -98,7 +98,7 @@ echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 
 ## GBWT construction
 
-A [GBWT index](https://github.com/vgteam/vg/wiki/Index-Types#gbwt) will store paths in the graph. These steps will get you one that stores alt paths (note the `-L`/`--xg-alts` option in `vg index`; if you don't need that, then you can just use the XG from the previous step.
+A [GBWT index](https://github.com/vgteam/vg/wiki/Index-Types#gbwt) will store paths in the graph. These steps will get you one that stores alt paths (note the `-L`/`--xg-alts` option in `vg index`; if you don't need that, then you can just use the XG from the previous step).
 
 ```
 #!/bin/bash
