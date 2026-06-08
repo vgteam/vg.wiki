@@ -64,9 +64,9 @@ vg map -T t.reads -x t.xg -g t.gcsa > t.gam
 vg view -d t.vg -A t.gam | dot -Tsvg -o aln.svg
 ```
 
-The result shows blue segments for exact matches, yellow for mismatches, and green and purple ends to the alignments to indicate their relative orientation.
+The result shows blue segments for exact matches, yellow for mismatches, and exposes thee underlying alignment data. The notation `{from_length: 1, sequence: C, to_length: 1}` means a segment `from` a read which is 1bp long and has sequence C, aligned `to` a segment of reference which is 1bp long. (No sequence is given for perfect matches, or for deletions, as neither needs to encode the read sequence if given a reference.)
 
-![image](https://cloud.githubusercontent.com/assets/145425/10791631/21715398-7d81-11e5-83ea-32d0a3fbde4c.png)
+![image](https://github.com/user-attachments/assets/a1ce022c-526b-42a8-9b4e-4aaf5a800260)
 
 ## Large graphs
 
