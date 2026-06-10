@@ -28,6 +28,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Add new `vg giraffe` filter for low-scoring MAPQ 0 R10 reads
 * `vg stats -a` reports aggregate bp/alignment stats as per aligned reads, ignoring unmapped reads
 * Remove `--item-scale` and `--points-per-possible-match` from `vg giraffe` as needless unused complexity.
+* `vg giraffe` chaining mode allows negative affine-gap alignment scores to be log-gap rescored before tossing out negatively scoring alignments (minor accuracy improvement)
 
 ## Updated Submodules
 
