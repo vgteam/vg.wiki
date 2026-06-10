@@ -27,6 +27,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Add option `vg filter --tsv-out "is_aligned"` to return whether a read has an alignment
 * Add new `vg giraffe` filter for low-scoring MAPQ 0 R10 reads
 * `vg stats -a` reports aggregate bp/alignment stats as per aligned reads, ignoring unmapped reads
+* Remove `--item-scale` and `--points-per-possible-match` from `vg giraffe` as needless unused complexity.
 
 ## Updated Submodules
 
