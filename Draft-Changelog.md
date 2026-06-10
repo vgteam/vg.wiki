@@ -29,6 +29,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg stats -a` reports aggregate bp/alignment stats as per aligned reads, ignoring unmapped reads
 * Remove `--item-scale` and `--points-per-possible-match` from `vg giraffe` as needless unused complexity.
 * `vg giraffe` chaining mode allows negative affine-gap alignment scores to be log-gap rescored before tossing out negatively scoring alignments (minor accuracy improvement)
+* vg now uses an old version of the multi-arch support container in its CI Docker builds to work around https://github.com/tonistiigi/binfmt/issues/298
 
 ## Updated Submodules
 
