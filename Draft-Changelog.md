@@ -30,6 +30,10 @@ When you do a release, copy the changelog from this page and clear it out.
 * Remove `--item-scale` and `--points-per-possible-match` from `vg giraffe` as needless unused complexity.
 * `vg giraffe` chaining mode allows negative affine-gap alignment scores to be log-gap rescored before tossing out negatively scoring alignments (minor accuracy improvement)
 * vg now uses an old version of the multi-arch support container in its CI Docker builds to work around https://github.com/tonistiigi/binfmt/issues/298
+* `vg find -Q/--paths-named` is now deprecated due to its partial-Protobuf output
+* `vg find` will now index its target paths but not other haplotype paths.
+* vg should no longer position-index haplotype paths unnecessarily in commands using the `PathPositionOverlayHelper`.
+
 
 ## Updated Submodules
 
