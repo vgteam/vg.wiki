@@ -61,7 +61,7 @@ The mappings are output in GAM format, an analogue of BAM for graphs. Statistics
 
 There are two variant callers in `vg`. The `vg call` variant caller relies on a `samtools pileup` style structure, but is more well-tuned and highly tested, and is currently the recommended variant caller. There is also `vg genotype`, which uses a more FreeBayes-like approach to variant calling, but it is harder to get good results with.
 
-`vg call` deserves its own wiki page, so we'll just show some quick commands here. Briefly the graph is first augmented with variants suggested by the read pileup using `vg augment`. `vg call` then uses this new graph and the statistics about the read pileup to generate variant calls.
+`vg call` deserves [its own wiki page](https://github.com/vgteam/vg/wiki/SV-Genotyping-and-variant-calling), so we'll just show some quick commands here. Briefly the graph is first augmented with variants suggested by the read pileup using `vg augment`. `vg call` then uses this new graph and the statistics about the read pileup to generate variant calls.
 
 ```
 vg augment graph.pg mapped.gam -m 4 -q 5 -Q 5 -A mapped.aug.gam > graph.aug.pg
