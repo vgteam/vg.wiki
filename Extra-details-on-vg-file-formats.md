@@ -118,6 +118,11 @@ GBZ is a wrapper that stores a GBWT index and the corresponding GBWTGraph. While
 
 A GBWTGraph often contains many haplotypes. Since the introduction of path senses in version 1.41.0, `vg convert` will include the haplotypes when converting a GBWTGraph / GBZ graph to other graph types. This can make the resulting graph excessively large. To avoid including the haplotypes, use `vg convert` with option `-H` / `--drop-haplotypes`.
 
+GBZ graphs now come in v1 and v2 forms. Current vg can handle both versions, but if you're using an external tool which expects v2, convert backwards with 
+```
+vg gbwt -Z input.gbz -g output.gbz --gbz-v1
+```
+
 #### `.gfa` (Graph Fragment / Assembly format)
 [GFA](https://github.com/GFA-spec/GFA-spec) is a format that's designed to allow data interchange between programs which operate on sequence graphs. These might include assemblers; pangenomics programs like vg; toolkits for manipulating the format like RGFA, gfatools and gfakluge; or visualization programs like Bandage. By allowing interoperability between these different programs GFA enables some really cool workflows - imagine performing a *de novo* assembly, outputting it as a graph in GFA, then using `vg` to map reads against it before visualizing with Bandage. GFA is a big step toward building an entire community and ecosystem of graph-based tools.
 
