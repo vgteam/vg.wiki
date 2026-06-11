@@ -56,7 +56,7 @@ Before version 1.34.0, the GBWT and the GBWTGraph were stored in separate `.gira
 
 If you are working with a graph input in GFA format, instead of a FASTA and VCFs, you can use the `-g` option to provide the GFA as input to `vg autoindex`, instead of the `-r` and `-v` options.
 
-When a linear reference sequence needed (e.g. for mapping to SAM/BAM/CRAM format), reference samples can be specified using the `RS` tag in GFA header. See [[File Formats]] for further information. You can also set reference samples later using the [[VG GBWT Subcommand]].
+When a linear reference sequence needed (e.g. for mapping to SAM/BAM/CRAM format), reference samples can be specified using the `RS` tag in GFA header. You can also set reference samples later using the [[VG GBWT Subcommand]].
 
 If you have a graph with haplotypes as P-lines, you must build the indexes manually. For example:
 
