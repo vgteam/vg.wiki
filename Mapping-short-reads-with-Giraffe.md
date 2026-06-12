@@ -121,6 +121,17 @@ Speed: 21928.3 reads/second
 
 In real data, you should expect `Insertions`, `Deletions`, `Substitutions`, and `Softclips` all to be nonzero, and if your reads are paired you would want to see almost all your reads under `Total properly paired`. To pull more granular statistics (e.g. mapping quality by read name), use [`vg filter --tsv-out`](https://github.com/vgteam/vg/wiki/Getting-alignment-statistics-with-vg-filter).
 
+## Postprocessing
+
+Once you have the GAM, you can export it to BAM/linear format with `vg surject` onto a reference path, e.g.
+
+<!-- !test check Surject -->
+```
+vg surject -x hs37d5-pangenome.giraffe.gbz --read-length short --bam-output mapped.gam > surject.gam
+```
+
+For best results, we also recommend performing indel left-alignment (e.g. bamleftalign from FreeBayes, or `vg surject --left-align`) and realignment on particular regions (e.g. ABRA); see "Surjection to GRCh38 and indel realignment" Methods section from [A draft human pangenome reference](https://www.nature.com/articles/s41586-023-05896-x).
+
 When you are done following along, you can clean up after yourself:
 
 <!-- !test check Clean up -->
