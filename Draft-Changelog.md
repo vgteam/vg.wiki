@@ -33,7 +33,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg find -Q/--paths-named` is now deprecated due to its partial-Protobuf output
 * `vg find` will now index its target paths but not other haplotype paths.
 * vg should no longer position-index haplotype paths unnecessarily in commands using the `PathPositionOverlayHelper`.
-
+* `vg filter` can accept GAMPs when it's told to expect them, and errors nicely with `--input-mp-alns --tsv-out`
 
 ## Updated Submodules
 
