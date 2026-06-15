@@ -3,8 +3,7 @@
 
 NAME
 ====
-vg - variation graph tool, vg version v1.75.0 "Petrie".
-
+vg - variation graph tool, vg version v1.75.0 "Spike".
 
 DESCRIPTION
 ====
