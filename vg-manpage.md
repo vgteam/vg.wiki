@@ -3,7 +3,7 @@
 
 NAME
 ====
-vg - variation graph tool, vg version v1.74.0 "Petrie".
+vg - variation graph tool, vg version v1.75.0 "Petrie".
 
 
 DESCRIPTION
@@ -597,6 +597,7 @@ sequences:
   -D, --distance              return distance on path between pair of nodes (-n)
                               if -P not used, best path chosen heurstically
   -Q, --paths-named STR       return all paths with name prefix STR (may repeat)
+                              (deprecated)
 
 ```
 
@@ -659,9 +660,9 @@ GBWT construction parameters (for steps 1 and 4):
 
 Multithreading:
       --num-jobs N        use at most N parallel build jobs
-                          (for -v, -G, -A, -l, -P) [4]
+                          (for -v, -G, -A, -l, -P) [80]
       --num-threads N     use N parallel search threads
-                          (for -b and -r) [8]
+                          (for -b and -r) [160]
 
 Step 1: GBWT construction (requires -o and one of { -v, -G, -Z, -E, A }):
   -v, --vcf-input         index the haplotypes in the VCF files specified in
@@ -696,6 +697,7 @@ Step 1: GBWT construction (requires -o and one of { -v, -G, -Z, -E, A }):
       --translation FILE  write the segment to node translation table to FILE
   -Z, --gbz-input         use GBZ as input GBWT and input graph (one input arg)
       --set-pggname       compute the pggname for the GBZ if not already present
+      --subgraph-of FILE  mark the GBZ as a subgraph of the other GBZ in FILE
       --unset-pggname     clear the stored pggname for the GBZ if present
   -E, --index-paths       index the embedded non-alt paths in the graph
                           (requires -x, no input args)
@@ -866,7 +868,7 @@ Options for sampling haplotypes:
 Other options:
   -v, --verbosity N            verbosity level [0]
                                {0 = silent, 1 = basic, 2 = detailed, 3 = debug}
-  -t, --threads N              approximate number of threads [8 on this system]
+  -t, --threads N              approximate number of threads [16 on this system]
   -h, --help                   print this help message to stderr and exit
 
 
@@ -1129,12 +1131,13 @@ Weighted minimizers:
 Other options:
   -z, --zipcode-name FILE    store the distances that are too big in a file
                              if no -z, some distances may be discarded
-  -E, --rec-mode             build recombination-aware MinimizerIndex
   -p, --progress             show progress information
-  -t, --threads N            use N threads for index construction [8]
+  -t, --threads N            use N threads for index construction [16]
                              (using more than 16 threads rarely helps)
       --no-dist              build the index without distance index annotations
                              (not recommended)
+  -E, --rec-mode             assert MinimizerIndex will support
+                             recombination-aware mapping
   -h, --help                 print this help message to stderr and exit
 
 
@@ -1417,7 +1420,7 @@ Unfolding options:
 
 Other options:
   -p, --progress         show progress
-  -t, --threads N        use N threads [8]
+  -t, --threads N        use N threads [160]
   -d, --dry-run          determine the validity of the combination of options
   -h, --help             print this help message to stderr and exit
 
@@ -1715,8 +1718,3 @@ BUGS
 Bugs can be reported at: https://github.com/vgteam/vg/issues
 
 For technical support, please visit: https://www.biostars.org/tag/vg/
-
-
-
-
-
