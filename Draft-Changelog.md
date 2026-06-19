@@ -6,6 +6,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
+* Correct alignment output when `vg giraffe` does kmer counting for haplotype sampling.
+
 ## Updated Submodules
 
 ## New Submodules
