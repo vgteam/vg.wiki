@@ -18,7 +18,7 @@ Graph references often contain linear references within them, which you might wa
 vg paths --extract-fasta -x ./graphs/rgfa_with_reference.rgfa --paths-by GRCh38
 ```
 
-Here, the argument to `-x` should be the graph file, in rGFA, GFA, `.vg`, `.gbz`, or any other graph file format that vg can read (see [[File Formats]]). The argument to `--paths-by` should be the prefix of the set of paths you would like to extract; generally you can use a sample or assembly name here. You can use `vg paths --list -x <the graph>` to get a list of all paths available.
+Here, the argument to `-x` should be the graph file, in rGFA, GFA, `.vg`, `.gbz`, or any other graph file format that vg can read (see [[File Types]]). The argument to `--paths-by` should be the prefix of the set of paths you would like to extract; generally you can use a sample or assembly name here. You can use `vg paths --list -x <the graph>` to get a list of all paths available.
 
 This will produce a FASTA file on standard output. To save it to a file, you can redirect the output with `>`.
 
