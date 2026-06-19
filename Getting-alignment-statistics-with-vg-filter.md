@@ -2,7 +2,7 @@
 
 <!-- Reference -->
 
-The various mappers in vg (`giraffe`, `map`) create [GAMs](https://github.com/vgteam/vg/wiki/File-Types#read-and-alignment-formats) which include alignment metadata. In addition to the high-level statistics from `vg stats -a`, `vg filter` has a `--tsv-out` option to write a TSV with information about each individual read in a (possibly filtered subset of a) GAM.
+The various mappers in vg (`giraffe`, `map`) create [GAMs](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gam-graph-alignment--map-vgs-bam) which include alignment metadata. In addition to the high-level statistics from `vg stats -a`, `vg filter` has a `--tsv-out` option to write a TSV with information about each individual read in a (possibly filtered subset of a) GAM.
 
 ## Syntax
 
@@ -60,4 +60,4 @@ Some statistics are pulled directly from the GAM, though not all GAM fields are 
 * `softclip_total`: number of bases soft-clipped off both ends combined, i.e. `softclip_start` + `softclip_end` (calculated on the fly)
 * `time_used`: time in seconds spent on mapping (pulled from GAM)  
 
-Please request additional fields by opening an [issue](https://github.com/vgteam/vg/issues). To see what fields present are in your gam, you can run `vg view -aGj [reads.gam] | head -n 1` to get a json of the first read in you file.
+Please request additional fields by opening an [issue](https://github.com/vgteam/vg/issues). To see what fields present are in your GAM, you can run `vg view -aGj [reads.gam] | head -n 1` to get a JSON of the first read in you file.
