@@ -26,7 +26,7 @@ in the release issue.
 
 ### Release process
 To cut a new release:
-1. [ ] Make sure CI has passed for the current mainline vg commit. Extra CI tests run *after* PR merges; make sure those have passed *before* tagging the release.
+1. [ ] Make sure CI has passed for the current mainline vg commit (or at least has not failed for reasons you can't explain). Extra CI tests run *after* PR merges; make sure those have passed *before* tagging the release.
 2. [ ] Create a new release [on Github](https://github.com/vgteam/vg/releases/new)
     1. [ ] Look up the next scheduled codename in [`version.cpp`](https://github.com/vgteam/vg/blob/master/src/version.cpp). If we have run to the end of the list of codenames, quickly PR some more to `master`.
     2. [ ] Tag it  **vX.Y.Z**
