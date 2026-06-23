@@ -113,7 +113,7 @@ To cut a new release:
     docker rmi "${IMAGE_ID}"
     ```
 14. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
-15. [ ] Update the [manpage wiki](https://github.com/vgteam/vg/wiki/vg-manpage) to agree with the release code. From an existing vg clone:
+15. [ ] Update the [manpage wiki](https://github.com/vgteam/vg/wiki/vg-manpage) to agree with the release code. First, make sure you have ssh key access set up for Github so you can push to the vg repository (and thus its associated wiki repository). Then, from an existing vg clone:
     ```
     git fetch --tags origin
     LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)"
