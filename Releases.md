@@ -33,7 +33,7 @@ To cut a new release:
     3. [ ] Title it **vg X.Y.Z - Codename Here**
     4. [ ] Mark it as a prerelease
     5. [ ] Publish it (which tags the commit and kicks off the Docker build on our Gitlab)
-3. [ ] Produce a buildable source tarball, containing code for `vg` and all submodules, and upload it to the release.
+3. [ ] Produce a buildable source tarball, containing code for `vg` and all submodules, and upload it to the release. You should actually use *a fresh clone as shown* for this step; we will delete it later.
     ```
     mkdir source-tarball
     cd source-tarball
@@ -57,13 +57,12 @@ To cut a new release:
     tar -xf "vg-${LATEST_TAG}.tar.gz"
     (cd "vg-${LATEST_TAG}" && make -j$(nproc))
     ```
-5. [ ] Clean up after a successful tarball build.
+5. [ ] Delete the repository after a successful tarball build.
     ```
     rm -Rf "vg-${LATEST_TAG}" "vg-${LATEST_TAG}.in"
     ```
-6. [ ] Build and upload a static Linux binary (/bin/vg file) for the release  (Mac OS X can't build static binaries.)
+6. [ ] Build and upload a static Linux binary (/bin/vg file) for the release (Mac OS X can't build static binaries). Do this from an existing vg clone.
     ```
-    cd vg
     git remote add upstream https://github.com/vgteam/vg.git || true
     git fetch --tags upstream
     LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)"
@@ -88,26 +87,21 @@ To cut a new release:
 10. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Github issues page](https://github.com/vgteam/vg/issues/new), using the checklist template under the `Release process` heading [on this wiki page](https://github.com/vgteam/vg/wiki/Releases).
     1. [ ] Assign it to the milestone.
 11. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
-12. [ ] Gitlab is responsible for building multi-arch (ARM and x86) Docker releases. Make sure that the `production-build-job` on Gitlab succeeded in the [Gitlab CI pipeline for the correct tag of vg](https://ucsc-ci.com/vgteam/vg/-/pipelines?scope=tags&page=1). If something went wrong, you can build and push the container manually **for your current architecture only**:
+12. [ ] Gitlab is responsible for building multi-arch (ARM and x86) Docker releases. Make sure that the `production-build-job` on Gitlab succeeded in the [Gitlab CI pipeline for the correct tag of vg](https://ucsc-ci.com/vgteam/vg/-/pipelines?scope=tags&page=1). If something went wrong, you can build and push the multi-arch container manually. You will need to have a working `docker` command (for which you may need to talk to your system administrator), and a Quay account that has been granted access to the https://quay.io/repository/vgteam/vg repository. You will also need to be in an existing vg clone.
     ```
+    docker login quay.io
+    
     VG_VERSION="vX.Y.Z"
     
-    git clone --recursive https://github.com/vgteam/vg.git
-    cd vg
     git checkout ${VG_VERSION}
     git submodule sync
     git submodule update --init --recursive
     make version
-    docker pull mirror.gcr.io/library/ubuntu:20.04
-    docker build --target run -t quay.io/vgteam/vg:${VG_VERSION} -f Dockerfile .
-    docker build --target test -f Dockerfile .
     
-    docker logout quay.io
-    docker login quay.io
-    docker push quay.io/vgteam/vg:${VG_VERSION}
-    docker logout quay.io
+    docker buildx create --use
+    docker buildx build --platform="linux/amd64,linux/arm64" --build-arg THREADS=8 --target run -t quay.io/vgteam/vg:${VG_VERSION} -f Dockerfile --push .
+    docker buildx build --platform="linux/amd64,linux/arm64" --build-arg THREADS=8 --target run -t quay.io/vgteam/vg:latest -f Dockerfile --push .
     ```
-    See also [this issue](https://github.com/vgteam/vg/issues/3644) for building multi-arch Docker images manually.
 13. [ ] Once the Docker build is complete, obtain the ARM64 static binary from the container, and upload it to the release.
     ```
     VG_VERSION="vX.Y.Z"
@@ -119,7 +113,7 @@ To cut a new release:
     docker rmi "${IMAGE_ID}"
     ```
 14. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
-15. [ ] Update the [manpage wiki](https://github.com/vgteam/vg/wiki/vg-manpage) to agree with the release code:
+15. [ ] Update the [manpage wiki](https://github.com/vgteam/vg/wiki/vg-manpage) to agree with the release code. From an existing vg clone:
     ```
     git fetch --tags origin
     LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)"
