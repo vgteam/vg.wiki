@@ -37,7 +37,7 @@ To cut a new release:
     ```
     mkdir source-tarball
     cd source-tarball
-    git clone --recursive https://github.com/vgteam/vg.git
+    git clone https://github.com/vgteam/vg.git
     cd vg
     git fetch --tags origin
     LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)"
