@@ -14,6 +14,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg Docker containers are now built on top of Ubuntu 26.04
 * `vg sift` is removed
 * `vg join` is removed
+* Smoother interface & errors for `vg circularize`; `vg circularize --describe` is removed.
 
 ## Updated Submodules
 
