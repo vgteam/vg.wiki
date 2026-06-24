@@ -7,6 +7,11 @@ When you do a release, copy the changelog from this page and clear it out.
 # Changes For Next Release
 
 * Correct alignment output when `vg giraffe` does kmer counting for haplotype sampling.
+* vg now builds with GNU Make 4.4.1, as on Ubuntu 26.04
+* vg now uses system libelf/libdw
+* vg now ships its own Cairo and pixman libraries as submodues, to enable static builds on modern Ubuntu. These build with Meson; if needed, a new enough Meson will be installed on older Ubuntu via pipx by `make get-deps`.
+* Reverted #4926 due to crashes in the compiler in the emulated builds
+* vg Docker containers are now built on top of Ubuntu 26.04
 
 ## Updated Submodules
 
