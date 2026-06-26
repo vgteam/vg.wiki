@@ -35,7 +35,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * `vg giraffe`: [[Giraffe best practices]]
 * `vg giraffe`: [[Mapping to a personalized reference with Haplotype Sampling|Haplotype Sampling]]
 * `vg mpmap`: [[Multipath alignments and vg mpmap]]
-* `vg map`: [[Working with a whole genome variation graph]]
+* Large genomes tutorial: [[Working with a whole genome variation graph]]
 * Comparisons: [[Evaluating alignment performance using simulation]]
 
 ## Other VG tools
