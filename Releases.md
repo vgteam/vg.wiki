@@ -96,7 +96,8 @@ To cut a new release:
     git checkout ${VG_VERSION}
     git submodule sync
     git submodule update --init --recursive
-    
+    make version
+
     docker buildx create --use
     docker buildx build --platform="linux/amd64,linux/arm64" --build-arg THREADS=8 --target run -t quay.io/vgteam/vg:${VG_VERSION} -f Dockerfile --push .
     docker buildx build --platform="linux/amd64,linux/arm64" --build-arg THREADS=8 --target run -t quay.io/vgteam/vg:latest -f Dockerfile --push .
