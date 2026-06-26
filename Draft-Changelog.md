@@ -18,8 +18,12 @@ When you do a release, copy the changelog from this page and clear it out.
 
 ## Updated Submodules
 
+* Updated submodules `libbdsg`, `sparsehash`, `sparsepp`, `structures`
+
 ## New Submodules
+
+* Added submodules `cairo` and `pixman`
 
 ## Removed submodules
 
-
+* Remove submodules `elfutils`, `fermi-lite`, `libVCFH`, and `snappy`
