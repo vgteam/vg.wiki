@@ -96,6 +96,7 @@ To cut a new release:
     git checkout ${VG_VERSION}
     git submodule sync
     git submodule update --init --recursive
+    make clean
     make version
 
     docker buildx create --use
