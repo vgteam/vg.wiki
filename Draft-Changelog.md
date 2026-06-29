@@ -14,6 +14,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg sift` is removed
 * `vg join` is removed
 * Smoother interface & errors for `vg circularize`; `vg circularize --describe` is removed (use `vg paths --list` instead).
+* Unit tests no longer use `vcf2tsv` and `fastahack`
 
 ## Updated Submodules
 
