@@ -11,7 +11,7 @@ vg has a variety of formats, some unique to the world of graphs and others direc
 - [Alignments](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#alignments)
     - [`.gaf` (Graph Alignment Format)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gaf-graph-alignment-format)
     - [`.gam` (Graph Alignment / Map, `vg`'s BAM)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gam-graph-alignment--map-vgs-bam)
-    - [`.gam.index` (An on-disk index for GAM)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gamindex-an-on-disk-index-for-gam)
+    - [`.gam.gai` (An on-disk index for GAM)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gamgai-an-on-disk-index-for-gam)
 - [Indexes](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#indexes)
     - [`.gcsa` (GCSA generalized compressed suffix array index)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gcsa-gcsa-generalized-compressed-suffix-array-index)
     - [`.dist` (Distance index)](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#dist-distance-index)
@@ -76,7 +76,7 @@ GAM can also be transformed into JSON records, with the following characteristic
 - One record (i.e. one read) per line, which is one JSON object.
 - All fields set to false / 0 / NULL do not appear in JSON output.
 
-#### `.gam.index` (An on-disk index for GAM)
+#### `.gam.gai` (An on-disk index for GAM)
 GAM is great, but there is not really an implicit order of sequences in the format. We use the GAM index to query reads without having to loop over the entire GAM for each query. For example, say we'd like a way to get all the reads mapping to a specific position or sort reads by position like BAM does. We can accomplish these with the GAM index.
 
 Under the hood, the GAM index is a RocksDB database. RocksDB is a disk-based key-value store (essentially a map). It's nice because it keeps us from having to put a GAM in memory, which would cause serious problems for most machines, but unfortunately it can be a little slow since we have to go to and from disk.
