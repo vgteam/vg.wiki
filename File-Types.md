@@ -74,7 +74,7 @@ SnarlTraversal Protobuf | Binary representation of possible paths through snarls
 SnarlTraversal JSON | Text representation of possible paths through snarls | `.json` | Conditionally useful |
 Node ID Translation | Recorded information about changes made to nodes while modifying a graph | `.trans` | Conditionally useful |
 VG Protobuf Index | Index over a sorted VG Protobuf file | `.vgi` | Experimental | 
-[GAM Index](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gamindex-an-on-disk-index-for-gam) | Index over a sorted GAM Protobuf file | `.gai`, `.gam.index` | Recommended | Useful for `vg chunk` to fetch out reads for a particular region
+[GAM Index](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gamgai-an-on-disk-index-for-gam) | Index over a sorted GAM Protobuf file | `.gai` | Recommended | Useful for `vg chunk` to fetch out reads for a particular region
 FASTA Index | Index over a FASTA file for random access | `.fai` | Recommended | 
 BAM Index | Index over a sorted BAM file for random access | `.bai` | Recommended |
 Tabix VCF Index | Index over a sorted, compressed VCF file for random access | `.tbi` | Recommended |
