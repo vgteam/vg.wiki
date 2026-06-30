@@ -17,6 +17,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Unit tests no longer use `vcf2tsv` and `fastahack`
 * Add hub labeling to distance index, which allows efficient exact shortest distance queries even in "oversized" snarls
 * Bug fix for minimizer, significant speed improvement
+* Update bash autocomplete files, and force them to remain up-to-date
 
 ## Updated Submodules
 
