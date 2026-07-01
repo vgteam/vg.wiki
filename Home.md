@@ -58,6 +58,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Roadmap]]
 * [[Draft Changelog]]
 * [[Testable Documentation]]
+* [[Debian Packaging]]
 
 ## VG RDF
 
