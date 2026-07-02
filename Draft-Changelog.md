@@ -20,10 +20,11 @@ When you do a release, copy the changelog from this page and clear it out.
 * Update bash autocomplete files, and force them to remain up-to-date
 * `vg giraffe` now validates more options, including pairs of options describing min and max values of ranges
 * `vg explode` is removed
+* Descriptive error when creating a graph from FASTAs with duplicate names
 
 ## Updated Submodules
 
-* Updated submodules `libbdsg`, `sparsehash`, `sparsepp`, `structures`
+* Updated submodules `libbdsg`, `sparsehash`, `sparsepp`, `structures`, and `vcflib`
 
 ## New Submodules
 
