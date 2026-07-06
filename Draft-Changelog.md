@@ -24,6 +24,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg snarls --path-prefix` helptext no longer borked
 * vg now uses a more current bundled vcflib
 * Remove oodles of unused code without change to functionality
+* `vg map --buffer-size` is hidden (it wasn't doing anything anyhow)
 
 ## Updated Submodules
 
