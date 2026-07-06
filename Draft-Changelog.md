@@ -22,6 +22,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg explode` is removed
 * Descriptive error when creating a graph from FASTAs with duplicate names
 * `vg snarls --path-prefix` helptext no longer borked
+* vg now uses a more current bundled vcflib
 
 ## Updated Submodules
 
