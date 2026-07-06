@@ -21,6 +21,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe` now validates more options, including pairs of options describing min and max values of ranges
 * `vg explode` is removed
 * Descriptive error when creating a graph from FASTAs with duplicate names
+* `vg snarls --path-prefix` helptext no longer borked
 
 ## Updated Submodules
 
