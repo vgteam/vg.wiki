@@ -39,7 +39,7 @@ If that doesn't work, the problem is likely with Protobuf and not vg itself, alt
 
 ### My vg build fails because of something about a regex and/or an LRUCache, with a bunch of template errors.
 
-This can be caused by using an old compiler and/or C++ standard library. The minimum version of GCC that can build vg is 7. Make sure you have GCC 7 installed, and that running `g++ --version` reports version 7 or greater. Also make sure that GCC is not somehow picking up the headers from a wrong, older C++ standard library. Adjust the environment variables `PATH`, `C_INCLUDE_PATH`, `CPLUS_INCLUDE_PATH`, `LIBRARY_PATH`, `LD_LIBRARY_PATH`, and `LD_RUN_PATH` as necessary to select the correct version of the compiler and standard library, if you have had to install either of them yourself.
+This can be caused by using an old compiler and/or C++ standard library. The minimum version of GCC that can build vg is 10. Make sure you have GCC 10 installed, and that running `g++ --version` reports version 10 or greater. Also make sure that GCC is not somehow picking up the headers from a wrong, older C++ standard library. Adjust the environment variables `PATH`, `C_INCLUDE_PATH`, `CPLUS_INCLUDE_PATH`, `LIBRARY_PATH`, `LD_LIBRARY_PATH`, and `LD_RUN_PATH` as necessary to select the correct version of the compiler and standard library, if you have had to install either of them yourself.
 
 ## Runtime Problems
 
