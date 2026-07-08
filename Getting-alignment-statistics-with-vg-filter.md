@@ -53,6 +53,7 @@ Some statistics are pulled directly from the GAM, though not all GAM fields are 
 * `mapping_quality`: [MQ](https://genome.sph.umich.edu/wiki/Mapping_Quality_Scores) score (pulled from GAM)  
 * `name`: Read name (pulled from GAM)  
 * `nodes`: a comma-separated list of node IDs and orientations (e.g. `89607846+,89607845+,89607844+,89607843-,`) in the order in which the read's alignment traverses them (pulled from GAM)
+* `quality`: Phred base quality scores, copied from the input FASTQ (pulled from GAM)
 * `score`: Alignment score (pulled from GAM) \- note that several options in `vg filter` can affect score, such as `--rescore`, `--frac-score`, and `--substitutions`
 * `sequence`: read base sequence (pulled from GAM)  
 * `softclip_start`: number of bases soft-clipped off the beginning of a read (calculated on the fly)  
