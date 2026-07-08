@@ -26,6 +26,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Remove oodles of unused code without change to functionality
 * `vg map --buffer-size` is hidden (it wasn't doing anything anyhow)
 * `vg stats --to-tail` helptext now says "tail" instead of "head"
+* `vg filter --tsv-out` can output PHRED base quality scores (lets us get rid of xxd dependency in tests)
 
 ## Updated Submodules
 
