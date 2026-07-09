@@ -3,7 +3,7 @@
 
 This page gives a practical example of using `vg sim`. Note that this process is automated in [toil-vg](https://github.com/vgteam/toil-vg) and we especially recommend using toil-vg if working with large graphs. 
 
-Most of the time we might want to simulate reads from one of the sample that was used to create the graph. To do this we need to index each haplotype using a [GBWT](https://github.com/vgteam/vg/wiki/Index-Types). This index will be used to identify the paths in the graph corresponding to the haplotype or sample we want to simulate the reads from.
+Most of the time we might want to simulate reads from one of the sample that was used to create the graph. To do this we need to index each haplotype using a [GBWT](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gbwt-gbwt). This index will be used to identify the paths in the graph corresponding to the haplotype or sample we want to simulate the reads from.
 
 ## Constructing a graph and indexing haplotypes
 
