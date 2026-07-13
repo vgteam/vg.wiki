@@ -27,6 +27,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg map --buffer-size` is hidden (it wasn't doing anything anyhow)
 * `vg stats --to-tail` helptext now says "tail" instead of "head"
 * `vg filter --tsv-out` can output PHRED base quality scores (lets us get rid of xxd dependency in tests)
+* Added [GFAz](https://github.com/babyplutokurt/GFAz) input support to vg
 
 ## Updated Submodules
 
@@ -34,7 +35,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 ## New Submodules
 
-* Added submodules `cairo` and `pixman`
+* Added submodules `cairo`, `pixman`, and `GFAz`
 
 ## Removed submodules
 
