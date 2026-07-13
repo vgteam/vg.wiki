@@ -2,9 +2,9 @@
 
 This wiki describes how to use `vg rna` and related tools for transcriptomic analyses.
 
-- [Spliced pangenome graphs](https://github.com/vgteam/vg/wiki/Transcriptomic-analyses/_edit#spliced-pangenome-graphs)
-- [Pantranscriptomes](https://github.com/vgteam/vg/wiki/Transcriptomic-analyses/_edit#pantranscriptomes)
-- [Downstream analysis](https://github.com/vgteam/vg/wiki/Transcriptomic-analyses/_edit#downstream-analyses)
+- [Spliced pangenome graphs](https://github.com/vgteam/vg/wiki/Transcriptomic-analyses/#spliced-pangenome-graphs)
+- [Pantranscriptomes](https://github.com/vgteam/vg/wiki/Transcriptomic-analyses/#pantranscriptomes)
+- [Downstream analysis](https://github.com/vgteam/vg/wiki/Transcriptomic-analyses/#downstream-analyses)
 
 ## Spliced pangenome graphs
 
