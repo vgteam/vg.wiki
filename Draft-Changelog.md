@@ -28,6 +28,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg stats --to-tail` helptext now says "tail" instead of "head"
 * `vg filter --tsv-out` can output PHRED base quality scores (lets us get rid of xxd dependency in tests)
 * Added [GFAz](https://github.com/babyplutokurt/GFAz) input support to vg
+* `vg view` hint no longer makes it seem that it only takes `.vg`
+* Interactive chaining dotplots no longer mix minimizer pin point and anchor start positions
+* When reading in a GFA, node sequences are normalized (uppercased, non-ACGT converted to N) even if not strictly required for output format
 
 ## Updated Submodules
 
