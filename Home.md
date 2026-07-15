@@ -19,7 +19,6 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Troubleshooting]]
 * [[Programming with the vg API]]
 * [[Path Metadata Model]]
-* [[RDF:-for-VG]]
 
 ## Tutorials
 
@@ -56,6 +55,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Linear references and vg]]
 * [[VCF export with vg deconstruct]]
 * [[Getting alignment statistics with vg filter]]
+* [[RDF:-for-VG]]
 
 ## VG Project Management
 
