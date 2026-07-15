@@ -10,7 +10,7 @@ A pangenome reference can be made by smushing a bunch of linear references toget
 
 ### Download genomes
 
-Ensembl has some lovely strain genomes availabe for FTP.
+Ensembl has some lovely strain genomes available for FTP.
 
 ```bash
 mkdir ecoli
@@ -28,7 +28,7 @@ gunzip Escherichia_coli_o157_h7_str_sakai.ASM886v1.dna.chromosome.Chromosome.fa.
 
 ### Normalize names
 
-The Ensebml fasta is a bit odd. For example, `Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.dna.chromosome.Chromosome.fa` has the sequence identifier:
+The Ensebml FASTA is a bit odd. For example, `Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.dna.chromosome.Chromosome.fa` has the sequence identifier:
 
 ```
 >Chromosome dna:chromosome chromosome:ASM1942v1:Chromosome:1:4686137:1 REF
@@ -181,7 +181,7 @@ For one, the graph is fundamentally a sequence alignment between the two strains
 vg deconstruct --path ASM886v1 --contig-only-ref two_strains.vg > two_strains.vcf
 ```
 
-This will output a VCF treating every other path in the graph as a single-haplotype sample. We don't care about the `path_cover_N` paths; those are leftovers from augmenting. The variants for `ASM1942v1` are those implicitely encoded within the graph structure. Now turned into a simple flat VCF for perusal. Here are the relevant columsn from the first twenty lines (`cut -f1-10 two_strains.vcf | head -20`):
+This will output a VCF treating every other path in the graph as a single-haplotype sample. We don't care about the `path_cover_N` paths; those are leftovers from augmenting. The variants for `ASM1942v1` are those implicitly encoded within the graph structure. Now turned into a simple flat VCF for perusal. Here are the relevant columns from the first twenty lines (`cut -f1-10 two_strains.vcf | head -20`):
 
 ```
 ##fileformat=VCFv4.2
