@@ -19,6 +19,13 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Troubleshooting]]
 * [[Programming with the vg API]]
 * [[Path Metadata Model]]
+* [[RDF:-for-VG]]
+
+## Tutorials
+
+* Creating a graph from two *E. coli* assemblies: [[Graph & annotations for two E. coli strains]]
+* Large genomes, from graph construction to read alignment: [[Working with a whole genome variation graph]]
+* Linear vs. pangenome alignment comparisons: [[Evaluating alignment performance using simulation]]
 
 ## Graph / index construction
 
@@ -35,8 +42,6 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * `vg giraffe`: [[Giraffe best practices]]
 * `vg giraffe`: [[Mapping to a personalized reference with Haplotype Sampling|Haplotype Sampling]]
 * `vg mpmap`: [[Multipath alignments and vg mpmap]]
-* Large genomes tutorial: [[Working with a whole genome variation graph]]
-* Comparisons: [[Evaluating alignment performance using simulation]]
 
 ## Other VG tools
 
@@ -59,11 +64,6 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Draft Changelog]]
 * [[Testable Documentation]]
 * [[Debian Packaging]]
-
-## VG RDF
-
-* [[RDF:-for-VG]]
-* [2 ecoli genomes, with ensembl and uniprot annotation](/vgteam/vg/wiki/VG-RDF,-the-Ensembl-bacteria-E.-coli-genome-hack-attack)
 
 ## Understanding variation graphs
 
