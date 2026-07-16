@@ -28,7 +28,7 @@ gunzip Escherichia_coli_o157_h7_str_sakai.ASM886v1.dna.chromosome.Chromosome.fa.
 
 ### Normalize names
 
-The Ensebml FASTA is a bit odd. For example, `Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.dna.chromosome.Chromosome.fa` has the sequence identifier:
+The Ensembl FASTA is a bit odd. For example, `Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.dna.chromosome.Chromosome.fa` has the sequence identifier:
 
 ```
 >Chromosome dna:chromosome chromosome:ASM1942v1:Chromosome:1:4686137:1 REF
@@ -263,3 +263,5 @@ vg chunk --path "ASM1942v1:3984042-3984116" --context-steps 1 \
 ```
 
 ![output](https://github.com/user-attachments/assets/b5ad46e0-baa3-484d-be78-17aae2fc9782)
+
+Seems this gene has a SNP between the strains.
