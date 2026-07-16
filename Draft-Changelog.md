@@ -32,6 +32,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Interactive chaining dotplots no longer mix minimizer pin point and anchor start positions
 * When reading in a GFA, node sequences are normalized (uppercased, non-ACGT converted to N) even if not strictly required for output format
 * No more overlap in `vg help` output (fix regression due to new subcommand)
+* Minor README polish
 
 ## Updated Submodules
 
