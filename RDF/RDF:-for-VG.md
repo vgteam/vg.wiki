@@ -478,10 +478,8 @@ Maciek's VG/Fuseki/SPARQL recipe.
 
 In the VG root directory, generate a VG graph and export it to a turtle file:
 ```
-# Make a graph from a multi-sequence FASTA
-vg msga -f test/GRCh38_alts/FASTA/HLA/B-3106.fa -D > b3106.vg
-# Convert it to a Turtle file:
-vg view -p -r http://github.com/vgteam/vg -t b3106.vg > b3106.ttl
+# Convert graph to a Turtle file:
+vg view -p -r http://github.com/vgteam/vg -t msgas/hla_b.vg > b3106.ttl
 ```
 
 I'm on MacOS X, using the homebrew package manager:
