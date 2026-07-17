@@ -35,6 +35,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Minor README polish
 * vg can now build on Mac systems with htslib 1.24+ installed via Homebrew; no longer lets system htslib replace the vg-vendored version on accident
 * `vg msga` is removed; see [the vg wiki](https://github.com/vgteam/vg/wiki/Graph-&-annotations-for-two-E.-coli-strains#create-a-graph) for how to create a graph from sequences with alignment and `vg augment`, or use Minigraph-Cactus or PGGB instead.
+* Fix `make clean` and put under CI test
 
 ## Updated Submodules
 
