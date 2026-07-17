@@ -42,7 +42,7 @@ This doesn't really help for single paths, but as the number of paths increases 
 
 ![image](https://cloud.githubusercontent.com/assets/145425/10791417/49ad1668-7d80-11e5-83fe-7c67eea529f9.png)
 
-(You can render this with `vg msga -f GRCh38_alts/FASTA/HLA/K-3138.fa -B 256 -k 22 -K 11 -X 1 -E 4 -Q 22 -D | vg view -dpn - | dot -Tsvg -o K-3138.svg`.)
+(You can render this with `vg view -dpn msgas/hla_k.vg | dot -Tsvg -o K-3138.svg`.)
 
 ## Viewing alignments
 
