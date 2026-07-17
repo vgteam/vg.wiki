@@ -33,6 +33,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * When reading in a GFA, node sequences are normalized (uppercased, non-ACGT converted to N) even if not strictly required for output format
 * No more overlap in `vg help` output (fix regression due to new subcommand)
 * Minor README polish
+* vg can now build on Mac systems with htslib 1.24+ installed via Homebrew; no longer lets system htslib replace the vg-vendored version on accident
 
 ## Updated Submodules
 
