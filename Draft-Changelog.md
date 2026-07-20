@@ -11,15 +11,13 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg now ships its own Cairo and pixman libraries as submodues, to enable static builds on modern Ubuntu. These build with Meson; if needed, a new enough Meson will be installed on older Ubuntu via pipx by `make get-deps`.
 * Reverted #4926 due to crashes in the compiler in the emulated builds
 * vg Docker containers are now built on top of Ubuntu 26.04
-* `vg sift` is removed
-* `vg join` is removed
+* Deprecated subcommands removed: `vg sift`, `vg join`, `vg explode`
 * Smoother interface & errors for `vg circularize`; `vg circularize --describe` is removed (use `vg paths --list` instead).
 * Unit tests no longer use `vcf2tsv` and `fastahack`
 * Add hub labeling to distance index, which allows efficient exact shortest distance queries even in "oversized" snarls
 * Bug fix for minimizer, significant speed improvement
 * Update bash autocomplete files, and force them to remain up-to-date
 * `vg giraffe` now validates more options, including pairs of options describing min and max values of ranges
-* `vg explode` is removed
 * Descriptive error when creating a graph from FASTAs with duplicate names
 * `vg snarls --path-prefix` helptext no longer borked
 * vg now uses a more current bundled vcflib
