@@ -92,7 +92,7 @@ vg gbwt -x demo-promoted.vg --index-paths -g demo-reindexed.gbz --gbz-format
 
 When there are a lot of haplotypes stored in a GBWT or GBZ, it can be infeasible to convert to `.vg` format and back to manipulate the references. In this case, you can edit the GBWT or GBZ file to adjust how the stored paths are interpreted.
 
-In a GBWT or GBZ, some samples have reference paths, and other samples have haplotype paths. The samples which have reference paths are stored in a `reference_samples` tag in the GBWT tags section, analogous to the `RS` GFA header tag that vg supports. This tag contains a [space-separated](https://github.com/jltsiren/gbwtgraph/blob/58e22d6ff078e7326bf44ddf58a98c6592681ba6/src/utils.cpp#L31-L32) list of reference sample names (e.g. `RS:Z:GRCh38 CHM13`). See [[File Formats]] for further information.
+In a GBWT or GBZ, some samples have reference paths, and other samples have haplotype paths. The samples which have reference paths are stored in a `reference_samples` tag in the GBWT tags section, analogous to the `RS` GFA header tag that vg supports. This tag contains a [space-separated](https://github.com/jltsiren/gbwtgraph/blob/58e22d6ff078e7326bf44ddf58a98c6592681ba6/src/utils.cpp#L31-L32) list of reference sample names (e.g. `RS:Z:GRCh38 CHM13`). See [[Extra details on vg file formats]] for further information.
 
 If we look at this tag in the GBZ file with a reference that we just prepared:
 
