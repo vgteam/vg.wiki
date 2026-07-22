@@ -36,6 +36,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * Fix `make clean` and put under CI test
 * Add `--cluster-min-len` option to `vg deconstruct` that sets threshold for when allele-merging (`-L`) is applied
 * `vg call` errors about not finding reference paths are more descriptive
+* `vg stats -R --snarl-sample` more robust for reverse-strand or chopped up references.
+
 
 ## Updated Submodules
 
