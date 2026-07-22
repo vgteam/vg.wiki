@@ -35,6 +35,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg msga` is removed; see [the vg wiki](https://github.com/vgteam/vg/wiki/Graph-&-annotations-for-two-E.-coli-strains#create-a-graph) for how to create a graph from sequences with alignment and `vg augment`, or use Minigraph-Cactus or PGGB instead.
 * Fix `make clean` and put under CI test
 * Add `--cluster-min-len` option to `vg deconstruct` that sets threshold for when allele-merging (`-L`) is applied
+* `vg call` errors about not finding reference paths are more descriptive
 
 ## Updated Submodules
 
