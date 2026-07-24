@@ -37,6 +37,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Add `--cluster-min-len` option to `vg deconstruct` that sets threshold for when allele-merging (`-L`) is applied
 * `vg call` errors about not finding reference paths are more descriptive
 * `vg stats -R --snarl-sample` more robust for reverse-strand or chopped up references.
+* GFAz input now uses GFAz’s public streaming decoder API, including support for unseekable input streams. This follows up on #4861 and moves the remaining GFAz format interpretation out of vg.
 
 
 ## Updated Submodules
