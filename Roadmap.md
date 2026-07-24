@@ -83,7 +83,6 @@ These are things we would like to do eventually.
         * [ ] Update `vg vectorize` to modern, system Vowpal Wabbit
         * [ ] Or pull it out into its own submodule and remove Vowpal Wabbit dependency from vg
     * [ ] `vg genotype`
-    * [ ] `vg srpe`
 
 ## Research
 
