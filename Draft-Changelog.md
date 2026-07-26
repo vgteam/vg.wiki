@@ -39,6 +39,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg stats -R --snarl-sample` more robust for reverse-strand or chopped up references.
 * GFAz input now uses GFAz’s public streaming decoder API, including support for unseekable input streams. This follows up on #4861 and moves the remaining GFAz format interpretation out of vg.
 * `scripts/chunked_call` prints out a deprecation warning
+* `vg paths -N` removed. There is now only one way to make gref paths, with `-u` and this auto-assigns the name to `gref_<REF_SAMPLE>`
+* The simpler naming scheme is used by `deconstruct` and `call` to not make confusing vcfs with both base reference and gref references inside
 
 
 ## Updated Submodules
