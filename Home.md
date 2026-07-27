@@ -47,7 +47,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Linear references and vg]]
 * [[Dealing with huge datasets|Indexing Huge Datasets]]
 * [[Building and manipulating GBWTs with vg gbwt|VG GBWT Subcommand]]
-* [[RDF|RDF:-for-VG]]
+* [[RDF|RDF: for VG]]
 
 ## Understanding our data formats
 
