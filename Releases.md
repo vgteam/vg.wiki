@@ -63,6 +63,8 @@ To cut a new release:
     ```
 6. [ ] Build and upload a static Linux binary (/bin/vg file) for the release (Mac OS X can't build static binaries). Do this from an existing vg clone.
     ```
+    git clone --recursive https://github.com/vgteam/vg.git
+    cd vg
     git remote add upstream https://github.com/vgteam/vg.git || true
     git fetch --tags upstream
     LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)"
