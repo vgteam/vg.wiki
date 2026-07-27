@@ -3,14 +3,15 @@
 
 NAME
 ====
-vg - variation graph tool, vg version v1.75.0 "Spike".
+vg - variation graph tool, vg version v1.76.0 "Chomper".
+
 
 DESCRIPTION
 ====
 
-vg is a toolkit for variation graph data structures, interchange formats, alignment, genotyping, and variant calling methods.
+[vg](https://github.com/vgteam/vg) is a toolkit for variation graph data structures, interchange formats, alignment, genotyping, and variant calling methods.
 
-For more in-depth explanations of tools and workflows, see the [vg wiki page](https://github.com/vgteam/vg/wiki).
+For more in-depth explanations of tools and workflows, see the [general wiki page](https://github.com/vgteam/vg/wiki).
 
 
 
@@ -18,53 +19,81 @@ For more in-depth explanations of tools and workflows, see the [vg wiki page](ht
 
 SYNOPSIS
 ====
-This is an incomplete list of vg subcommands. For a complete list, run `vg help`.
 
 - **Graph construction and indexing**
-    See the [wiki page](https://github.com/vgteam/vg/wiki/Index-Types) for an overview of vg indexes.
+    See the [wiki page](https://github.com/vgteam/vg/wiki/File-Types) for an overview of file types.
     - [`vg autoindex`](#autoindex): automatically construct a graph and indexes for a specific workflow (e.g. giraffe, rpvg). [wiki page](https://github.com/vgteam/vg/wiki/Automatic-indexing-for-read-mapping-and-downstream-inference)
     - [`vg construct`](#construct): manually construct a graph from a reference and variants. [wiki page](https://github.com/vgteam/vg/wiki/Construction)
-    - [`vg index`](#index): manually build individual indexes (xg, distance, GCSA, etc). [wiki page](https://github.com/vgteam/vg/wiki/Index-Construction) 
     - [`vg gbwt`](#gbwt): manually build and manipulate GBWTs and indexes (GBWTgraph, GBZ, r-index). [wiki page](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand)
-    - [`vg minimizer`](#minimizer): manually build a minimizer index for mapping. 
     - [`vg haplotypes`](#haplotypes): haplotype sample a graph. Recommended for mapping with giraffe. [wiki page](https://github.com/vgteam/vg/wiki/Haplotype-Sampling)
+    - [`vg index`](#index): manually build individual indexes (xg, distance, GCSA, etc). [wiki page](https://github.com/vgteam/vg/wiki/Index-Construction) 
+    - [`vg minimizer`](#minimizer): manually build a minimizer index for mapping. 
+    - [`vg rna`](#rna): construct splicing graphs and pantranscriptomes. [wiki page](https://github.com/vgteam/vg/wiki/Transcriptomic-analyses). Also see [rpvg](https://github.com/jonassibbesen/rpvg) 
 - **Read mapping**
     - [`vg giraffe`](#giraffe): fast haplotype-aware short read alignment. [wiki page](https://github.com/vgteam/vg/wiki/Mapping-short-reads-with-Giraffe)
+    - [`vg map`](#map): MEM-based read alignment.
     - [`vg mpmap`](#mpmap): splice-aware multipath alignment of short reads. [wiki page](https://github.com/vgteam/vg/wiki/Multipath-alignments-and-vg-mpmap)
-    - [`vg map`](#map): MEM-based read alignment. [wiki page](https://github.com/vgteam/vg/wiki/Working-with-a-whole-genome-variation-graph)
 - **Downstream analyses**
-    - [`vg pack`](#pack): convert alignments to a compact coverage index. Used with [vg call](#call)
     - [`vg call`](#call): call or genotype VCF variants. Uses [vg pack](#pack). [wiki page](https://github.com/vgteam/vg/wiki/SV-Genotyping-and-variant-calling)
-    - [`vg rna`](#rna): construct splicing graphs and pantranscriptomes. [wiki page](https://github.com/vgteam/vg/wiki/Transcriptomic-analyses). Also see [rpvg](https://github.com/jonassibbesen/rpvg) 
     - [`vg deconstruct`](#deconstruct): create a VCF from variation in the graph. [wiki page](https://github.com/vgteam/vg/wiki/VCF-export-with-vg-deconstruct)
+    - [`vg depth`](#depth): calculate path coverage depth or aggregate alignment coverage Also see [vg pack](#pack)
+    - [`vg genotype`](#genotype): alternative, less-tested, FreeBayes-like genotyper.
+    - [`vg mcmc`](#mcmc): find haplotypes using MCMC methods on reads.
+    - [`vg pack`](#pack): convert alignments to a compact coverage index. Used with [vg call](#call)
+    - [`vg primers`](#primers): filter primers based on variation in a graph. [wiki page](https://github.com/vgteam/vg/wiki/Primer-Filter)
+    - [`vg viz`](#viz): visualize a graph. [wiki page](https://github.com/vgteam/vg/wiki/Complex-graph-visualization#using-vg-viz)
 - **Working with read alignments**
-    - [`vg gamsort`](#gamsort): sort a GAM/GAF file or index a sorted GAM file.
+    - [`vg augment`](#augment): embed alignments into a graph.
     - [`vg filter`](#filter): filter alignments by properties.
-    - [`vg surject`](#surject): project alignments on a graph onto a linear reference (gam/gaf->bam/sam/cram).
-    - [`vg inject`](#inject): project alignments on a linear reference onto a graph (bam/sam/cram->gam/gaf).
+    - [`vg gamcompare`](#gamcompare): compare GAM-format alignments to a truth.
+    - [`vg gampcompare`](#gampcompare): compare [GAMP-format alignments](https://github.com/vgteam/vg/wiki/Multipath-alignments-and-the-GAMP-format) to a truth.
+    - [`vg gamsort`](#gamsort): sort a GAM/GAF file or index a sorted GAM file.
     - [`vg sim`](#sim): simulate reads from a graph. [wiki page](https://github.com/vgteam/vg/wiki/Simulating-reads-with-vg-sim)
 - **Graph and read statistics**
-    - [`vg stats`](#stats): get stats about the graph.
-    - [`vg paths`](#paths): get stats about the paths. [wiki page](https://github.com/vgteam/vg/wiki/Path-Metadata-Model)
-    - [`vg gbwt`](#gbwt): get stats about a GBWT.
+    - [`vg chains`](#chains): get top-level chains from graph. [wiki page](https://github.com/vgteam/vg/wiki/Snarls-and-chains)
+    - [`vg dotplot`](#dotplot): get dotplot matrix for paths in graph.
     - [`vg filter`](#filter): get stats about alignments (use `--tsv-out`).
+    - [`vg gbwt`](#gbwt): get stats about a GBWT. [wiki page](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand)
+    - [`vg paths`](#paths): get stats about the paths. [wiki page](https://github.com/vgteam/vg/wiki/Path-Metadata-Model)
+    - [`vg snarls`](#snarls): get a list of snarls within the graph. [wiki page](https://github.com/vgteam/vg/wiki/Snarls-and-chains)
+    - [`vg stats`](#stats): get stats about the graph.
 - **Manipulating a graph**
-    - [`vg mod`](#mod): filter, transform, and edit the graph.
-    - [`vg prune`](#prune): prune the graph for GCSA2 indexing.
-    - [`vg ids`](#ids): manipulate graph node ids.
-    - [`vg combine`](#combine): merge graphs into a combined graph. Useful for per-chromosome graphs.
-    - [`vg paths`](#paths): manipulate paths in a graph.
-    - [`vg gbwt`](#gbwt): manipulate GBWTs and associated indexes. [wiki page](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand)
     - [`vg annotate`](#annotate): annotate a graph or alignments.
+    - [`vg circularize`](#circularize): connect head and tail nodes to circularize paths.
+    - [`vg clip`](#clip): remove variation from a graph.
+    - [`vg combine`](#combine): merge graphs into a combined graph. Useful for per-chromosome graphs.
+    - [`vg mask`](#mask): N-mask regions of a graph.
+    - [`vg mod`](#mod): filter, transform, and edit the graph.
+    - [`vg gbwt`](#gbwt): manipulate GBWTs and associated indexes. [wiki page](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand)
+    - [`vg ids`](#ids): manipulate graph node ids.
+    - [`vg paths`](#paths): manipulate paths in a graph. [wiki page](https://github.com/vgteam/vg/wiki/Path-Metadata-Model)
+    - [`vg prune`](#prune): prune the graph for GCSA2 indexing.
+    - [`vg simplify`](#simplify): simplify graph by removing small leaf sites or rare variants.
 - **Conversion between formats**
     - [`vg convert`](#convert): convert between handle graph formats and GFA, and between alignment formats.
-    - [`vg view`](#view): convert between non-handle graph formats and alignment formats (dot, json, turtle...).
-    - [`vg surject`](#surject): project alignments on a graph onto a linear reference (gam/gaf->bam/sam/cram).
     - [`vg inject`](#inject): project alignments on a linear reference onto a graph (bam/sam/cram->gam/gaf).
-    - [`vg paths`](#paths): extract a fasta from a graph. [wiki page](https://github.com/vgteam/vg/wiki/Extracting-a-FASTA-from-a-Graph)
+    - [`vg paths`](#paths): extract a fasta from a graph. [wiki page](https://github.com/vgteam/vg/wiki/Linear-references-and-vg)
+    - [`vg surject`](#surject): project alignments on a graph onto a linear reference (gam/gaf->bam/sam/cram).
+    - [`vg vectorize`](#vectorize): export GAM alignments to other vector formats.
+    - [`vg view`](#view): convert between non-handle graph formats and alignment formats (dot, json, turtle...).
 - **Subgraph extraction**
     - [`vg chunk`](#chunk): split a graph and/or alignment into smaller chunks.
     - [`vg find`](#find): use an index to find nodes, edges, kmers, paths, or positions.
+    - [`vg paths`](#paths): subset a graph to keep or remove particular paths.
+    - [`vg trace`](#trace): extract (sub-)haplotypes from a graph.
+- **Extremely specific analyses** (i.e. don't use unless you know what you're doing)
+    - [`vg align`](#align): run highly configurable alignment of a single sequence.
+    - [`vg chain`](#chain): run an anchor chaining problem as specified in a JSON.
+    - [`vg cluster`](#cluster): run only the seed-clustering step of an alignment.
+    - [`vg zipcode`](#zipcode): test zipcode functionality on given GAM reads.
+- **Developer tools**
+    - [`vg benchmark`](#benchmark): run basic graph benchmarks.
+    - [`vg bench-dist-query`](#bench-dist-query): run distance indexing benchmarks.
+    - [`vg describe`](#describe): determine file format of input. [wiki page](https://github.com/vgteam/vg/wiki/File-Types)
+    - [`vg help`](#help): display all subcommands.
+    - [`vg test`](#test): run unit tests.
+    - [`vg validate`](#validate): check if a graph is well-formed.
+    - [`vg version`](#version): display current version number.
 
 
 
@@ -72,6 +101,36 @@ This is an incomplete list of vg subcommands. For a complete list, run `vg help`
 
 COMMANDS
 ====
+<a id="align"/>
+
+## align: local alignment
+
+
+```
+usage: vg align [options] <graph.vg> >alignments.gam
+options:
+  -s, --sequence STR       align STR to the graph using partial order alignment
+  -Q, --seq-name STR       name the sequence using this value
+  -j, --json               output alignments in JSON format (default GAM)
+  -m, --match N            use this match score [1]
+  -M, --mismatch N         use this mismatch penalty [4]
+      --score-matrix FILE  use this 5x5 integer substitution scoring matrix
+  -g, --gap-open N         use this gap open penalty [6]
+  -e, --gap-extend N       use this gap extension penalty [1]
+  -T, --full-l-bonus N     use this bonus for full length alignments [5]
+  -b, --banded-global      use the banded global alignment algorithm
+  -p, --pinned             pin the (local) alignment traceback to
+                           the optimal edge of the graph
+  -L, --pin-left           pin first instead of last bases of the graph/sequence
+  -w, --between POS,POS    align the sequence between the two positions,
+                           specified as node ID, + or -, offset
+  -r, --reference STR      don't use a graph: run SSW alignment between -s / -r
+  -D, --debug              print out score matrices and other debugging info
+  -h, --help               print this help message to stderr and exit
+
+```
+
+
 <a id="annotate"/>
 
 ## annotate: annotate alignments with graphs and graphs with alignments
@@ -102,6 +161,43 @@ alignment annotation options:
   -P, --progress         show progress
   -t, --threads N        use the specified number of threads
   -h, --help             print this help message to stderr and exit
+
+```
+
+
+<a id="augment"/>
+
+## augment: augment a graph from an alignment
+
+
+```
+usage: vg augment [options] <graph.vg> [alignment.gam] > augmented_graph.vg
+Embed GAM alignments into a graph to facilitate variant calling
+
+general options:
+  -i, --include-paths        merge paths implied by alignments into the graph
+  -S, --keep-softclips       include softclips from alignments (cut by default)
+  -B, --label-paths          use alignments only to label graph, not augment
+  -Z, --translation FILE     save translations from augmented back to base graph
+  -A, --alignment-out FILE   save augmented GAM reads
+  -F, --gaf                  expect (and write) GAF instead of GAM
+  -s, --subgraph             graph is a subgraph of the one used to create GAM.
+                             ignore alignments with missing nodes
+  -m, --min-coverage N       minimum coverage of a breakpoint required for it
+                             to be added to the graph
+  -c, --expected-cov N       expected coverage, used for memory tuning [128]
+  -q, --min-baseq N          ignore edits with mean base quality < N
+  -Q, --min-mapq N           ignore alignments with mapping quality < N
+  -N, --max-n FLOAT          maximum fraction of N bases in an edit
+                             for it to be included [0.25]
+  -E, --edges-only           only edges implied by reads, ignoring edits
+  -h, --help                 print this help message to stderr and exit
+  -p, --progress             show progress
+  -v, --verbose              print info and warnings about VCF generation
+  -t, --threads N            number of threads (for 1st pass with -m or -q)
+loci file options:
+  -l, --include-loci FILE    merge all alleles in loci into the graph
+  -L, --include-gt FILE      merge only alleles in called genotypes into graph
 
 ```
 
@@ -137,6 +233,39 @@ logging and computation:
                          [1/2 of available]
   -t, --threads NUM      number of threads [all available]
   -V, --verbosity NUM    log to stderr {0 = none, 1 = basic, 2 = debug}[1]
+  -h, --help             print this help message to stderr and exit
+
+```
+
+
+<a id="bench-dist-query"/>
+
+## bench-dist-query: benchmark distance query speed across multiple indexes
+
+
+```
+usage: vg bench-dist-query -g <graph.gbz> -d <index1.dist> [-d <index2.dist> ...] [options] >report.tsv
+options:
+  -g, --graph FILE         path to input GBZ graph file
+  -d, --dist FILE          path to distance index file (repeatable)
+  -q, --numQueries N       number of queries to run (default: 10000)
+  -s, --save-queries FILE  save generated queries to FILE for reproducibility
+  -Q, --load-queries FILE  load queries from FILE instead of generating new ones
+  -p, --progress           show progress
+  -h, --help               print this help message to stderr and exit
+
+```
+
+
+<a id="benchmark"/>
+
+## benchmark: run and report on performance benchmarks
+
+
+```
+usage: vg benchmark [options] >report.tsv
+options:
+  -p, --progress         show progress
   -h, --help             print this help message to stderr and exit
 
 ```
@@ -212,6 +341,44 @@ general options:
       --progress            show progress
   -t, --threads N           number of threads to use
   -h, --help                print this help message to stderr and exit
+
+```
+
+
+<a id="chain"/>
+
+## chain: run a serialized chaining problem
+
+
+```
+usage: vg chain [options] input.json
+options:
+  -p, --progress                     show progress
+  -r, --recombination-penalty INT    set recombination penalty (default: 0)
+  -h, --help                         print this help message to stderr and exit
+
+```
+
+
+<a id="chains"/>
+
+## chains: extract handles in top-level chains
+
+
+```
+usage: vg chains [options] graph input > output
+
+Extracts handles in top-level chains from a distance index or a snarl file.
+
+Output options:
+  -o, --output FILE  write the output to FILE
+  -b, --binary       output binary format (default)
+  -g, --gfa          output GFA paths using jumps
+
+Other options:
+  -h, --help         print this help message to stderr and exit
+  -p, --progress     report progress to stderr
+
 
 ```
 
@@ -294,6 +461,121 @@ general:
 ```
 
 
+<a id="circularize"/>
+
+## circularize: circularize a path within a graph
+
+
+```
+usage: vg circularize [options] <graph.vg> > [circularized.vg]
+Make specific paths or nodes in a graph circular by connecting head/tail.
+
+options:
+  -p, --path NAME         circularize the path [may repeat]
+  -P, --pathfile FILE     circularize all paths in the provided file
+  -a, --head ID           circularize a head and tail node (must provide a tail)
+  -z, --tail ID           circularize a head and tail node (must provide a head)
+  -h, --help              print this help message to stderr and exit
+
+```
+
+
+<a id="clip"/>
+
+## clip: remove BED regions (other other nodes from their snarls) from a graph
+
+
+```
+usage: vg [options] <graph>
+Chop out variation within path intervals of a vg graph
+
+input options: 
+  -b, --bed FILE             BED regions for path intervals of graph to target
+  -r, --snarls FILE          snarls from vg snarls (recomputed if unspecified
+                             and -n, -e, -N, -E, -a, -l, -L, or -D used)
+depth clipping options: 
+  -d, --depth N              clip out nodes and edges with path depth below N
+                             use snarl selection/BED options to target regions
+stub clipping options:
+  -s, --stubs                clip out all stubs, i.e. nodes with degree-0 sides
+                             that aren't on reference
+  -S, --stubbify-paths       clip out all edges neccessary so that selected
+                             reference paths have exactly two stubs
+snarl selection and clipping options:
+  -n, --min-nodes N          clip out snarls with >N nodes
+  -e, --min-edges N          clip out snarls with >N edges
+  -i, --min-bases N          clip out snarls with >N bases
+  -N, --min-nodes-shallow N  clip out snarls with >N nodes,
+                             ignoring nested snarls
+  -E, --min-edges-shallow N  clip out snarls with >N edges,
+                             ignoring nested snarls
+  -a, --min-avg-degree N     clip out snarls with average degree > N
+  -A, --min-reflen N         ignore snarls with reference traversal span < N bp
+  -l, --max-reflen-prop F    ignore snarls with reference traversal span > F
+                             (0<=F<=1) of the whole reference path
+  -L, --max-reflen N         ignore snarls with reference traversal span > N bp
+  -g, --net-edges            only clip net-edges inside snarls
+  -G, --top-net-edges        only clip net-edges inside top-level snarls
+big deletion edge clipping options:
+  -D, --max-deletion-edge N  clip out all edges whose endpoints have
+                             distance > N on a reference path
+  -c, --context N            search up to at most N steps from reference paths
+                             for candidate deletion edges [1]
+general options: 
+  -P, --path-prefix STR      do not clip out alleles on paths beginning with STR
+                             (specify such references with -P or -b; may repeat)
+  -m, --min-fragment-len N   don't write novel path fragment if < N bp long
+  -B, --output-bed           write BED-style file of intervals,
+                             instead of clipped grap. columns 4-9 are:
+                             snarl node-count edge-count shallow-node-count
+                             shallow-edge-count avg-degree
+  -t, --threads N            number of threads to use [all available]
+  -v, --verbose              print some logging messages
+  -h, --help                 print this help message to stderr and exit
+
+```
+
+
+<a id="cluster"/>
+
+## cluster: find and cluster mapping seeds
+
+
+```
+usage: vg cluster [options] input.gam > output.gam
+Find and cluster mapping seeds.
+
+basic options:
+  -h, --help                    print this help message to stderr and exit
+  -x, --xg-name FILE            use this XG index or graph (required)
+  -f, --gbz-format              input graph is GBZ format (has graph & GBWT)
+  -g, --gcsa-name FILE          use FILE & FILE.lcp GCSA2/LCP index pair
+  -G, --gbwt-name FILE          use this GBWT
+  -B, --gbwtgraph-name FILE     use this GBWTGraph
+  -m, --minimizer-name FILE     use this minimizer index
+  -l, --long-reads              minimizer index is for long reads
+  -d, --dist-name FILE          cluster using this distance index (required)
+  -p, --prefix PREFIX           prefix to find indexes at
+  -c, --hit-cap INT             use all minimizers with at most INT hits [10]
+  -C, --hard-hit-cap INT        ignore minimizers with more than INT hits [500]
+  -a, --hits-above INT          output minimizers with at least INT hits [inf]
+  -S, --sequences-only          only output -s sequences of minimizers,
+                                no clustering/ziptree (overrides -Z)
+  -F, --score-fraction FLOAT    select minimizers between -c/-C until
+                                score is FLOAT of total [0.9]
+  -U, --max-min INT             use at most INT minimizers, 0 for no limit [500]
+  -b, --num-bp-per-min INT      use maximum of number minimizers calculated by
+                                READ_LENGTH / INT and --max-min [1000]
+  -D, --downsample-min INT      downsample minimizers with windows of length
+                                read length/INT, 0 for no downsampling [0]
+  -z, --zip-codes FILE          file containing ip codes not in the minimizers
+  -Z, --zip-tree                create a zipcode tree instead of clustering
+computational parameters:
+  -t, --threads INT             number of compute threads to use
+
+```
+
+
 <a id="combine"/>
 
 ## combine: merge multiple graph files together
@@ -371,7 +653,7 @@ shared construction options:
 ```
 usage: vg convert [options] <input-graph>
 input options:
-  -g, --gfa-in               input in GFA format
+  -g, --gfa-in               input in GFA or GFAZ format
   -r, --in-rgfa-rank N       import rgfa tags with rank <= N as paths [0]
       --ref-sample STR       change haplotypes for this sample to
                              reference paths (may repeat)
@@ -452,11 +734,79 @@ options:
                            for reference if possible (i.e. only one ref sample)
   -L, --cluster F          cluster traversals whose (handle) Jaccard coefficient
                            is >= F together [1.0; experimental]
+      --cluster-min-len N  only apply -L clustering at sites with at least one
+                           non-boundary traversal >= N bp (50 = SVs only,
+                           0 = always) [0]
   -R, --star-allele        use *-alleles to represent haplotypes that span the
                            parent but don't traverse nested sites (requires -a)
   -t, --threads N          use N threads
   -v, --verbose            print some status messages
   -h, --help               print this help message to stderr and exit
+
+```
+
+
+<a id="depth"/>
+
+## depth: estimate sequencing depth
+
+
+```
+usage: vg depth [options] <graph>
+options:
+packed coverage depth (print 1-based positional depths along path):
+  -k, --pack FILE        supports created from vg pack for given input graph
+  -d, --count-dels       count deletion edges within the bin
+                         as covering reference positions
+GAM/GAF coverage depth (print <mean> <stddev> for depth):
+  -g, --gam FILE         read alignments from this GAM file ('-' for stdin)
+  -a, --gaf FILE         read alignments from this GAF file ('-' for stdin)
+  -n, --max-nodes N      maximum nodes to consider [1000000]
+  -s, --random-seed N    random seed for sampling nodes to consider
+  -Q, --min-mapq N       ignore alignments with mapping quality < N [0]
+path coverage depth (print 1-based positional depths along path):
+   activate by specifiying -p without -k
+  -c, --count-cycles     count each time a path steps on a position
+                         (by default paths are only counted once)
+common options:
+  -p, --ref-path NAME    reference path to call on (may repeat; defaults all)
+  -P, --paths-by STR     select the paths with the given name prefix
+  -b, --bin-size N       bin size (in bases) [1]
+                         2 extra columns printed when N>1: bin-end-pos & stddev
+  -m, --min-coverage N   ignore nodes with less than N coverage depth [1]
+  -t, --threads N        number of threads to use [all available]
+  -h, --help             print this help message to stderr and exit
+
+```
+
+
+<a id="describe"/>
+
+## describe: identify and describe files
+
+
+```
+usage: vg describe <file1> [<file2> ...]
+
+Identify and describe files based on readily available information.
+
+Options:
+  -h, --help   print this help message to stderr and exit
+
+
+```
+
+
+<a id="dotplot"/>
+
+## dotplot: generate the dotplot matrix from the embedded paths in an xg index
+
+
+```
+usage: vg dotplot [options]
+options:
+  -x, --xg FILE         use the graph or the XG index FILE
+  -h, --help            print this help message to stderr and exit
 
 ```
 
@@ -546,7 +896,7 @@ usage: vg find [options] >sub.vg
 options:
   -h, --help                  print this help message to stderr and exit
 graph features:
-  -x, --xg-name FILE          use this xg index or graph (instead of rocksdb db)
+  -x, --xg-name FILE          use this xg index or graph
   -n, --node ID               find node(s), return 1-hop context as graph
   -N, --node-list FILE        whitespace or line delimited list of nodes to grab
       --mapping FILE          include nodes mapping to the selected node IDs
@@ -597,6 +947,50 @@ sequences:
                               if -P not used, best path chosen heurstically
   -Q, --paths-named STR       return all paths with name prefix STR (may repeat)
                               (deprecated)
+
+```
+
+
+<a id="gamcompare"/>
+
+## gamcompare: compare alignment positions
+
+
+```
+usage: vg gamcompare aln.gam truth.gam >output.gam
+
+options:
+  -d, --distance-index FILE  use distances from this distance index
+                             instead of path position annotations
+  -r, --range N              distance within which to consider reads correct
+  -n, --rename Q=T           treat query contig Q as truth contig T (may repeat)
+  -I, --ignore T             ignore the given truth contig name (may repeat)
+  -o, --output-gam FILE      output GAM to FILE instead of standard output
+  -T, --tsv                  output TSV (correct, mq, aligner, read)
+                             compatible with plot-qq.R to standard output
+  -a, --aligner STR          aligner name for TSV output ["vg"]
+  -s, --score-alignment      get alignment correctness score (higher is better)
+  -t, --threads N            number of threads to use
+  -h, --help                 print this help message to stderr and exit
+
+```
+
+
+<a id="gampcompare"/>
+
+## gampcompare: compare multipath alignment positions
+
+
+```
+usage: vg gampcompare [options] alngraph.xg aln.gamp truth.gam > output.tsv
+
+options:
+  -G, --gam          alignments are in GAM format rather than GAMP
+  -r, --range N      distance within which to consider reads correct [100]
+  -a, --aligner STR  aligner name for TSV output ["vg"]
+  -d, --distance     report minimum distance along path rather than correctness
+  -t, --threads N    number of threads to use [1]
+  -h, --help         print this help message to stderr and exit
 
 ```
 
@@ -754,6 +1148,41 @@ Step 8: Paths (one input GBWT):
 ```
 
 
+<a id="genotype"/>
+
+## genotype: genotype (or type) graphs, GAMS, and VCFs
+
+
+```
+usage: vg genotype [options] <graph.vg> alignments.gam > <calls.vcf>
+Compute genotypes from a graph and a collection of reads
+
+options:
+  -j, --json                   output in JSON
+  -v, --vcf                    output in VCF
+  -V, --recall-vcf FILE        recall variants in a specific VCF file.
+  -F, --fasta FILE             use this linear reference
+  -I, --insertions FILE        use reference insertions in this FASTA file
+  -r, --ref PATH               use the given path name as the reference path
+  -c, --contig NAME            use the given name as the VCF contig name
+  -s, --sample NAME            name the sample in the VCF with the given name
+  -o, --offset INT             offset variant positions by this amount
+  -l, --length INT             override total sequence length
+  -a, --augmented FILE         dump augmented graph to FILE
+  -Q, --ignore-mapq            do not use mapping qualities
+  -A, --no-indel-realign       disable indel realignment
+  -d, --het-prior-denom FLOAT  denominator for prior prob of heterozygousness
+  -P, --min-per-strand INT     min unique reads per strand for a called allele
+  -E, --no-embed               don't embed GAM edits into graph
+  -T, --traversal STR          traversal finder to use [adaptive]
+                               {reads, exhaustive, representative, adaptive}
+  -p, --progress               show progress
+  -t, --threads N              number of threads to use
+  -h, --help                   print this help message to stderr and exit
+
+```
+
+
 <a id="giraffe"/>
 
 ## giraffe: fast haplotype-aware read alignment
@@ -812,6 +1241,135 @@ output options:
                                 or HTSlib .dict, for HTSLib @SQ headers
       --ref-name NAME           name of reference in the graph for HTSlib output
       --named-coordinates       make GAM/GAF output in named-segment (GFA) space
+      --add-graph-aln           annotate linear formats with graph alignment
+      --left-align              attempt to left-align indels in linear formats
+                                in the GR tag as a cs-style difference string
+      --off-ref-position        annotate off-reference mappings in HTSLib output
+                                with the nearest reference position in NR tag
+  -n, --discard                 discard all output alignments (for profiling)
+      --output-basename NAME    write output to a GAM file with the given prefix
+                                for each setting combination. Setting values for
+                                many other options can be provided as ranges
+                                in the format start[:end[:step]], with end
+                                being inclusive.
+      --report-name FILE        write a TSV of output file and mapping speed
+      --show-work               log how the mapper comes to its conclusions
+                                about mapping locations (use one read at a time)
+Giraffe parameters:
+  -E, --rec-mode                activate recombination-aware mode
+      --no-rec-mode             deactivate recombination-aware mode
+  -A, --rescue-algorithm NAME   use this rescue algorithm [dozeu]
+                                {none / dozeu / gssw}
+      --fragment-mean FLOAT     force fragment length distribution to have this
+                                mean (requires --fragment-stdev)
+      --fragment-stdev FLOAT    force fragment length distribution to have this
+                                standard deviation (requires --fragment-mean)
+      --set-refpos              set refpos field on reads
+                                to reference path positions they visit
+      --track-provenance        track how internal intermediate alignment
+                                candidates were arrived at
+      --track-correctness       track if internal intermediate alignment
+                                candidates are correct
+                                (implies --track-provenance)
+      --track-position          coarsely track linear reference positions of
+                                good intermediate alignment candidates
+                                (implies --track-provenance)
+      --haplotype-positions     index all haplotypes for position reporting
+program options:
+  --watchdog-timeout INT                    complain after INT seconds working on a read or read pair [10]
+  --log-reads                               log each read being mapped
+  --no-log-reads                            opposite of --log-reads
+  -B, --batch-size INT                      complain after INT seconds working on a read or read pair [512]
+  -P, --prune-low-cplx                      prune short and low complexity anchors during linear format realignment (on by default for long reads)
+  --no-prune-low-cplx                       opposite of --prune-low-cplx
+scoring options:
+  --match INT                               use this match score [1]
+  --mismatch INT                            use this mismatch penalty [4]
+  --gap-open INT                            use this gap open penalty [6]
+  --gap-extend INT                          use this gap extension penalty [1]
+  --full-l-bonus INT                        the full-length alignment bonus [5]
+result options:
+  -M, --max-multimaps INT                   produce up to INT alignments for each read [1]
+  --supplementary                           identify and report supplementary alignments
+  --no-supplementary                        opposite of --supplementary
+computational parameters:
+  -c, --hit-cap INT                         use all minimizers with at most INT hits [10]
+  -C, --hard-hit-cap INT                    ignore all minimizers with more than INT hits [500]
+  -F, --score-fraction FLOAT                select minimizers between hit caps until score is FLOAT of total [0.9]
+  -U, --max-min INT                         use at most INT minimizers, 0 for no limit [500]
+  --min-coverage-flank INT                  when trying to cover the read with minimizers, count INT towards the coverage of each minimizer on each side [250]
+  --num-bp-per-min INT                      use maximum of number minimizers calculated by READ_LENGTH / INT and --max-min [1000]
+  --downsample-window-length INT            maximum window length for downsampling [18446744073709551615]
+  --downsample-window-count INT             downsample minimizers with windows of length read_length/INT, 0 for no downsampling [0]
+  -D, --distance-limit INT                  cluster using this distance limit [200]
+  --min-extensions INT                      extend at least INT clusters [2]
+  -e, --max-extensions INT                  extend up to INT clusters [800]
+  -a, --max-alignments INT                  align up to INT extensions [8]
+  -s, --cluster-score FLOAT                 only extend clusters if they are within INT of the best score [50]
+  -S, --pad-cluster-score FLOAT             also extend clusters within INT of above threshold to get a second-best cluster [20]
+  -u, --cluster-coverage FLOAT              only extend clusters if they are within FLOAT of the best read coverage [0.3]
+  --max-extension-mismatches INT            maximum number of mismatches to pass through in a gapless extension [4]
+  -v, --extension-score INT                 only align extensions if their score is within INT of the best score [1]
+  -w, --extension-set FLOAT                 only align extension sets if their score is within INT of the best score [20]
+  -O, --no-dp                               disable all gapped alignment
+  --dp                                      opposite of --no-dp
+  -r, --rescue-attempts INT                 attempt up to INT rescues per read in a pair [15]
+  -L, --max-fragment-length INT             assume that fragment lengths should be smaller than INT when estimating the fragment length distribution [2000]
+  --exclude-overlapping-min                 exclude overlapping minimizers
+  --no-exclude-overlapping-min              opposite of --exclude-overlapping-min
+  --paired-distance-limit FLOAT             cluster pairs of read using a distance limit FLOAT standard deviations greater than the mean [2]
+  --rescue-subgraph-size FLOAT              search for rescued alignments FLOAT standard deviations greater than the mean [4]
+  --rescue-seed-limit INT                   attempt rescue with at most INT seeds [100]
+  --explored-cap                            use explored minimizer layout cap on mapping quality
+  --no-explored-cap                         opposite of --explored-cap
+  --mapq-score-window INT                   window to rescale score to for mapping quality, or 0 if not used [0]
+  --mapq-score-scale FLOAT                  scale scores for mapping quality [1]
+  --min-mapq0-score INT                     discard MAPQ 0 alignments with scores lower than threshold [0]
+long-read/chaining parameters:
+  --align-from-chains                       chain up extensions to create alignments, instead of doing each separately
+  --no-align-from-chains                    opposite of --align-from-chains
+  --zipcode-tree-score-threshold FLOAT      only chain trees if they are within INT of the best score [50]
+  --pad-zipcode-tree-score-threshold FLOAT  also chain trees within INT of above threshold to get a second-best cluster [20]
+  --zipcode-tree-coverage-threshold FLOAT   only chain trees if they are within FLOAT of the best read coverage [0.3]
+  --zipcode-tree-scale FLOAT                at what fraction of the read length should zipcode trees be split up [2]
+  --gapless-extension-limit INT             do gapless extension to seeds in a tree before chaining if the read length is less than this [0]
+  --min-chaining-problems INT               ignore score threshold to get this many chaining problems [1]
+  --max-chaining-problems INT               do no more than this many chaining problems [2147483647]
+  --max-graph-lookback-bases INT            maximum distance to look back in the graph when chaining [3000]
+  --max-graph-lookback-bases-per-base FLOAT maximum distance to look back in the graph when chaining, per read base [0.3]
+  --max-read-lookback-bases INT             maximum distance to look back in the read when chaining [18446744073709551615]
+  --max-read-lookback-bases-per-base FLOAT  maximum distance to look back in the read when chaining, per read base [1]
+  --max-indel-bases INT                     maximum indel length in a transition when chaining [2000]
+  --max-indel-bases-per-base FLOAT          maximum indel length in a transition when chaining, per read base [0.2]
+  --item-bonus INT                          bonus for taking each item when chaining [0]
+  --gap-scale FLOAT                         scale for gap scores when chaining [1]
+  --rec-penalty INT                         penalty for a recombination in recombination-aware mode [0]
+  --rec-consistency-bonus INT               untracked bonus for chains staying consistent with haplotypes to avoid recombinations in recombination-aware mode [0]
+  --chain-score-threshold FLOAT             only align chains if their score is within this many points of the best score [100]
+  --min-chains INT                          ignore score threshold to get this many chains aligned [4]
+  --min-chain-score-per-base FLOAT          do not align chains with less than this score per read base [0.01]
+  --max-min-chain-score INT                 accept chains with this score or more regardless of read length [200]
+  --min-indel-avoid-bases INT               skip seeds in a chain for alignment which would force an indel of INT bases or more [0]
+  --max-skipped-bases INT                   when skipping seeds in a chain for alignment, connect seeds at most INT bases apart [0]
+  --max-chains-per-tree INT                 align up to this many chains from each tree [1]
+  --max-chain-connection INT                maximum distance across which to connect seeds with WFAExtender when aligning a chain [100]
+  --max-tail-length INT                     maximum length of a tail to align with WFAExtender when aligning a chain [100]
+  --max-dp-cells INT                        maximum number of alignment cells to allow in a tail or BGA connection [18446744073709551615]
+  --max-tail-gap INT                        maximum number of gap bases to allow in a Dozeu tail [18446744073709551615]
+  --max-middle-gap INT                      maximum number of gap bases to allow in a middle connection [18446744073709551615]
+  --max-tail-dp-length INT                  maximum number of bases in a tail to do DP for, to avoid score overflow [30000]
+  --max-middle-dp-length INT                maximum number of bases in a middle connection to do DP for, before making it a tail [2147483647]
+  --wfa-max-mismatches INT                  maximum mismatches (or equivalent-scoring gaps) to allow in the shortest WFA connection or tail [2]
+  --wfa-max-mismatches-per-base FLOAT       maximum additional mismatches (or equivalent-scoring gaps) to allow per involved read base in WFA connections or tails [0.1]
+  --wfa-max-max-mismatches INT              maximum mismatches (or equivalent-scoring gaps) to allow in the longest WFA connection or tail [20]
+  --wfa-distance INT                        band distance to allow in the shortest WFA connection or tail [10]
+  --wfa-distance-per-base FLOAT             band distance to allow per involved read base in WFA connections or tails [0.1]
+  --wfa-max-distance INT                    band distance to allow in the longest WFA connection or tail [200]
+  --rec-penalty-aln INT                     penalty per recombination for final alignment scoring in recombination-aware mode [0]
+  --softclip-penalty FLOAT                  penalize candidate alignment scores this many points per softclipped base [0]
+  --sort-by-chain-score                     order alignment candidates by chain score instead of base-level score
+  --no-sort-by-chain-score                  opposite of --sort-by-chain-score
+  --min-unique-node-fraction FLOAT          minimum fraction of an alignment that must be from distinct oriented nodes for the alignment to be distinct [0]
 
 ```
 
@@ -826,6 +1384,8 @@ usage:
     vg haplotypes [options] -k kmers.kff -g output.gbz graph.gbz
     vg haplotypes [options] -H output.hapl graph.gbz
     vg haplotypes [options] -i graph.hapl -k kmers.kff -g output.gbz graph.gbz
+    vg haplotypes [options] -i graph.hapl --statistics ref_sample graph.gbz > output.tsv
+    vg haplotypes [options] -i graph.hapl --density graph.gbz > output.txt
 
 Haplotype sampling based on kmer counts.
 
@@ -869,6 +1429,92 @@ Other options:
                                {0 = silent, 1 = basic, 2 = detailed, 3 = debug}
   -t, --threads N              approximate number of threads [16 on this system]
   -h, --help                   print this help message to stderr and exit
+
+Developer options:
+      --validate               validate the generated information (may be slow)
+      --statistics NAME        output subchain statistics over reference sample
+      --density                output statistics on kmer presence matrix density
+
+
+```
+
+
+<a id="help"/>
+
+## help: show all subcommands
+
+
+```
+vg: variation graph tool, version v1.76.0 "Chomper"
+
+usage: vg <command> [options]
+
+main mapping and calling pipeline:
+  -- autoindex         mapping tool-oriented index construction from interchange formats
+  -- construct         graph construction
+  -- rna               construct splicing graphs and pantranscriptomes
+  -- index             index graphs or alignments for random access or mapping
+  -- map               MEM-based read alignment
+  -- giraffe           fast haplotype-aware read alignment
+  -- mpmap             splice-aware multipath alignment of short reads
+  -- augment           augment a graph from an alignment
+  -- pack              convert alignments to a compact coverage index
+  -- call              call or genotype VCF variants
+  -- help              show all subcommands
+
+useful graph tools:
+  -- deconstruct       create a VCF from variation in the graph
+  -- gbwt              build and manipulate GBWT and GBZ files
+  -- haplotypes        haplotype sampling based on kmer counts
+  -- ids               manipulate node ids
+  -- minimizer         build a minimizer index or a syncmer index
+  -- mod               filter, transform, and edit the graph
+  -- prune             prune the graph for GCSA2 indexing
+  -- sim               simulate reads from a graph
+  -- snarls            compute snarls and their traversals
+  -- stats             metrics describing graph and alignment properties
+  -- view              format conversions for graphs and alignments
+
+specialized graph tools:
+  -- align             local alignment
+  -- annotate          annotate alignments with graphs and graphs with alignments
+  -- chains            extract handles in top-level chains
+  -- chunk             split graph or alignment into chunks
+  -- circularize       circularize a path within a graph
+  -- clip              remove BED regions (other other nodes from their snarls) from a graph
+  -- combine           merge multiple graph files together
+  -- convert           convert graphs between handle-graph compliant formats as well as GFA
+  -- depth             estimate sequencing depth
+  -- describe          identify and describe files
+  -- dotplot           generate the dotplot matrix from the embedded paths in an xg index
+  -- filter            filter reads and get statistics by read
+  -- gamcompare        compare alignment positions
+  -- gampcompare       compare multipath alignment positions
+  -- gamsort           sort a GAM/GAF file or index a sorted GAM file
+  -- genotype          genotype (or type) graphs, GAMS, and VCFs
+  -- inject            lift over alignments for the graph
+  -- mask              mask out sequences in a graph with N's
+  -- paths             traverse paths in the graph
+  -- primers           filter primers for low variation
+  -- simplify          graph simplification
+  -- surject           map alignments onto specific paths
+  -- trace             trace haplotypes
+  -- vectorize         transform alignments to simple ML-compatible vectors
+  -- viz               render visualizations of indexed graphs and read sets
+
+developer commands:
+  -- bench-dist-query  benchmark distance query speed across multiple indexes
+  -- benchmark         run and report on performance benchmarks
+  -- chain             run a serialized chaining problem
+  -- cluster           find and cluster mapping seeds
+  -- find              use an index to find nodes, edges, kmers, paths, or positions
+  -- mcmc              find haplotypes based on reads using MCMC methods
+  -- test              run unit tests
+  -- validate          validate the semantics of a graph or GAM
+  -- version           version information
+  -- zipcode           find distances between seeds using zipcodes
+
+For technical support, please visit: https://www.biostars.org/tag/vg/
 
 
 ```
@@ -1080,8 +1726,6 @@ output:
       --ref-paths FILE             ordered list of paths in graph, one per line
                                    or HTSlib .dict, for HTSLib @SQ headers
       --ref-name NAME              reference assembly in graph for HTSlib output
-  -9, --buffer-size INT            buffer this many alignments together
-                                   before outputting in GAM [512]
   -X, --compare                    realign -G GAM input, writing alignment with
                                    "correct" field set to overlap with input
   -v, --refpos-table               for efficient testing output a table of
@@ -1094,6 +1738,50 @@ output:
   -D, --debug                      print debugging information to stderr
   -^, --log-time                   print runtime to stderr
   -h, --help                       print this help message to stderr and exit
+
+```
+
+
+<a id="mask"/>
+
+## mask: mask out sequences in a graph with N's
+
+
+```
+usage: vg [options] <graph>
+Mask out specified regions of a graph with N's
+
+input options: 
+  -b, --bed FILE       BED regions corresponding to path intervals
+                       of the graph to target (required)
+  -g, --gbz-input      input graph is in GBZ format
+  -s, --snarls FILE    snarls from vg snarls (computed directly if not provided)
+  -h, --help           print this help message to stderr and exit
+
+```
+
+
+<a id="mcmc"/>
+
+## mcmc: find haplotypes based on reads using MCMC methods
+
+
+```
+usage: vg mcmc [options] multipath_alns.mgam graph.vg sites.snarls > graph_with_paths.vg
+Finds haplotypes based on reads using MCMC methods
+
+basic options:
+  -i, --iteration-number INT  run mcmc_genotyper with INT iterations
+  -r, --seed INT              seed for the random number generator
+  -s, --sample NAME           sample name [SAMPLE]
+  -p, --ref-path NAME         reference path to call on (may repeat) [all]
+  -o, --ref-offset N          offset in reference path (may repeat; 1 per path)
+  -l, --ref-length N          override reference length for output VCF contig
+  -v, --vcf-out FILE          write VCF output to this file
+  -b, --burn-in INT           run original sample proposal for INT interations
+  -g, --gamma-freq INT        the frequency (every n iterations) for which to
+                              re-make the gamma set (starts after burn-in)
+  -h, --help                  print this help message to stderr and exit
 
 ```
 
@@ -1367,19 +2055,47 @@ path selection:
   -H, --haplotype-paths     select haplotype paths
       --exclude-sample STR  exclude paths belonging to this sample
 graph reference computation:
-  -u, --compute-gref        compute graph reference path cover
+  -u, --compute-gref        compute graph reference path cover, written as
+                            a gref_ copy of each reference path plus the
+                            fragments hanging off it (GRCh38#0#chr1 gives
+                            gref_GRCh38#0#chr1, gref_GRCh38#0#chr1_1_alt...)
                             (use -Q to select reference paths)
   -l, --min-gref-len N      minimum gref fragment length [50]
-  -N, --gref-sample STR     create gref paths under a new sample
-                            (copies base paths to new sample,
-                            then adds gref paths).
-                            if unspecified, paths get added to target sample.
       --gref-segs FILE      write gref segment table to FILE
 configuration:
   -o, --overlay             apply a ReferencePathOverlayHelper to the graph
   -t, --threads N           number of threads to use [all available]
                             applies to -n (snarl finding) and -u (gref)
       --progress, --verbose print progress and gref coverage summary
+
+```
+
+
+<a id="primers"/>
+
+## primers: filter primers for low variation
+
+
+```
+usage: vg primers [options] input.primer3 > filtered_primers.out
+
+options:
+  -x, --xg-path FILE               use this XG graph (required)
+  -d, --dist-index FILE            use this distance index (required)
+  -r, --r-index FILE               use this r index (required)
+  -g, --gbz FILE                   use this GBZ file (required)
+  -M, --minimizers FILE            use this minimizer file for mapping
+                                   the template sequence, if necessary
+  -Z, --zipcodes FILE              use this zipcode file for mapping
+                                   the template sequence, if necessary
+  -v, --variation-threshold FLOAT  output primers that work for at least
+                                   this share of haplotypes [0.8]
+  -l, --tolerance INT              allow INT difference between min & max sizes
+                                   compared to the linear product size [10]
+  -n, --minimum-size INT           minimum product size allowed (overrides -l)
+  -m, --maximum-size INT           maximum product size allowed (overrides -l)
+  -a, --all-primers                output all primers
+  -h, --help                       print this help message to stderr and exit
 
 ```
 
@@ -1538,6 +2254,80 @@ simulate from paths:
 ```
 
 
+<a id="simplify"/>
+
+## simplify: graph simplification
+
+
+```
+usage: vg simplify [options] old.vg >new.vg
+general options:
+  -h, --help              print this help message to stderr and exit
+  -a, --algorithm NAME    simplification algorithm (small, rare) [small]
+  -t, --threads N         use N threads to construct graph [numCPUs]
+  -p, --progress          show progress
+  -b, --bed-in FILE       BED file with the cordinates of the original paths
+  -B, --bed-out FILE      output transformed features with new path coordinates
+path snarl simplifier options:
+  -P, --path-prefix STR   [NECESSARY TO SCALE PAST TINY GRAPHS]
+                          all paths with this prefix selected as reference paths
+                          (default: all reference-sense paths)
+small snarl simplifier options:
+  -m, --min-size N        remove leaf sites with fewer than N bases
+                          (with -P, uses max allele length) involved [10]
+  -i, --max-iterations N  perform up to N iterations of simplification [10]
+  -L, --cluster F         cluster traversals whose (handle) Jaccard coefficient
+                          is >= F together [1.0]
+  -k, --keep-paths        non-reference (-P) paths are removed by default.
+                          use this flag to keep them (the resulting graph will
+                          be more complex and possibly more difficult to load)
+rare variant simplifier options:
+  -v, --vcf FILE          use this VCF to determine variant frequency (required)
+  -f, --min-freq FLOAT    remove variants with total alt frequency <FLOAT [0]
+  -c, --min-count N       remove variants with total alt occurrence count <N [0]
+
+```
+
+
+<a id="snarls"/>
+
+## snarls: compute snarls and their traversals
+
+
+```
+usage: vg snarls [options] graph > snarls.pb
+       By default, a list of protobuf Snarls is written
+options:
+  -A, --algorithm NAME      snarl algorithm {cactus/integrated} [integrated]
+  -p, --pathnames           output variant paths as SnarlTraversals to stdout
+  -r, --traversals FILE     output SnarlTraversals for ultrabubbles
+  -e, --path-traversals     only consider traversals that correspond to paths in
+                            the graph (-m ignored)
+  -l, --leaf-only           restrict traversals to leaf ultrabubbles
+  -o, --top-level           restrict traversals to top level ultrabubbles
+  -a, --any-snarl-type      compute traversals for any snarl type
+                            (not limiting to ultrabubbles)
+  -m, --max-nodes N         only compute traversals for snarls with <= N nodes
+                            (with degree > 1) [10]
+  -n, --named-coordinates   produce all outputs in named-segment (GFA) space
+  -T, --include-trivial     report snarls that consist of a single edge
+  -s, --sort-snarls         return snarls in sorted order by node ID
+                            (for topologically ordered graphs)
+  -v, --vcf FILE            for -r, use VCF-based traversal finder instead of
+                            exhaustive traversal finder with -r
+  -f, --fasta FILE          reference as FASTA (required for SVs by -v)
+  -i, --ins-fasta FILE      insertions as FASTA (required for SVs by -v)
+  -w, --upweight-node N     upweight the node with ID N to push it to be part
+                            of a top-level chain (may repeat)
+  -P, --path-prefix NAME    upweight tips of paths with given prefix to orient
+                            snarl tree. often necessary when running vg
+                            haplotypes downstream
+  -t, --threads N           number of threads to use [all available]
+  -h, --help                print this help message to stderr and exit
+
+```
+
+
 <a id="stats"/>
 
 ## stats: metrics describing graph and alignment properties
@@ -1559,7 +2349,7 @@ options:
   -A, --is-acyclic         print if the graph is acyclic or not
   -n, --node ID            consider node with the given id
   -d, --to-head            show distance to head for each provided node
-  -t, --to-tail            show distance to head for each provided node
+  -t, --to-tail            show distance to tail for each provided node
   -a, --alignments FILE    compute stats for reads aligned to the graph
   -r, --node-id-range      X:Y where X and Y are the smallest and largest
                            node id in the graph, respectively
@@ -1569,7 +2359,7 @@ options:
   -O, --overlap-all        print overlap table for cartesian product of paths
   -R, --snarls             print statistics for each snarl
       --snarl-contents     print table of <snarl, depth, parent, node ids>
-      --snarl-sample NAME  print out reference coordinates on given sample
+      --snarl-sample NAME  print BED-like reference coordinates on given sample
   -C, --chains             print statistics for each chain
   -F, --format             graph type {VG-Protobuf, PackedGraph, HashGraph, XG}
                            Can't detect Protobuf if graph read from stdin
@@ -1637,6 +2427,8 @@ options:
                             re-alignments to paths in SS tag
   -H, --graph-aln           annotate SAM records with cs-style difference string
                             of the pre-surjected graph alignment in GR tag
+      --off-ref-position    annotate SAM records that become unmapped during
+                            surject with the nearest ref. position in the NR tag
   -C, --compression N       level for compression [0-9]
   -V, --no-validate         skip checking whether alignments plausibly are
                             against the provided graph
@@ -1647,13 +2439,112 @@ options:
 ```
 
 
+<a id="test"/>
+
+## test: run unit tests
+
+
+```
+
+```
+
+
+<a id="trace"/>
+
+## trace: trace haplotypes
+
+
+```
+usage: vg trace [options]
+Trace and extract haplotypes from an index
+
+options:
+  -x, --index FILE            use this XG index or graph
+  -G, --gbwt-name FILE        use GBWT haplotype index instead of any in graph
+  -n, --start-node INT        start at this node ID
+  -d, --extend-distance INT   extend search this many nodes [50]
+  -a, --annotation-path FILE  output file for haplotype frequency annotations
+  -j, --json                  output subgraph in json instead of protobuf
+  -h, --help                  print this help message to stderr and exit
+
+```
+
+
+<a id="validate"/>
+
+## validate: validate the semantics of a graph or GAM
+
+
+```
+usage: vg validate [options] [graph]
+Validate the graph.
+
+options:
+default: check all aspects of the graph; if options are specified do only those
+  -o, --orphans    verify that all nodes have edges
+  -a, --gam FILE   verify that edits in the alignment fit on nodes in the graph
+  -A, --gam-only   do not verify the graph itself, only the alignment
+  -c, --check-seq  check that the edits in alignment correctly report matches
+  -h, --help       print this help message to stderr and exit
+
+```
+
+
+<a id="vectorize"/>
+
+## vectorize: transform alignments to simple ML-compatible vectors
+
+
+```
+usage: vg vectorize [options] -x <index.xg> <alignments.gam>
+Vectorize a set of alignments to a variety of vector formats.
+
+options: 
+  -x, --xg FILE              an XG index or graph of interest
+  -g, --gcsa FILE            a GCSA2 index to use if generating MEM sketches
+  -l, --aln-label LABEL      output all alignments with name LABEL
+  -f, --format               tab-delimit output so it can be used in R.
+  -A, --annotate             create a header with each node/edge's name
+                             and a column with alignment names.
+  -a, --a-hot                instead of a 1-hot, output a vector of {0|1|2}
+                             for covered, reference, or alt.
+  -w, --wabbit               output a format that's friendly to vowpal wabbit
+  -M, --wabbit-mapping FILE  output the mappings used for vowpal wabbit classes
+                             (default: print to stderr)
+  -m, --mem-sketch           generate a MEM sketch of a given read based on GCSA
+  -p, --mem-positions        add the positions to the MEM sketch of a given read
+                             based on the GCSA
+  -H, --mem-hit-max N        ignore MEMs with more than this many hits when
+                             extracting poisitions
+  -i, --identity-hot         output a score vector for each alignment based on
+                             percent identity and coverage
+  -h, --help                 print this help message to stderr and exit
+
+```
+
+
+<a id="version"/>
+
+## version: version information
+
+
+```
+usage: vg version
+options: 
+  -s, --slug           print only the one-line, whitespace-free version string
+  -h, --help           print this help message to stderr and exit
+
+
+```
+
+
 <a id="view"/>
 
 ## view: format conversions for graphs and alignments
 
 
 ```
-usage: vg view [options] [ <graph.vg> | <graph.json> | <aln.gam> | <read1.fq> [<read2.fq>] ]
+usage: vg view [options] [ <graph> | <aln.gam> | <read1.fq> [<read2.fq>] ]
 options:
   -g, --gfa                 output GFA format (default)
   -F, --gfa-in              input GFA format, reducing overlaps if they occur
@@ -1711,9 +2602,56 @@ options:
 ```
 
 
+<a id="viz"/>
+
+## viz: render visualizations of indexed graphs and read sets
+
+
+```
+usage: vg viz [options]
+options:
+  -x, --xg FILE         use this basis graph
+  -i, --pack-in FILE    use this compressed coverage format (may repeat)
+  -n, --name NAME       apply name to the previous .pack (may repeat)
+  -o, --out FILE        write to file (could be .png or .svg)
+  -X, --width N         write an image N pixels wide [1024]
+  -Y, --height N        write an image N pixels high [1024]
+  -C, --show-cnv        visualize CNVs in paths on new rows (default uses text)
+  -P, --hide-paths      hide reference paths in the graph
+  -D, --hide-dna        suppress the visualization of DNA sequences
+  -h, --help            print this help message to stderr and exit
+
+```
+
+
+<a id="zipcode"/>
+
+## zipcode: find distances between seeds using zipcodes
+
+
+```
+usage: vg test zipcodes on minimizers from reads [options] input.gam > output.gam
+
+basic options:
+  -h, --help                    print this help message to stderr and exit
+  -x, --xg-name FILE            use this XG index or graph (required)
+  -m, --minimizer-name FILE     use this minimizer index
+  -d, --dist-name FILE          use this distance index (required)
+  -c, --hit-cap INT             ignore minimizers with >INT locations [10]
+computational parameters:
+  -t, --threads INT             number of compute threads to use
+
+```
+
+
 BUGS
 ====
 
 Bugs can be reported at: https://github.com/vgteam/vg/issues
 
 For technical support, please visit: https://www.biostars.org/tag/vg/
+
+
+
+
+
