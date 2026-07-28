@@ -44,7 +44,6 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
   * [[Multipath alignments and the GAMP format]]
 * [[Troubleshooting]]
 * [[Giraffe best practices]]
-* [[Linear references and vg]]
 * [[Dealing with huge datasets|Indexing Huge Datasets]]
 * [[Building and manipulating GBWTs with vg gbwt|VG GBWT Subcommand]]
 * [RDF](https://github.com/vgteam/vg/wiki/RDF%3A-for-VG)
