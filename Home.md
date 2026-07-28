@@ -21,6 +21,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 3. Index graph:
     - automatically (`vg autoindex`): [[Automatic index construction|Automatic indexing for read mapping and downstream inference]]
     - manually: [[Manual index construction|Index Construction]]
+    - special considerations for large data: [[Dealing with huge datasets|Indexing Huge Datasets]]
 4. Align reads:
     - short DNA-seq: [[Mapping short reads with Giraffe]]
     - short RNA-seq: [[Multipath alignments and vg mpmap]] (also see [[Transcriptomic analyses]])
@@ -44,7 +45,6 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
   * [[Multipath alignments and the GAMP format]]
 * [[Troubleshooting]]
 * [[Giraffe best practices]]
-* [[Dealing with huge datasets|Indexing Huge Datasets]]
 * [[Building and manipulating GBWTs with vg gbwt|VG GBWT Subcommand]]
 * [RDF](https://github.com/vgteam/vg/wiki/RDF%3A-for-VG)
 
