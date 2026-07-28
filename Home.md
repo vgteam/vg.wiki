@@ -40,13 +40,15 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 ## General reference
 
 * [[vg manpage]]
-* Formats: [[File Types]] (master table) or [[Extra details on vg file formats]] (detailed descriptions)
-  * [[Graph Alignment Format in vg]] (or [full GAF specification](https://github.com/vgteam/vg/blob/master/doc/static/GAF.md))
-  * [[Multipath alignments and the GAMP format]]
 * [[Troubleshooting]]
 * [[Giraffe best practices]]
 * [[Building and manipulating GBWTs with vg gbwt|VG GBWT Subcommand]]
 * [RDF](https://github.com/vgteam/vg/wiki/RDF%3A-for-VG)
+* File formats
+    - master table: [[File Types]] 
+    - detailed descriptions: [[Extra details on vg file formats]]
+    - GAF format (human-readable graph alignments): [[Graph Alignment Format in vg]] (or [full GAF specification](https://github.com/vgteam/vg/blob/master/doc/static/GAF.md))
+    - GAMP format (multipath graph alignments): [[Multipath alignments and the GAMP format]]
 
 ## Understanding our data formats
 
