@@ -30,15 +30,19 @@ These are things we would like to do eventually.
 * [ ] Actual tutorials and examples for using libvgio/libbdsg for DV use cases (see pysam's progressively increasing examples)
     * [ ] Better developer documentation (model: pysam docs) for vg library
     * [ ] Links from libvgio Doxygen section to Protobuf-derived doc pages
+* [ ] Extend [[Working with a whole genome variation graph]] to variant calling (#2122)
+* [ ] Provide a fully worked example of regenotyping a VCF (#4330)
+    * [ ] Is there a way to drop the requirement that the initial VCF be phased?
+    * [ ] Can `vg autoindex` do this instead of forcing a manual work-around?
 * [ ] Example tutorial under test for idiomatic Giraffe on long-node rGFA on long reads with auto-chopping (autoindex already does the work probably) and close [#3126](https://github.com/vgteam/vg/issues/3126)
     * [ ] Queries (`vg find`) in rGFA space
 
 ### Usability
-* [ ] No cruft in `vg index` [#3144](https://github.com/vgteam/vg/issues/3144)
 * [ ] Front-end the autoindex system with a sensible CLI for single indexes in `vg index`.
     * [ ] Clear input vs. output distinction.
     * [ ] 3 levels of command?
     * [ ] Deprecation path for old commands
+* [ ] Variant type output in `vg deconstruct` and `vg call` (#4874)
 
 ### Libraries and APIs
 * [ ] Improved HandleGraph API
@@ -71,7 +75,7 @@ These are things we would like to do eventually.
 
 ### Project Infrastructure
 * [ ] Use Rust implementations of GBZ, etc. in vg
-* [ ] CMake-ify the main vg build
+* [ ] CMake-ify the main vg build (#2076)
 * [ ] Remove sdsl-lite AKA SDSL2 to ship Apache-licensed binaries
 * [ ] Delete old snarl manager (except as a backward-compatible load?) and use snarl-only DI2 everywhere (Glenn did a little)
 * [ ] Eliminate `vg::VG`
@@ -108,18 +112,3 @@ These are things we would like to do eventually.
 * [ ] Better tube map handling of edge cases
     * [ ] No haplotypes on a node
     * [ ] Starting on a rare haplotype
-
-
-
-
-        
-
-    
-
-
-
-
-
-
-
-
