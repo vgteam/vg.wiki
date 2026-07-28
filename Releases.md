@@ -63,7 +63,6 @@ To cut a new release:
     ```
 6. [ ] Build and upload a static Linux binary (/bin/vg file) for the release (Mac OS X can't build static binaries). Do this from an existing vg clone.
     ```
-    git clone --recursive https://github.com/vgteam/vg.git
     cd vg
     git remote add upstream https://github.com/vgteam/vg.git || true
     git fetch --tags upstream
@@ -75,6 +74,7 @@ To cut a new release:
     sed -i s/march=native/march=nehalem/ deps/sdsl-lite/CMakeLists.txt
     CXXFLAGS=" -march=nehalem " make -j$(nproc) static
     strip -d bin/vg
+    # You may want to run the test on a different system than you built the binary
     bin/vg test
     ```
 7. [ ] In the new release:
