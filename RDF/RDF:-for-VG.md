@@ -1,3 +1,7 @@
+<!-- Reference -->
+
+The `vg` ecosystem has in general moved away from RDF. This wiki is maintained as it was for older reference use. Unlike the other wiki pages, this one is no longer maintained, is possibly broken, and can be considered deprecated. Proceed at your own risk.
+
 ## Mini-introduction to RDF
 
 [RDF](http://www.w3.org/RDF/) is a collection of standards that are used to represent information in graph forms. There are a multitude of byte wise serializations e.g. [RDF/XML](http://www.w3.org/TR/2014/REC-rdf-syntax-grammar-20140225/), [JSON-LD](http://json-ld.org/), [Turtle](http://www.w3.org/TR/turtle/), [HDT](http://www.rdfhdt.org/), as well as a standardized graph query language called [SPARQL](http://www.w3.org/TR/sparql11-query/).
