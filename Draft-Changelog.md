@@ -6,6 +6,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
+* `vg mcmc` marked as deprecated
+
 ## Updated Submodules
 
 ## New Submodules
