@@ -43,6 +43,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Troubleshooting]]
 * [[Giraffe best practices]]
 * [[Building and manipulating GBWTs with vg gbwt|VG GBWT Subcommand]]
+* [[Our internal Protobuf data model|Data Model]]
 * [RDF](https://github.com/vgteam/vg/wiki/RDF%3A-for-VG)
 * File formats
     - master table: [[File Types]] 
