@@ -35,6 +35,7 @@ These are things we would like to do eventually.
 * [ ] Provide a fully worked example of regenotyping a VCF (#4330)
     * [ ] Is there a way to drop the requirement that the initial VCF be phased?
     * [ ] Can `vg autoindex` do this instead of forcing a manual work-around?
+* [ ] Page explaining GAM format (its JSON representation, BAM comparisons, etc.)
 * [ ] Example tutorial under test for idiomatic Giraffe on long-node rGFA on long reads with auto-chopping (autoindex already does the work probably) and close [#3126](https://github.com/vgteam/vg/issues/3126)
     * [ ] Queries (`vg find`) in rGFA space
 
