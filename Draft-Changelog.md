@@ -14,6 +14,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * snarl ids in vg deconstruct vcfs now consistent with vg call (forward on reference)
 * make gref segments table more BED-like, and easier to filter by snarl level
 * simplify gref segments algorithm; make it greedier on length and only consider things well-anchored to a reference
+* `vg deconstruct -L` option ported to `vg call` to cluster big alleles.  Both now support deletions.  Remains experimental. 
 
 ## Updated Submodules
 
