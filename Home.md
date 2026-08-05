@@ -16,7 +16,8 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 
 ## Basic usage
 
-1. Get graph: [[Construction examples]] (or download a graph such as from [the HPRC](https://humanpangenome.org/))
+1. Get graph: [[Construction examples]] (or download a graph such as from [the HPRC](https://humanpangenome.org/)).  
+    WARNING! Note that **nodes must be no more than 1024bp long**. `vg construct -m 1024` or `vg mod -X 1024` will chop nodes down to size.
 2. Simplify graph for better read alignment: [[Haplotype Sampling]]
 3. Index graph:
     - automatically (`vg autoindex`): [[Automatic index construction|Automatic indexing for read mapping and downstream inference]]
