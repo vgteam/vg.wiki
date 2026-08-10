@@ -15,6 +15,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * make gref segments table more BED-like, and easier to filter by snarl level
 * simplify gref segments algorithm; make it greedier on length and only consider things well-anchored to a reference
 * `vg deconstruct -L` option ported to `vg call` to cluster big alleles.  Both now support deletions.  Remains experimental. 
+* Remove `vg chain` and associated iterator used only in testing
 
 ## Updated Submodules
 
