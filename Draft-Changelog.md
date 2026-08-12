@@ -18,6 +18,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Remove `vg chain` and associated iterator used only in testing
 * manpage generator is required to include non-deprecated subcommands (and is updated to do so)
 * We have a `CONTRIBUTING.md`!
+* Explain `vg map --gbwt-name` option (resolves #1429)
 
 ## Updated Submodules
 
