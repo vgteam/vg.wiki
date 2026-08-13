@@ -71,7 +71,7 @@ vg convert -f --no-translation graph.gbz > graph.gfa
 
 In addition to the graph, Giraffe also needs a distance index, a zipcodes file, and a minimizer index. These can be specified with options `-d` / `--dist-name`, `-z` / `--zipcode-name`, and `-m` / `--minimizer-name`. Specifying the index files explicitly is recommended in scripts and especially in production use.
 
-If the indexes are not specified and the graph is named `graph.gbz` or `graph.giraffe.gbz`, Giraffe will guess the index names. For the distance index, it will check `graph.dist`. For the zipcodes file, it will try `graph.shortread.zipcodes` or `graph.longread.zipcodes` depending on the parameter preset, and then `graph.zipcodes`. For the minimizer index, it will try `graph.shortread.withzip.min` or `graph.longread.withzip.min` depending on the preset, then `graph.withzip.min`, and finally `graph.min`. If these files do not exist, Giraffe will try to build the indexes. This can cause issues when running multiple Giraffe jobs using the same indexes, or when the more specific/newer files are absent but older files are present. (For example, and old `.min` file without zipcode support might be picked up when what you really wanted was for Giraffe to build a new `.longread.withzip.min` file.)
+If the indexes are not specified and the graph is named `graph.gbz` or `graph.giraffe.gbz`, Giraffe will guess the index names. For the distance index, it will check `graph.dist`. For the zipcodes file, it will try `graph.shortread.zipcodes` or `graph.longread.zipcodes` depending on the parameter preset, and then `graph.zipcodes`. For the minimizer index, it will try `graph.shortread.withzip.min` or `graph.longread.withzip.min` depending on the preset, then `graph.withzip.min`, and finally `graph.min`. If these files do not exist, Giraffe will try to build the indexes. This can cause issues when running multiple Giraffe jobs using the same indexes, or when the more specific/newer files are absent but older files are present. (For example, an old `.min` file without zipcode support might be picked up when what you really wanted was for Giraffe to build a new `.longread.withzip.min` file.)
 
 The distance index is a memory-mapped file. **As of vg version 1.48.0**, the file will be opened in read+write mode by default. This can cause issues in HPC clusters and other distributed environments, where multiple computers try to access the same distance index file. To avoid this, make the file read-only or use a local copy of the file.
 
@@ -101,7 +101,7 @@ Some environments offer an option to combine stdout and stderr into a single out
 
 ### SAM / BAM / CRAM output
 
-With SAM / BAM / CRAM output, the alignments will be projected to the nearest reference path. (It is possible to [alter which paths are considered references](github.com/vgteam/vg/wiki/Changing-References).) If the graph contains multiple references (e.g. GRCh38 and CHM13), a subset of reference paths can be selected with option `--ref-paths`. Alternatively, you can select a single reference using `vg gbwt`:
+With SAM / BAM / CRAM output, the alignments will be projected to the nearest reference path. (It is possible to [alter which paths are considered references](https://github.com/vgteam/vg/wiki/Changing-References).) If the graph contains multiple references (e.g. GRCh38 and CHM13), a subset of reference paths can be selected with option `--ref-paths`. Alternatively, you can select a single reference using `vg gbwt`:
 
 ```
 vg gbwt --set-reference GRCh38 --gbz-format -g output.gbz -Z input.gbz
