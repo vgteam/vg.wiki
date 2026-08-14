@@ -7,6 +7,7 @@ Most of the sequence-to-graph alignment field has focused on aligning a sequence
 ### A diagrammatic illustration
 
 This diagram demonstrates the multipath alignment concept. The read (_top_) is aligned to a graph (_middle_) as a sequence-to-path alignment (_bottom left_) and a multipath alignment (_bottom right_). Notice that multipath alignment aligns the same part of the read to multiple places in the graph, all of which it considers plausible. Also notice that the sequence-to-path alignment corresponds to a single path through the multipath alignment.
+
 ![](https://github.com/vgteam/vg/blob/master/doc/figures/multipath.png)
 
 ### Multipath alignments in `vg`
