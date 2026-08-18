@@ -17,9 +17,9 @@ The `vg gbwt` subcommand can do a lot of things. Some common ones are:
 
 # Overview
 
-The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexes and GBZ graphs. This wiki page assumes VG **version 1.55.0** or later unless otherwise noted.
+The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexes and GBZ graphs. This wiki page assumes VG **version 1.71.0** or later unless otherwise noted.
 
-**Note:** Separate GBWTGraph files are deprecated. Starting from **version 1.71.0**, vg no longer supports them. You should use a GBZ graph instead.
+**Note:** Separate GBWTGraph files are no longer supported. You should use a GBZ graph instead.
 
 ## File types
 
@@ -80,7 +80,7 @@ Some GBWT construction options involve multiple non-overlapping construction job
 
 * VCF input (`-v` / `--vcf-input`)
 * GFA input (`-G` / `--gfa-input`)
-* Alignment input (`-A` / `--alignment-input`) from **version 1.62.0**
+* Alignment input (`-A` / `--alignment-input`)
 * Local haplotypes (`-l` / `--local-haplotypes`)
 * Greedy path cover (`-P` / `--path-cover`)
 
@@ -233,7 +233,7 @@ vg gbwt -x graph.xg -o alignments.gbwt -A aln1.gaf aln2.gaf
 
 The paths corresponding to alignments can be converted to paths and stored in a GBWT index with option `-A`/ `--alignment-input`. Multiple alignment files can be given as input args, but they will be processed sequentially. The default input format is GAF. Alignment files in the GAM format used by older versions of VG can be indexed with option `--gam-format`.
 
-Starting from **version 1.62.0**, this option can be parallelized using option `--num-jobs`. The behavior is different from other GBWT construction options. With other inputs, the total number of jobs depends on the weakly connected components in the graph, and `--num-jobs` specifies how many jobs will be run in paralllel. With alignment input, `--num-jobs` has two effects:
+This option can be parallelized using option `--num-jobs`. The behavior is different from other GBWT construction options. With other inputs, the total number of jobs depends on the weakly connected components in the graph, and `--num-jobs` specifies how many jobs will be run in paralllel. With alignment input, `--num-jobs` has two effects:
 
 * Number threads used for reading the input files.
 * Approximate total number of GBWT construction jobs. The actual number of jobs will depend on the weakly connected components.
@@ -415,38 +415,34 @@ It is more convenient to set reference samples directly with option `--set-refer
 
 Setting a reference sample requires one input GBWT and an output GBWT.
 
-## GBWTGraph construction (step 5)
+## GBZ construction (step 5)
 
-We can build a GBWTGraph corresponding to the final GBWT with option `-g X` / `--graph-name X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise.
+We can build a GBZ graph corresponding to the final GBWT with option `-g X` / `--graph-name X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise. (See [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md).) As a GBZ graph also includes the GBWT index, option `-o X` / `--output X` is ignored and unnecessary.
 
-The GBWTGraph can be serialized in the [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md) with option `--gbz-format`. As this format also includes the GBWT index, option `-o X` / `--output X` is ignored and unnecessary. Starting from vg **version 1.71.0**, the output will always be in the GBZ format and flag `--gbz-format` is unnecessary.
+GBZ construction requires one input GBWT and a graph, (`-x` / `--xg-name`), GFA input (`-G` / `--gfa-input`), or GBZ input (`-Z` / `--gbz-input`).
 
-It is also possible to store the GBWTGraph in a separate file, but this practice is **no longer supported**. Using the separate graph requires the final GBWT. It does not work without it or with other GBWT indexes.
-
-GBWTGraph construction requires one input GBWT and a graph, (`-x` / `--xg-name`), GFA input (`-G` / `--gfa-input`), or GBZ input (`-Z` / `--gbz-input`).
-
-### Simple GBWTGraph construction
+### Simple GBZ construction
 
 **Example:**
 ```
-# Build a GBWTGraph based on the input GBWT.
-vg gbwt -x graph.xg --gbz-format -g graph.gbz haplotypes.gbwt
+# Build a GBZ based on the input GBWT.
+vg gbwt -x graph.xg -g graph.gbz haplotypes.gbwt
 ```
 
-### Proportional sampling and GBWTGraph construction
+### Proportional sampling and GBZ construction
 
 **Example:**
 ```
-# Sample the local haplotypes proportionally and build a GBWTGraph based on the sampled GBWT.
-vg gbwt -x graph.xg --gbz-format -g sampled.gbz -l haplotypes.gbwt
+# Sample the local haplotypes proportionally and build a GBZ based on the sampled GBWT.
+vg gbwt -x graph.xg -g sampled.gbz -l haplotypes.gbwt
 ```
 
-### GBWTGraph construction from GFA input
+### GBZ construction from GFA input
 
 **Example:**
 ```
 # Build a GBZ graph from GFA input.
-vg gbwt --gbz-format -g graph.gbz -G graph.gfa
+vg gbwt -g graph.gbz -G graph.gfa
 ```
 
 ### Building a Useful GBZ
@@ -470,7 +466,7 @@ vg gbwt -x x.vg x.combined.gbwt --gbz-format -g x.gbz
 
 ### Stable graph names (pggname)
 
-Starting from **version 1.71.0**, newly constructed GBZ graphs will have [stable graph names](https://github.com/jltsiren/pggname). This information will propagate to (some) other file types, and some vg subcommands use it for determining if the input files are compatible. Option `--set-pggname` can be used for computing the name for an existing graph.
+Newly constructed GBZ graphs will have [stable graph names](https://github.com/jltsiren/pggname). This information will propagate to (some) other file types, and some vg subcommands use it for determining if the input files are compatible. Option `--set-pggname` can be used for computing the name for an existing graph.
 
 **Example:**
 ```
@@ -491,14 +487,16 @@ vg gbwt --subgraph-of supergraph-output.gbz  -Z subgraph-input.gbz -g subgraph-o
 
 ### GBZ versions
 
-Since version 1.72.0, all GBZ files written by vg are version 2. Version 1 files can still be read. For compatibility with older tools, vg **version 1.74.0** includes option `--gbz-v1` for writing GBZ version 1 instead.
+GBZ versions 2 and 3 improve compression over the original file format. VG can read GBZ version 2 since vg **version 1.72.0** and GBZ version 3 since vg **version 1.77.0**. Default GBZ output is version 1 before vg **version 1.72.0** and version 2 since it.
+
+VG **version 1.74.0** introduced option `--gbz-v1` for writing GBZ version 1. VG **version 1.77.0** deprecated it and replaced it with option `--gbz-version` for specifying the desired version.
 
 **Example:**
 ```
 # Convert a GBZ file to version 1
-vg gbwt -Z graph.gbz -g graph-v1.gbz --gbz-v1
+vg gbwt -Z graph.gbz -g graph-v1.gbz --gbz-version 1
 ```
-    
+
 ## R-index construction (step 6)
 
 **Example:**
