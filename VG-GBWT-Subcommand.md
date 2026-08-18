@@ -417,7 +417,7 @@ Setting a reference sample requires one input GBWT and an output GBWT.
 
 ## GBZ construction (step 5)
 
-We can build a GBZ graph corresponding to the final GBWT with option `-g X` / `--graph-name X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise. (See [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md).) As a GBZ graph also includes the GBWT index, option `-o X` / `--output X` is ignored and unnecessary.
+We can build a GBZ graph corresponding to the final GBWT with option `-g X` / `--graph-name X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise. As a GBZ graph also includes the GBWT index, option `-o X` / `--output X` is ignored and unnecessary.
 
 GBZ construction requires one input GBWT and a graph, (`-x` / `--xg-name`), GFA input (`-G` / `--gfa-input`), or GBZ input (`-Z` / `--gbz-input`).
 
