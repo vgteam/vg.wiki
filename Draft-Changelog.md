@@ -22,6 +22,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe` chaining mode (`-b hifi`, `-b r10`, `-b chaining-sr`) memory & speed optimizations; no effect on output
 * Support for GBZ version 3 (vg still writes version 2 by default).
 * `vg gbwt` option `--gbz-version` for selecting the version of output GBZ.
+* `vg construct -S` will automatically turn on `-f` (resolves #2932)
 
 ## Updated Submodules
 
