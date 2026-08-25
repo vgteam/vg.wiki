@@ -6,7 +6,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
-* `vg mcmc` marked as deprecated
+* `vg mcmc` and `vg genotype` marked as deprecated
 * `vg call` will call against a non-reference path if you explicitly ask
 * `vg augment -i` errors when it is told to embed a path without a name
 * `vg snarls --traversals` related helptext improved and useful errors added
@@ -23,7 +23,6 @@ When you do a release, copy the changelog from this page and clear it out.
 * Support for GBZ version 3 (vg still writes version 2 by default).
 * `vg gbwt` option `--gbz-version` for selecting the version of output GBZ.
 * `vg construct -S` will automatically turn on `-f` (resolves #2932)
-* Mark `vg genotype` as deprecated
 
 ## Updated Submodules
 
