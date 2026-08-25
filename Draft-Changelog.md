@@ -23,6 +23,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * Support for GBZ version 3 (vg still writes version 2 by default).
 * `vg gbwt` option `--gbz-version` for selecting the version of output GBZ.
 * `vg construct -S` will automatically turn on `-f` (resolves #2932)
+* `vg giraffe --max-chains-per-tree` works as documented (bugfix)
+* `vg giraffe --min-chains` is now `--target-alignment-attempts` and has better documentation
 
 ## Updated Submodules
 
