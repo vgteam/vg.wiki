@@ -25,6 +25,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg construct -S` will automatically turn on `-f` (resolves #2932)
 * `vg giraffe --max-chains-per-tree` works as documented (bugfix)
 * `vg giraffe --min-chains` is now `--target-alignment-attempts` and has better documentation
+* `vg surject` now requires either `-i`/`--interleaved` or `-U`/`--force-unpaired` if it thinks the input smells like paired-end data.
+* `vg giraffe` now uses the GAM fragment length distribution built-in field, like `vg map`, instead of a `"fragment_length_distribution"` annotation.
 
 ## Updated Submodules
 
