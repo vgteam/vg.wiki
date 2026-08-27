@@ -28,6 +28,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg surject` now requires either `-i`/`--interleaved` or `-U`/`--force-unpaired` if it thinks the input smells like paired-end data.
 * `vg giraffe` now uses the GAM fragment length distribution built-in field, like `vg map`, instead of a `"fragment_length_distribution"` annotation.
 * `dozeu` respects X-drop definition more strictly
+* `vg gamsort` no longer crashes with very large GAM files.
 
 ## Updated Submodules
 
