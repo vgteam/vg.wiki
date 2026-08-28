@@ -1,11 +1,11 @@
-# gRef
+# GRef
 
-Pangenome graph reference (gRef) coordinates give canonical positions to graph locations that do not lie on a linear reference. Their primary application is representing variation within large inserted sequences. They also serve as a bridge for using graph coordinates within standard linear-reference formats such as VCF and BAM. In vg, gRef coordinates are stored as a covering set of reference-sense paths.  They include a "base" reference path alongside smaller paths that denote various inserted sequences.  gRef coordinates are intended to be usable as a drop-in replacement for existing reference samples, and are identified with a `gref_` prefix. For example, you could toggle between the base and gRef reference by using `vg surject -n CHM13` or `vg surject -n gref_CHM13`.  
+Pangenome Graph Reference (GRef) coordinates give canonical positions to graph locations that do not lie on a linear reference. Their primary application is representing variation within large inserted sequences. They also serve as a bridge for using graph coordinates within standard linear-reference formats such as VCF and BAM. In vg, GRef coordinates are stored as a covering set of reference-sense paths.  They include a "base" reference path alongside smaller paths that denote various inserted sequences.  GRef coordinates are intended to be usable as a drop-in replacement for existing reference samples, and are identified with a `gref_` prefix. For example, you could toggle between the base and GRef reference by using `vg surject -n CHM13` or `vg surject -n gref_CHM13`.  
 
 
-## Computing gRef Coordinates
+## Computing GRef Coordinates
 
-gRef coordinates can be added to a graph in `.vg` format using `vg paths -u`.  For example, `chr1.vg` may have reference paths
+GRef coordinates can be added to a graph in `.vg` format using `vg paths -u`.  For example, `chr1.vg` may have reference paths
 ```
 CHM13#0#chr1
 HG002#1#chr1
@@ -30,17 +30,17 @@ gref_CHM13#0#chr1_3_alt
 
 ```
 
-The gRef paths are computed greedily, with the objective of maximizing their lengths.  By default, only paths with length >= 50 are stored. The threshold can be changed with `vg paths -l`. All input paths are preserved, and `gref_CHM13#0#chr1` is the same as `CHM13#0#chr1` in everything but name.  In other words, `gref_CHM13` is a superset of `CHM13`.  Each off-reference path (with an `_alt` suffix) corresponds to a contiguous interval of one of the other input paths. In this sense, they are similar to [rGFA](https://github.com/lh3/gfatools/blob/master/doc/rGFA.md), and to the alternate contigs of GRCh38 (hence the `_alt` suffix).  The mapping between the gRef path and its source interval is stored in `chr1.gref.segs.tsv`.   
+The GRef paths are computed greedily, with the objective of maximizing their lengths.  By default, only paths with length >= 50 are stored. The threshold can be changed with `vg paths -l`. All input paths are preserved, and `gref_CHM13#0#chr1` is the same as `CHM13#0#chr1` in everything but name.  In other words, `gref_CHM13` is a superset of `CHM13`.  Each off-reference path (with an `_alt` suffix) corresponds to a contiguous interval of one of the other input paths. In this sense, they are similar to [rGFA](https://github.com/lh3/gfatools/blob/master/doc/rGFA.md), and to the alternate contigs of GRCh38 (hence the `_alt` suffix).  The mapping between the GRef path and its source interval is stored in `chr1.gref.segs.tsv`.   
 
-gRef paths are acyclic, and their computation is currently limited to graphs with acyclic reference paths such as those from minigraph-cactus. There is a [higher-level interface](https://github.com/ComparativeGenomicsToolkit/cactus/blob/master/doc/pangenome.md#graph-reference-paths---gref) in Cactus for gRef computation. 
+GRef paths are acyclic, and their computation is currently limited to graphs with acyclic reference paths such as those from minigraph-cactus. There is a [higher-level interface](https://github.com/ComparativeGenomicsToolkit/cactus/blob/master/doc/pangenome.md#graph-reference-paths---gref) in Cactus for GRef computation. 
 
-## Using gRef Coordinates
+## Using GRef Coordinates
 
-Everything below assumes you are working with a graph that has gRef coordinates embedded.  So `vg paths -u` is a prerequisite to all gRef functionality.   
+Everything below assumes you are working with a graph that has GRef coordinates embedded.  So `vg paths -u` is a prerequisite to all GRef functionality.   
 
 ### The Segments Table
 
-`vg paths --gref-segs` produces a BED-like table that provides a mapping between the graph and the gRef coordinates. It is tab-separated; the columns are padded here to line up:
+`vg paths --gref-segs` produces a BED-like table that provides a mapping between the graph and the GRef coordinates. It is tab-separated; the columns are padded here to line up:
 
 ```
 #source_path                 source_start  source_end  gref_contig              level  strand  ref_contig    ref_start  ref_end    top_level_snarl
@@ -49,20 +49,20 @@ NA20282#1#JBIRDT010000003.1  125491785     125756875   gref_CHM13#0#chr1_2_alt  
 HG03688#1#CM086800.1         230925228     231178279   gref_CHM13#0#chr1_3_alt  1      +       CHM13#0#chr1  227747005  228024746  >8915034>9040880
 ```
 
-The first four columns map the original path interval to the gRef path.  The next column stores the nesting level, where 1 means the interval branches directly off the base reference.  The strand column is the strand of the gRef path relative to the original interval.  It will be positive in most cases but the format supports both directions (though only positive is rGFA compatible).  The last 4 columns map the interval to its position at the 0th level (ie the linear reference path), alongside the name of the top level snarl.  
+The first four columns map the original path interval to the GRef path.  The next column stores the nesting level, where 1 means the interval branches directly off the base reference.  The strand column is the strand of the GRef path relative to the original interval.  It will be positive in most cases but the format supports both directions (though only positive is rGFA compatible).  The last 4 columns map the interval to its position at the 0th level (ie the linear reference path), alongside the name of the top level snarl.  
 
 
 ### VCF (vg deconstruct)
 
-gRef coordinates can be used to create VCF files with nested variation inside insertions. No changes to the VCF format are required, though some INFO tags are included to help place off-reference contigs onto the base reference (more below). Nested output is activated with `-a`; without it you get a flat VCF over the gRef contigs, with nothing nested inside them:
+GRef coordinates can be used to create VCF files with nested variation inside insertions. No changes to the VCF format are required, though some INFO tags are included to help place off-reference contigs onto the base reference (more below). Nested output is activated with `-a`; without it you get a flat VCF over the GRef contigs, with nothing nested inside them:
 
 ```
 vg deconstruct chr1.gref.vg -P gref_CHM13 -C -a > chr1.gref.vcf
 ```
 
-`-P gref_CHM13` selects the gRef paths as the references, `-a` reports nested snarls as well as top-level ones, and `-C` (optional) shortens CHROM from the full path name to just the contig.
+`-P gref_CHM13` selects the GRef paths as the references, `-a` reports nested snarls as well as top-level ones, and `-C` (optional) shortens CHROM from the full path name to just the contig.
 
-Records whose CHROM is a base contig describe variation against the linear reference, exactly as they would without gRef. Records whose CHROM is an `_alt` contig describe variation *inside* an inserted sequence, in that insertion's own coordinates. These are variants that are effectively invisible without gRef. 
+Records whose CHROM is a base contig describe variation against the linear reference, exactly as they would without GRef. Records whose CHROM is an `_alt` contig describe variation *inside* an inserted sequence, in that insertion's own coordinates. These are variants that are effectively invisible without GRef. 
 
 ```
 #CHROM        POS  ID     REF   ALT        INFO
@@ -91,7 +91,7 @@ Nested VCFs carry redundant information in that the off-reference variants are b
 
 ### Genotyping (vg call)
 
-`vg call` can output nested gRef VCFs as well, using the `-A` option.  They have the same tags as described above for `vg deconstruct`. All sites are genotyped independently with `-A`, but `--top-down` can be used to genotype top-level sites then propagate consistent genotypes to their children.  `vg call` supports the same `-L` allele clustering described above.  
+`vg call` can output nested GRef VCFs as well, using the `-A` option.  They have the same tags as described above for `vg deconstruct`. All sites are genotyped independently with `-A`, but `--top-down` can be used to genotype top-level sites then propagate consistent genotypes to their children.  `vg call` supports the same `-L` allele clustering described above.  
 
 ```
 vg pack -x chr1.gref.vg -g aln.gam -o aln.pack
@@ -108,7 +108,7 @@ Note that `vg call` shortens CHROM to the contig name on its own, so its output 
 
 ### Surject and BAM
 
-gRef coordinates can be used to make BAM / FASTA pairs.  In this context, they resemble alt contigs from GRCh38, with three differences: they never overlap each other, they cover the whole genome, and they are explicitly linked to the base reference through the graph.  In theory, you can pass a gRef BAM to any tool that operates on BAM but in practice the high fragmentation will often cause issues.  For this reason, you may want to filter down to a minimum contig length, either upstream with `vg paths -l` or on the BAM / FASTA itself with custom scripts.  I used a 1kb minimum for FreeBayes with the HPRC graphs for example (and this still wasn't sufficient for DeepVariant to work properly).  Besides that, there is no interface change required, just use the `gref_` version of the reference instead of the base version.  Ex:
+GRef coordinates can be used to make BAM / FASTA pairs.  In this context, they resemble alt contigs from GRCh38, with three differences: they never overlap each other, they cover the whole genome, and they are explicitly linked to the base reference through the graph.  In theory, you can pass a GRef BAM to any tool that operates on BAM but in practice the high fragmentation will often cause issues.  For this reason, you may want to filter down to a minimum contig length, either upstream with `vg paths -l` or on the BAM / FASTA itself with custom scripts.  I used a 1kb minimum for FreeBayes with the HPRC graphs for example (and this still wasn't sufficient for DeepVariant to work properly).  Besides that, there is no interface change required, just use the `gref_` version of the reference instead of the base version.  Ex:
 
 ```
 vg surject -x chr1.gref.vg -n gref_CHM13 -N HG002 -b aln.gam > aln.bam
@@ -127,4 +127,3 @@ For tools that need a FASTA of the reference, extract the same path set:
 vg paths -x chr1.gref.vg -S gref_CHM13 -F | bgzip > chr1.gref.fa.gz
 samtools faidx chr1.gref.fa.gz
 ```
-
