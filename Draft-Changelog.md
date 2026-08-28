@@ -29,6 +29,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe` now uses the GAM fragment length distribution built-in field, like `vg map`, instead of a `"fragment_length_distribution"` annotation.
 * `dozeu` respects X-drop definition more strictly
 * `vg gamsort` no longer crashes with very large GAM files.
+* `vg gamsort` sorts GAF by GBWT node id intervals for better compatibility with GAF-base.
+* `vg gamsort` option `--two-merge-rounds` to guarantee at most two rounds of merges when sorting GAF.
 
 ## Updated Submodules
 
