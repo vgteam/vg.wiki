@@ -31,6 +31,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg gamsort` no longer crashes with very large GAM files.
 * `vg gamsort` sorts GAF by GBWT node id intervals for better compatibility with GAF-base.
 * `vg gamsort` option `--two-merge-rounds` to guarantee at most two rounds of merges when sorting GAF.
+* `vg giraffe` and `vg surject` now surject paired-end reads with the same code.
 
 ## Updated Submodules
 
