@@ -20,7 +20,7 @@ The vgteam docker register also receives a new docker image when a release is cu
 These live at [quay.io/vgteam/vg](quay.io/vgteam/vg).
 
 ### Before a release
-1. Check that all unit and integration tests (both Travis and GitLab) have been ran.
+1. Check that all unit and integration tests (both GitHub Actions and GitLab) have been ran.
 2. Make note of any breaking changes (e.g. deprecated functions, new submodules, additional dependencies, etc)
 in the release issue.
 
