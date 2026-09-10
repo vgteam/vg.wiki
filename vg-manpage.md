@@ -3,7 +3,7 @@
 
 NAME
 ====
-vg - variation graph tool, vg version v1.76.1 "Chomper".
+vg - variation graph tool, vg version v1.77.0 "Ruby".
 
 
 DESCRIPTION
@@ -37,7 +37,6 @@ SYNOPSIS
     - [`vg call`](#call): call or genotype VCF variants. Uses [vg pack](#pack). [wiki page](https://github.com/vgteam/vg/wiki/SV-Genotyping-and-variant-calling)
     - [`vg deconstruct`](#deconstruct): create a VCF from variation in the graph. [wiki page](https://github.com/vgteam/vg/wiki/VCF-export-with-vg-deconstruct)
     - [`vg depth`](#depth): calculate path coverage depth or aggregate alignment coverage Also see [vg pack](#pack)
-    - [`vg genotype`](#genotype): alternative, less-tested, FreeBayes-like genotyper.
     - [`vg pack`](#pack): convert alignments to a compact coverage index. Used with [vg call](#call)
     - [`vg primers`](#primers): filter primers based on variation in a graph. [wiki page](https://github.com/vgteam/vg/wiki/Primer-Filter)
     - [`vg viz`](#viz): visualize a graph. [wiki page](https://github.com/vgteam/vg/wiki/Complex-graph-visualization#using-vg-viz)
@@ -82,7 +81,6 @@ SYNOPSIS
     - [`vg trace`](#trace): extract (sub-)haplotypes from a graph.
 - **Extremely specific analyses** (i.e. don't use unless you know what you're doing)
     - [`vg align`](#align): run highly configurable alignment of a single sequence.
-    - [`vg chain`](#chain): run an anchor chaining problem as specified in a JSON.
     - [`vg cluster`](#cluster): run only the seed-clustering step of an alignment.
     - [`vg zipcode`](#zipcode): test zipcode functionality on given GAM reads.
 - **Developer tools**
@@ -332,29 +330,20 @@ general options:
                             from parent to child snarls (writes LV/PS tags)
       --bottom-up           bottom-up nested calling with snarl merging
   -I, --chains              call chains instead of snarls (experimental)
-  -L, --cluster F           cluster similar traversals with Jaccard >= F [1.0]
-      --cluster-post        cluster after genotyping (for output grouping only)
-                            default is to cluster before genotyping
+  -L, --cluster F           merge called alt alleles whose length-weighted
+                            similarity is >= F, so 1/2 of two effectively
+                            identical alleles becomes 1/1 [1.0; experimental]
+      --cluster-min-len N   only apply -L merging at sites whose core length
+                            -- the longest allele after stripping the prefix
+                            and suffix common to all alleles -- is >= N bp
+                            (0 = every site) [50]
+                            in a nested run (-A/--top-down) a merged parent
+                            disagrees with its own child records by design
   -Y, --star-allele         use * alleles for spanning haplotypes
                             (requires --top-down)
       --progress            show progress
   -t, --threads N           number of threads to use
   -h, --help                print this help message to stderr and exit
-
-```
-
-
-<a id="chain"/>
-
-## chain: run a serialized chaining problem
-
-
-```
-usage: vg chain [options] input.json
-options:
-  -p, --progress                     show progress
-  -r, --recombination-penalty INT    set recombination penalty (default: 0)
-  -h, --help                         print this help message to stderr and exit
 
 ```
 
@@ -623,6 +612,7 @@ construct from a reference and variant calls:
   -z, --region-size N    variants per region to parallelize [1024]
   -t, --threads N        use N threads to construct graph [numCPUs]
   -S, --handle-sv        include structural variants in construction of graph.
+                         (implies --flat-alts)
   -I, --insertions FILE  a FASTA file containing insertion sequences 
                          (referred to in VCF) to add to graph.
   -f, --flat-alts        don't chop up alternate alleles from input VCF
@@ -731,11 +721,14 @@ options:
                            for any given phase (set by default for GBWT input).
   -C, --contig-only-ref    only use CONTIG name (not SAMPLE#CONTIG#HAPLOTYPE)
                            for reference if possible (i.e. only one ref sample)
-  -L, --cluster F          cluster traversals whose (handle) Jaccard coefficient
-                           is >= F together [1.0; experimental]
-      --cluster-min-len N  only apply -L clustering at sites with at least one
-                           non-boundary traversal >= N bp (50 = SVs only,
-                           0 = always) [0]
+  -L, --cluster F          cluster traversals whose length-weighted
+                           similarity is >= F together [1.0; experimental]
+      --cluster-min-len N  only apply -L clustering at sites whose core
+                           length -- the longest allele after stripping
+                           the prefix and suffix common to all alleles
+                           -- is >= N bp (0 = every site) [50]
+                           in a nested run (-a) a clustered parent
+                           disagrees with its own child records by design
   -R, --star-allele        use *-alleles to represent haplotypes that span the
                            parent but don't traverse nested sites (requires -a)
   -t, --threads N          use N threads
@@ -1018,6 +1011,7 @@ GAF sorting options:
   -G, --gaf-input         input is a GAF file
   -c, --chunk-size N      number of reads per chunk [1000000]
   -m, --merge-width N     number of files to merge at once [32]
+      --two-merge-rounds  adjust --merge-width to guarantee <= 2 merge rounds
   -S, --stable            use stable sorting
   -g, --gbwt-output FILE  write a GBWT index of the paths to FILE
   -b, --bidirectional     make the GBWT index bidirectional
@@ -1111,6 +1105,9 @@ Step 3: Alter GBWT (requires -o and one input GBWT):
   -R, --remove-sample X   remove sample X from the index (may repeat)
       --set-tag K=V       set a GBWT tag (may repeat)
       --set-reference X   set sample X as the reference (may repeat)
+      --wrap-contig NAME  double the origin (count 0) fragment of each haplotype
+                          on contig NAME so its end wraps onto its start
+                          (for circular contigs such as chrM; may repeat)
 
 Step 4: Path cover GBWT construction 
 (requires an input graph, -o, and one of { -a, -l, -P }):
@@ -1125,7 +1122,7 @@ Step 4: Path cover GBWT construction
 Step 5: GBWTGraph construction (requires an input graph and one input GBWT):
   -g, --graph-name FILE   build GBZ graph and store it in FILE
                           (makes -o unnecessary)
-      --gbz-v1            write GBZ version 1
+      --gbz-version N     write GBZ version N (1 to 3)
 
 Step 6: R-index construction (one input GBWT):
   -r, --r-index FILE      build an r-index and store it in FILE
@@ -1143,41 +1140,6 @@ Step 8: Paths (one input GBWT):
   -c, --count-paths       print the number of paths
   -e, --extract FILE      extract paths in SDSL format to FILE
 
-
-```
-
-
-<a id="genotype"/>
-
-## genotype: genotype (or type) graphs, GAMS, and VCFs
-
-
-```
-usage: vg genotype [options] <graph.vg> alignments.gam > <calls.vcf>
-Compute genotypes from a graph and a collection of reads
-
-options:
-  -j, --json                   output in JSON
-  -v, --vcf                    output in VCF
-  -V, --recall-vcf FILE        recall variants in a specific VCF file.
-  -F, --fasta FILE             use this linear reference
-  -I, --insertions FILE        use reference insertions in this FASTA file
-  -r, --ref PATH               use the given path name as the reference path
-  -c, --contig NAME            use the given name as the VCF contig name
-  -s, --sample NAME            name the sample in the VCF with the given name
-  -o, --offset INT             offset variant positions by this amount
-  -l, --length INT             override total sequence length
-  -a, --augmented FILE         dump augmented graph to FILE
-  -Q, --ignore-mapq            do not use mapping qualities
-  -A, --no-indel-realign       disable indel realignment
-  -d, --het-prior-denom FLOAT  denominator for prior prob of heterozygousness
-  -P, --min-per-strand INT     min unique reads per strand for a called allele
-  -E, --no-embed               don't embed GAM edits into graph
-  -T, --traversal STR          traversal finder to use [adaptive]
-                               {reads, exhaustive, representative, adaptive}
-  -p, --progress               show progress
-  -t, --threads N              number of threads to use
-  -h, --help                   print this help message to stderr and exit
 
 ```
 
@@ -1345,7 +1307,7 @@ long-read/chaining parameters:
   --rec-penalty INT                         penalty for a recombination in recombination-aware mode [0]
   --rec-consistency-bonus INT               untracked bonus for chains staying consistent with haplotypes to avoid recombinations in recombination-aware mode [0]
   --chain-score-threshold FLOAT             only align chains if their score is within this many points of the best score [100]
-  --min-chains INT                          ignore score threshold to get this many chains aligned [4]
+  --target-alignment-attempts INT           ignore score threshold (but not min score) to get this many chains aligned [4]
   --min-chain-score-per-base FLOAT          do not align chains with less than this score per read base [0.01]
   --max-min-chain-score INT                 accept chains with this score or more regardless of read length [200]
   --min-indel-avoid-bases INT               skip seeds in a chain for alignment which would force an indel of INT bases or more [0]
@@ -1422,6 +1384,20 @@ Options for sampling haplotypes:
       --include-reference      include named and reference paths in the output
       --set-reference NAME     use sample X as a reference sample (may repeat)
       --ban-sample NAME        don't use NAME haplotypes, no matter the score
+      --high-cov-contig NAME   sample contig/path NAME with the high-coverage
+                               model: frequent kmers are the signal, no diploid
+                               sampling (may repeat)
+      --high-cov-num-haps N    number of haplotypes for high-coverage contigs [4]
+      --half-cov-contig NAME   sample contig/path NAME with the half-coverage
+                               model: for heterogametic allosomes, no diploid
+                               sampling (may repeat)
+      --half-cov-num-haps N    number of haplotypes for half-coverage contigs
+                               [2]
+      --exclude-contig NAME    copy the chain for contig/path NAME through
+                               verbatim instead of personalizing it (may repeat)
+      --wrap NAME              double the origin fragment of each haplotype on
+                               contig/path NAME so its end wraps onto its start
+                               (for circular contigs such as chrM; may repeat)
 
 Other options:
   -v, --verbosity N            verbosity level [0]
@@ -1444,7 +1420,7 @@ Developer options:
 
 
 ```
-vg: variation graph tool, version v1.76.1-16-g3e1b30968 "Chomper"
+vg: variation graph tool, version v1.77.0-2-g147db4a58 "Ruby"
 
 usage: vg <command> [options]
 
@@ -1490,7 +1466,6 @@ specialized graph tools:
   -- gamcompare        compare alignment positions
   -- gampcompare       compare multipath alignment positions
   -- gamsort           sort a GAM/GAF file or index a sorted GAM file
-  -- genotype          genotype (or type) graphs, GAMS, and VCFs
   -- inject            lift over alignments for the graph
   -- mask              mask out sequences in a graph with N's
   -- paths             traverse paths in the graph
@@ -1504,7 +1479,6 @@ specialized graph tools:
 developer commands:
   -- bench-dist-query  benchmark distance query speed across multiple indexes
   -- benchmark         run and report on performance benchmarks
-  -- chain             run a serialized chaining problem
   -- cluster           find and cluster mapping seeds
   -- find              use an index to find nodes, edges, kmers, paths, or positions
   -- test              run unit tests
@@ -1620,6 +1594,7 @@ graph/index:
   -x, --xg-name FILE               use this XG index or graph [<graph>.vg.xg]
   -g, --gcsa-name FILE             use this GCSA2 index [<graph>.gcsa]
   -1, --gbwt-name FILE             use this GBWT haplotype index [<graph>.gbwt]
+                                   (optional; turns on hap consistency scores)
 algorithm:
   -t, --threads N                  number of compute threads to use
   -k, --min-mem INT                minimum MEM length (if 0 estimate via -e) [0]
@@ -2034,7 +2009,9 @@ graph reference computation:
                             gref_GRCh38#0#chr1, gref_GRCh38#0#chr1_1_alt...)
                             (use -Q to select reference paths)
   -l, --min-gref-len N      minimum gref fragment length [50]
-      --gref-segs FILE      write gref segment table to FILE
+      --gref-segs FILE      write a table of the gref fragments to FILE, one
+                            row each, with a '#' header naming the columns.
+                            Columns 1-6 are a BED6 on the source haplotype
 configuration:
   -o, --overlay             apply a ReferencePathOverlayHelper to the graph
   -t, --threads N           number of threads to use [all available]
@@ -2249,8 +2226,8 @@ small snarl simplifier options:
   -m, --min-size N        remove leaf sites with fewer than N bases
                           (with -P, uses max allele length) involved [10]
   -i, --max-iterations N  perform up to N iterations of simplification [10]
-  -L, --cluster F         cluster traversals whose (handle) Jaccard coefficient
-                          is >= F together [1.0]
+  -L, --cluster F         cluster traversals whose length-weighted
+                          similarity is >= F together [1.0]
   -k, --keep-paths        non-reference (-P) paths are removed by default.
                           use this flag to keep them (the resulting graph will
                           be more complex and possibly more difficult to load)
@@ -2270,26 +2247,12 @@ rare variant simplifier options:
 ```
 usage: vg snarls [options] graph > snarls.pb
        By default, a list of protobuf Snarls is written
-options:
+general options:
   -A, --algorithm NAME      snarl algorithm {cactus/integrated} [integrated]
-  -p, --pathnames           output variant paths as SnarlTraversals to stdout
-  -r, --traversals FILE     output SnarlTraversals for ultrabubbles
-  -e, --path-traversals     only consider traversals that correspond to paths in
-                            the graph (-m ignored)
-  -l, --leaf-only           restrict traversals to leaf ultrabubbles
-  -o, --top-level           restrict traversals to top level ultrabubbles
-  -a, --any-snarl-type      compute traversals for any snarl type
-                            (not limiting to ultrabubbles)
-  -m, --max-nodes N         only compute traversals for snarls with <= N nodes
-                            (with degree > 1) [10]
   -n, --named-coordinates   produce all outputs in named-segment (GFA) space
   -T, --include-trivial     report snarls that consist of a single edge
   -s, --sort-snarls         return snarls in sorted order by node ID
                             (for topologically ordered graphs)
-  -v, --vcf FILE            for -r, use VCF-based traversal finder instead of
-                            exhaustive traversal finder with -r
-  -f, --fasta FILE          reference as FASTA (required for SVs by -v)
-  -i, --ins-fasta FILE      insertions as FASTA (required for SVs by -v)
   -w, --upweight-node N     upweight the node with ID N to push it to be part
                             of a top-level chain (may repeat)
   -P, --path-prefix NAME    upweight tips of paths with given prefix to orient
@@ -2297,6 +2260,22 @@ options:
                             haplotypes downstream
   -t, --threads N           number of threads to use [all available]
   -h, --help                print this help message to stderr and exit
+traversals output options (note that these have no effect on the 
+stdout .pb file):
+  -r, --traversals OUTFILE  output SnarlTraversals for ultrabubbles
+                            to OUTFILE (inspect with vg view -Ej)
+  -e, --path-traversals     only consider traversals that correspond to paths in
+                            the graph (-m ignored)
+  -l, --leaf-only           limit --traversals output to leaf ultrabubbles
+  -o, --top-level           limit --traversals output to top level ultrabubbles
+  -a, --any-snarl-type      include any snarl type in --traversals output
+                            (not limiting to ultrabubbles)
+  -m, --max-nodes N         only compute traversals for snarls with <= N nodes
+                            (with degree > 1) [10]
+  -v, --vcf FILE            for -r, use VCF-based traversal finder instead of
+                            exhaustive traversal finder with -r
+  -f, --fasta FILE          reference as FASTA (required for SVs by -v)
+  -i, --ins-fasta FILE      insertions as FASTA (required for SVs by -v)
 
 ```
 
@@ -2364,8 +2343,6 @@ options:
   -F, --into-paths FILE     surject into path names listed in
                             HTSlib sequence dictionary or path list FILE
   -n, --into-ref NAME       surject into this reference assembly
-  -i, --interleaved         GAM is interleaved paired-ended, so pair reads
-                            when outputting HTS formats
   -M, --multimap            include secondary alignments to all
                             overlapping paths instead of just primary
   -G, --gaf-input           input file is GAF instead of GAM
@@ -2373,6 +2350,12 @@ options:
   -c, --cram-output         write CRAM instead of GAM to stdout
   -b, --bam-output          write BAM instead of GAM to stdout
   -s, --sam-output          write SAM instead of GAM to stdout
+  -i, --interleaved         input is interleaved paired-ended, so pair reads
+                            when outputting HTS formats (SAM/BAM/CRAM)
+  -U, --force-unpaired      surject reads as unpaired even if they appear paired
+  -f, --max-frag-len N      reads with fragment lengths greater than N won't be
+                            marked properly paired in HTS formats.
+                            0 for unlimited. (default: unlimited)
   -u, --supplementary       divide into supplementary alignments as necessary
   -B, --left-align          attempt to left-align indels
   -l, --subpath-local       let the multipath mapping surjection produce local
@@ -2394,8 +2377,6 @@ options:
                             of the 10x-scaled scoring parameters
   -N, --sample NAME         set this sample name for all reads
   -R, --read-group NAME     set this read group for all reads
-  -f, --max-frag-len N      reads with fragment lengths greater than N won't be
-                            marked properly paired in SAM/BAM/CRAM
   -L, --list-all-paths      annotate SAM records with a list of all attempted
                             re-alignments to paths in SS tag
   -H, --graph-aln           annotate SAM records with cs-style difference string
