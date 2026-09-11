@@ -6,6 +6,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
+* `vg giraffe` chaining mode removes overlapping chains from multiplicity calculation (bumps reads to higher MQ)
+
 ## Updated Submodules
 
 ## New Submodules
