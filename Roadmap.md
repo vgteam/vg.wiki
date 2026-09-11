@@ -30,8 +30,6 @@ These are things we would like to do eventually.
 * [ ] Actual tutorials and examples for using libvgio/libbdsg for DV use cases (see pysam's progressively increasing examples)
     * [ ] Better developer documentation (model: pysam docs) for vg library
     * [ ] Links from libvgio Doxygen section to Protobuf-derived doc pages
-* [ ] Extend [[Working with a whole genome variation graph]] to variant calling (#2122) [using toil-vg](https://github.com/vgteam/vg/issues/2107#issuecomment-462945000)
-    * [ ] Also swap to HPRC?
 * [ ] Provide a fully worked example of regenotyping a VCF (#4330)
     * [ ] Is there a way to drop the requirement that the initial VCF be phased?
     * [ ] Can `vg autoindex` do this instead of forcing a manual work-around?
