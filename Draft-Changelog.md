@@ -7,6 +7,7 @@ When you do a release, copy the changelog from this page and clear it out.
 # Changes For Next Release
 
 * `vg giraffe` chaining mode removes overlapping chains from multiplicity calculation (bumps reads to higher MQ)
+* `make clean` no longer rebuilds from complete scratch, and its test isn't in `test/t`
 
 ## Updated Submodules
 
