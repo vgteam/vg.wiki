@@ -49,11 +49,11 @@ This only works if the graph was constructed with `vg construct -a -v whole-geno
 vg index whole-genome.vg -L -x whole-genome.xg 
 
 # Compute the read support (use -a instead of -g for .gaf.gz input)
-vg pack -x whole-genome.gbz -g whole-genome.gam -o whole-genome.pack -Q 5
+vg pack -x whole-genome.xg -g whole-genome.gam -o whole-genome.pack -Q 5
 
 # Genotype the graph 
 # the VCF passed passed in with -v must be the same as used to construct the graph!
-vg call whole-genome.gbz -k whole-genome.pack -s <sample> -v whole-genome-vars.vcf.gz > genotypes.vcf
+vg call whole-genome.xg -k whole-genome.pack -s <sample> -v whole-genome-vars.vcf.gz > genotypes.vcf
 ```
 If an insertion fasta file was needed to `construct` with `-I`, it must be passed to `call` with `-i`.
 
