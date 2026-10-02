@@ -11,6 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg no longer computes `M5` SAM/BAM tags from reference paths in the graph, or validates them in incoming sequence dictionaries. This is so you can surject reads to GRCh38 with IUPAC codes changed to N (the only way it can exist in a vg graph), and then use the resulting SAM/BAM files with GRCh38 as released, without tools complaining that the reference sequences don't match.
 * Bash-TAP tests should no longer leave so many scratch files behind.
 * vg JSON input code can now detect end-of-file properly.
+* Deprecate `vg viz`
 
 ## Updated Submodules
 
