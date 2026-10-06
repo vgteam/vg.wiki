@@ -13,6 +13,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg JSON input code can now detect end-of-file properly.
 * Deprecate `vg viz`
 * `vg view -d` emoji/color combos chosen on path basenames without considering subranges (resolves #5038)
+* PackedGraph construction now faster (ex `vg convert g.gfa > g.vg`)
 
 ## Updated Submodules
 
