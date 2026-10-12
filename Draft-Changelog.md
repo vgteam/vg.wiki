@@ -15,6 +15,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg view -d` emoji/color combos chosen on path basenames without considering subranges (resolves #5038)
 * PackedGraph construction now faster (ex `vg convert g.gfa > g.vg`)
 * Special haplotype sampling logic added for "gref" references. Base contigs are fixed, but "alt" contigs can be clipped or lost.
+* Calling code is now split into more or less one header file per class.
 
 ## Updated Submodules
 
