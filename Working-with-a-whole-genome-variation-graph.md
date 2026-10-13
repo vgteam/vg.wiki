@@ -4,6 +4,11 @@ These are the steps you'd require to generate, map to, and call variants from [[
 
 **Last update:** September 2026. Run on [`vg v1.76.1 - Chomper`](https://github.com/vgteam/vg/releases/tag/v1.76.1).
 
+***
+
+> [!TIP]
+> If you plan to call variants from a VCF that was used in graph construction (regenotype), you'll have to do things differently. See the alternate tutorial [here](https://github.com/vgteam/vg/wiki/Variation-graph-construction-for-regenotyping). 
+
 Three files are required:
 - the reference [`hs37d.fa`](ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/phase2_reference_assembly_sequence/hs37d5.fa.gz) (3G uncompressed)
 - the [p3v5b sites list from the 1000G](ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.wgs.phase3_shapeit2_mvncall_integrated_v5b.20130502.sites.vcf.gz) (1.4G compressed)
