@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * PackedGraph construction now faster (ex `vg convert g.gfa > g.vg`)
 * Special haplotype sampling logic added for "gref" references. Base contigs are fixed, but "alt" contigs can be clipped or lost.
 * Calling code is now split into more or less one header file per class.
+* vg chunk -H/--haplotype-paths includes haplotype paths in graph chunks (works on GBZ and non-GBZ input)
 
 ## Updated Submodules
 
