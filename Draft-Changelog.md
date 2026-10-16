@@ -19,6 +19,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg chunk -H/--haplotype-paths includes haplotype paths in graph chunks (works on GBZ and non-GBZ input)
 * vg's `Makefile` now supports `--dry-run` and `--dry-run --always-make` (and includes the required Automake workarounds for dependencies)
 * You can now `make compile_commands.json` to get a compile commands database for editor tooling.
+* Support for GAF v1.1 with a reference-free representation of mismatches and deletions in difference strings.
 
 ## Updated Submodules
 
