@@ -3,7 +3,7 @@
 
 NAME
 ====
-vg - variation graph tool, vg version v1.77.0 "Ruby".
+vg - variation graph tool, vg version v1.78.0 "Sharptooth".
 
 
 DESCRIPTION
@@ -39,7 +39,6 @@ SYNOPSIS
     - [`vg depth`](#depth): calculate path coverage depth or aggregate alignment coverage Also see [vg pack](#pack)
     - [`vg pack`](#pack): convert alignments to a compact coverage index. Used with [vg call](#call)
     - [`vg primers`](#primers): filter primers based on variation in a graph. [wiki page](https://github.com/vgteam/vg/wiki/Primer-Filter)
-    - [`vg viz`](#viz): visualize a graph. [wiki page](https://github.com/vgteam/vg/wiki/Complex-graph-visualization#using-vg-viz)
 - **Working with read alignments**
     - [`vg augment`](#augment): embed alignments into a graph.
     - [`vg filter`](#filter): filter alignments by properties.
@@ -439,6 +438,9 @@ general:
                                 with haplotype frequencies for each chunk.
       --no-embedded-haplotypes  don't load haplotypes from the graph. It is
                                 possible to -T without any haplotypes available.
+  -H, --haplotype-paths         also include haplotype paths in graph chunks.
+                                Slow and memory-hungry on big graphs, since
+                                every haplotype gets a position index.
   -f, --fully-contained         only return GAM alignments that are
                                 fully contained within chunk
   -u, --cut-alignments          cut alignments to be fully within the chunk
@@ -1046,9 +1048,9 @@ GBWT construction parameters (for steps 1 and 4):
 
 Multithreading:
       --num-jobs N        use at most N parallel build jobs
-                          (for -v, -G, -A, -l, -P) [80]
+                          (for -v, -G, -A, -l, -P) [16]
       --num-threads N     use N parallel search threads
-                          (for -b and -r) [160]
+                          (for -b and -r) [32]
 
 Step 1: GBWT construction (requires -o and one of { -v, -G, -Z, -E, A }):
   -v, --vcf-input         index the haplotypes in the VCF files specified in
@@ -1383,6 +1385,7 @@ Options for sampling haplotypes:
       --badness F              threshold for badness of a subchain [4]
       --include-reference      include named and reference paths in the output
       --set-reference NAME     use sample X as a reference sample (may repeat)
+      --min-gref-len N         minimum length of a clipped gref fragment [50]
       --ban-sample NAME        don't use NAME haplotypes, no matter the score
       --high-cov-contig NAME   sample contig/path NAME with the high-coverage
                                model: frequent kmers are the signal, no diploid
@@ -1420,7 +1423,7 @@ Developer options:
 
 
 ```
-vg: variation graph tool, version v1.77.0-2-g147db4a58 "Ruby"
+vg: variation graph tool, version v1.78.0 "Sharptooth"
 
 usage: vg <command> [options]
 
@@ -1474,7 +1477,6 @@ specialized graph tools:
   -- surject           map alignments onto specific paths
   -- trace             trace haplotypes
   -- vectorize         transform alignments to simple ML-compatible vectors
-  -- viz               render visualizations of indexed graphs and read sets
 
 developer commands:
   -- bench-dist-query  benchmark distance query speed across multiple indexes
@@ -2085,7 +2087,7 @@ Unfolding options:
 
 Other options:
   -p, --progress         show progress
-  -t, --threads N        use N threads [160]
+  -t, --threads N        use N threads [32]
   -d, --dry-run          determine the validity of the combination of options
   -h, --help             print this help message to stderr and exit
 
@@ -2552,28 +2554,6 @@ options:
       --verbose             explain the file being read with --extract-tag
   -7, --threads N           for parallel operations use this many threads [1]
   -h, --help                print this help message to stderr and exit
-
-```
-
-
-<a id="viz"/>
-
-## viz: render visualizations of indexed graphs and read sets
-
-
-```
-usage: vg viz [options]
-options:
-  -x, --xg FILE         use this basis graph
-  -i, --pack-in FILE    use this compressed coverage format (may repeat)
-  -n, --name NAME       apply name to the previous .pack (may repeat)
-  -o, --out FILE        write to file (could be .png or .svg)
-  -X, --width N         write an image N pixels wide [1024]
-  -Y, --height N        write an image N pixels high [1024]
-  -C, --show-cnv        visualize CNVs in paths on new rows (default uses text)
-  -P, --hide-paths      hide reference paths in the graph
-  -D, --hide-dna        suppress the visualization of DNA sequences
-  -h, --help            print this help message to stderr and exit
 
 ```
 
