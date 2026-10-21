@@ -7,6 +7,7 @@ When you do a release, copy the changelog from this page and clear it out.
 # Changes For Next Release
 
 * Add code generator skills to try and produce better-designed, more intelligible code.
+* Add `SnarlManagerDecomposition` to use a `SnarlManager` as a `SnarlDecomposition`
 
 ## Updated Submodules
 
