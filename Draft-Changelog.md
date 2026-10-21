@@ -8,6 +8,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 * Add code generator skills to try and produce better-designed, more intelligible code.
 * Add `SnarlManagerDecomposition` to use a `SnarlManager` as a `SnarlDecomposition`
+* Bundled htslib can now be built with networking support
 
 ## Updated Submodules
 
