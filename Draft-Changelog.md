@@ -9,6 +9,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * Add code generator skills to try and produce better-designed, more intelligible code.
 * Add `SnarlManagerDecomposition` to use a `SnarlManager` as a `SnarlDecomposition`
 * Bundled htslib can now be built with networking support
+* Version 7 of haplotype information (`.hapl`) files that are 50% smaller for HPRC v2.1 graphs. Existing files can still be read.
+* Faster haplotype sampling from the new `.hapl` files.
 
 ## Updated Submodules
 
