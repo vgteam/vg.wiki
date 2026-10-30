@@ -13,6 +13,10 @@ When you do a release, copy the changelog from this page and clear it out.
 * Faster haplotype sampling from the new `.hapl` files.
 * Added a new AI-generated read-likelihood-based `vg call` backend, controlled by a `--read-likelihood` flag.
 * `vg surject` adds `--prune-tail-region` / `-j` to prune anchors contained entirely within mapper-declared read tail regions.
+ * `vg clip -S` finds the outer edges of a reference path that starts on the reverse strand, and no longer cuts edges that a selected reference path walks.
+ * New `vg clip -k`/`--keep-connected`, for use with `-S`: it cuts only the edges that keep the reference ends on cycles and keeps every node, so `vg haplotypes` can index a graph whose reference ends aren't tips without deleting the sequence past them.
+ * `vg clip -m` now drops short path fragments that end at a removed node, not only those that end at a removed edge.
+ * `vg clip -D` cuts a deletion's own edge rather than an allele edge other haplotypes share, never cuts reference edges, gives the same result at any thread count, and no longer searches all `-c` steps when there is nothing left to visit.
 
 ## Updated Submodules
 
