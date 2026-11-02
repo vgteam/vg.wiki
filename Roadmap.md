@@ -8,7 +8,7 @@ This document sets out the high-level tasks which the `vg` development team hope
 * [ ] Long read Giraffe supplementary alignments, for assembly mapping
 * [ ] API stability guarantees for vg libraries (like htslib, 1-2 releases per year requiring a code change)
 * [ ] Index changes only in major releases, dev vs. maintenance branch separation
-* [ ] Completely new paradigm for pangenome variant calling
+* [X] Completely new paradigm for pangenome variant calling
 * [ ] Engineering tasks we actually do need to do
 * [ ] Integrated indel realignment in vg
 
@@ -16,7 +16,7 @@ This document sets out the high-level tasks which the `vg` development team hope
 
 * [ ] Drop pinchesAndCacti and sonlib (Adam)
     * [ ] Drop Cactus-library-based snarl finder
-* [ ] User-facing, under-test Giraffe docs for HPRC graphs (Faith)
+* [X] User-facing, under-test Giraffe docs for HPRC graphs (Faith)
 * [ ] Removal of non-chaining Giraffe codepath
     * [ ] Paired-end support for chaining Giraffe codepath
 
