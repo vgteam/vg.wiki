@@ -109,11 +109,14 @@ The first selected haplotype should be the best approximation for the consensus 
 
 The following options can be used with the `vg haplotypes` command:
 
+* `--preset`: Select a sampling preset (see below). Overrides all earlier sampling options.
 * `--coverage`: Kmer coverage in the reads. Default: estimate from kmer counts.
 * `--num-haplotypes`: Number of generated synthetic haplotypes, or the number of candidate haplotypes in the diploid sampling mode. Default: 4 generated haplotypes or 32 candidates.
 * `--present-discount`: Multiplicative factor for discounting scores for present kmers. Default: 0.9.
 * `--het-adjustment`: Additive term for adjusting scores for heterozygous kmers. Default: 0.05.
 * `--absent-score`: Score for absent kmers. Default: 0.8.
+* `--ignore-homopolymers`: Ignore kmers containing homopolymers of the given length or longer. Useful with long reads.
+* `--haploid-scoring`: Use a scoring model without heterozygous kmers. Possibly useful with low-coverage reads.
 * `--diploid-sampling`: Enable the diploid sampling mode (see below).
 * `--include-reference`: Include reference paths and generic paths from the full graph in the sampled graph.
 * `--set-reference`: Set this sample as a reference, overriding what is specified in the full graph (may repeat). **Requires vg version 1.64.0.**
@@ -161,3 +164,15 @@ Starting with **vg version 1.51.0**, there is an optional diploid sampling mode.
 * Absent kmer: +1 / 0 / -1
 
 As usual, this process is repeated independently in each subchain. The output graph will contain two synthetic haplotypes, plus the possible reference paths if option `--include-reference` is used.
+
+### Parameter presets
+
+The following best-practices parameter presets are available:
+
+|Preset |Description |Options |
+|:------|:-----------|:-------|
+|`default`|Default settings.| |
+|`haploid`|No kmers will be classified as heterozygous. Possibly more accurate with low-coverage reads.|`--haploid-scoring --include-reference`|
+|`diploid`|Diploid sampling with short reads.|`--num-haplotypes 32 --diploid-sampling --include-reference`|
+|`hifi`|Diploid sampling with HiFi reads. Since **vg version 1.79.0**.|`--num-haplotypes 32 --diploid-sampling --include-reference --ignore-homopolymers 8`|
+|`ont`|Diploid sampling with ONT R10 reads. Since **vg version 1.79.0**.|`--num-haplotypes 32 --diploid-sampling --include-reference --ignore-homopolymers 8`|
