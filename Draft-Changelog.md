@@ -17,6 +17,8 @@ When you do a release, copy the changelog from this page and clear it out.
  * New `vg clip -k`/`--keep-connected`, for use with `-S`: it cuts only the edges that keep the reference ends on cycles and keeps every node, so `vg haplotypes` can index a graph whose reference ends aren't tips without deleting the sequence past them.
  * `vg clip -m` now drops short path fragments that end at a removed node, not only those that end at a removed edge.
  * `vg clip -D` cuts a deletion's own edge rather than an allele edge other haplotypes share, never cuts reference edges, gives the same result at any thread count, and no longer searches all `-c` steps when there is nothing left to visit.
+ * `vg haplotypes` option `--ignore-homopolymers` for ignoring kmers that contain homopolymers.
+ * `vg haplotypes` presets `hifi` and `ont` for diploid sampling with long reads.
 
 ## Updated Submodules
 
