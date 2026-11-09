@@ -19,7 +19,8 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg clip -D` cuts a deletion's own edge rather than an allele edge other haplotypes share, never cuts reference edges, gives the same result at any thread count, and no longer searches all `-c` steps when there is nothing left to visit.
  * `vg haplotypes` option `--ignore-homopolymers` for ignoring kmers that contain homopolymers.
  * `vg haplotypes` presets `hifi` and `ont` for diploid sampling with long reads.
-* `refpos` field option added to `vg filter --tsv-out`
+ * `refpos` field option added to `vg filter --tsv-out`
+ * `vg surject` now distinguishes secondary alternative placements from supplementary read segments using overlap on the read.
 
 ## Updated Submodules
 
