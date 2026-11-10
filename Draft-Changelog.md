@@ -21,6 +21,9 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg haplotypes` presets `hifi` and `ont` for diploid sampling with long reads.
  * `refpos` field option added to `vg filter --tsv-out`
  * `vg surject` now distinguishes secondary alternative placements from supplementary read segments using overlap on the read.
+ * Minor Giraffe long-read mode (`--align-from-chains`/`-b hifi`/`-b r10`) improvements:
+     * logged-gap/rec-penalty rescoring occurs before filtering by score
+     * multiplicity calculation takes into account all alignment attempts
 
 ## Updated Submodules
 
