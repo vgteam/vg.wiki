@@ -24,6 +24,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * Minor Giraffe long-read mode (`--align-from-chains`/`-b hifi`/`-b r10`) improvements:
      * logged-gap/rec-penalty rescoring occurs before filtering by score
      * multiplicity calculation takes into account all alignment attempts
+ * Users working on vg with Anthropic Claude should now have an automated code review process, based on that from the UCSC Genome Browser.
 
 ## Updated Submodules
 
