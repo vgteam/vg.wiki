@@ -25,6 +25,7 @@ When you do a release, copy the changelog from this page and clear it out.
      * logged-gap/rec-penalty rescoring occurs before filtering by score
      * multiplicity calculation takes into account all alignment attempts
  * Users working on vg with Anthropic Claude should now have an automated code review process, based on that from the UCSC Genome Browser.
+ * `alignment_to_bam()` function is now better-documented.
 
 ## Updated Submodules
 
