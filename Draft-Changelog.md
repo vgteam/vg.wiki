@@ -26,6 +26,7 @@ When you do a release, copy the changelog from this page and clear it out.
      * multiplicity calculation takes into account all alignment attempts
  * Users working on vg with Anthropic Claude should now have an automated code review process, based on that from the UCSC Genome Browser.
  * `alignment_to_bam()` function is now better-documented.
+ * Minimizer indexing, distance indexing, haplotype indexing, and haplotype sampling are now faster.
 
 ## Updated Submodules
 
