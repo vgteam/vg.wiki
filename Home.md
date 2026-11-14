@@ -52,7 +52,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
     - detailed descriptions: [[Extra details on vg file formats]]
     - GAF format (human-readable graph alignments): [[Graph Alignment Format in vg]] (or [full GAF specification](https://github.com/vgteam/vg/blob/master/doc/static/GAF.md))
     - GAMP format (multipath graph alignments): [[Multipath alignments and the GAMP format]]
-* * [[Giraffe server protocol]] (what a client of `vg giraffe-server` sends and gets back)
+* [[Giraffe server protocol]] (what a client of `vg giraffe-server` sends and gets back)
 
 ## Understanding our data formats
 
