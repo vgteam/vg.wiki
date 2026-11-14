@@ -1,3 +1,4 @@
+<!-- Reference -->
 `vg giraffe-server` loads the Giraffe indexes once, then reads requests from
 standard input and writes answers to standard output until its input ends.
 This page describes what a client sends and what it gets back. It is meant to
@@ -184,8 +185,9 @@ Some of the messages:
 | `QUALITY length (4) does not match SEQUENCE length (10)` | read |
 | `line 32: expected 1-4 tab-separated fields or a known command, got 5` | none (`*`) |
 | `line 33: not a known command or a nucleotide sequence` | none (`*`) |
+| `line 34: empty NAME` | none (`*`) |
 | `malformed SURJECT_WITH_ANCHORS header (need 5 tab fields, got 4)` | block |
-| `malformed anchor line 606 (need 10 tab-separated numbers)` | block |
+| `malformed anchor line 606 (need 6 tab-separated numbers)` | block |
 | `GAF path has node 999, which is not in the graph` | block |
 | `the anchors are not on the target path CHM13#0#chrM` | block |
 
