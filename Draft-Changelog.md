@@ -27,6 +27,8 @@ When you do a release, copy the changelog from this page and clear it out.
  * Users working on vg with Anthropic Claude should now have an automated code review process, based on that from the UCSC Genome Browser.
  * `alignment_to_bam()` function is now better-documented.
  * Minimizer indexing, distance indexing, haplotype indexing, and haplotype sampling are now faster.
+ * vg CI now uses the clone strategy to avoid getting stuck with a broken Gitlab "project workspace".
+ * vg CI jobs are now identified by a tag.
 
 ## Updated Submodules
 
