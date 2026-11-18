@@ -29,6 +29,8 @@ When you do a release, copy the changelog from this page and clear it out.
  * Minimizer indexing, distance indexing, haplotype indexing, and haplotype sampling are now faster.
  * vg CI now uses the clone strategy to avoid getting stuck with a broken Gitlab "project workspace".
  * vg CI jobs are now identified by a tag.
+ * `vg giraffe --align-from-chains --allow-seed-overlap` option allows directly chaining overlapping seeds (turned off by default)
+ * `.gitignore` ignores chain explanation log directories
 
 ## Updated Submodules
 
