@@ -31,6 +31,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * vg CI jobs are now identified by a tag.
  * `vg giraffe --align-from-chains --allow-seed-overlap` option allows directly chaining overlapping seeds (turned off by default)
  * `.gitignore` ignores chain explanation log directories
+ * `vg dedup` subcommand to enable sequence deduplication in GBZ v4.
 
 ## Updated Submodules
 
