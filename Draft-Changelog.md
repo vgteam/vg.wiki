@@ -35,6 +35,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * New `vg giraffe-server` subcommand that loads the Giraffe indexes once and maps queries streamed on stdin, with optional surjection onto any haplotype path.
  * `vg giraffe` preset `blat`, which reports up to 20 near-best alignments with MAPQ independent of query length.
  * fixed regression for tail length / max attempted connection annotations in chaining mode Giraffe.
+ * Anthropic Claude should no longer feel compelled to describe every class with "that".
 
 ## Updated Submodules
 
