@@ -38,6 +38,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * Anthropic Claude should no longer feel compelled to describe every class with "that".
  * macOS CI OS and dependency versions are updated.
  * macOS CI again tries to uninstall Homebrew packages from the Github base image.
+ * Add grouping of walks in `--read-likelihood` genotyping, and remove top-down read-likelihood mode.
 
 ## Updated Submodules
 
