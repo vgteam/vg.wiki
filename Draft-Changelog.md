@@ -36,7 +36,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg giraffe` preset `blat`, which reports up to 20 near-best alignments with MAPQ independent of query length.
  * fixed regression for tail length / max attempted connection annotations in chaining mode Giraffe.
  * Anthropic Claude should no longer feel compelled to describe every class with "that".
- * macOS CI OS and dependency versions are updated. CI now uses ARM Mac images.
+ * macOS CI OS and dependency versions are updated.
  * macOS CI again tries to uninstall Homebrew packages from the Github base image.
 
 ## Updated Submodules
