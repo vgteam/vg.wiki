@@ -8,7 +8,6 @@
 - [Large graphs](https://github.com/vgteam/vg/wiki/Complex-graph-visualization#large-graphs)
     - [Visualizing subgraphs](https://github.com/vgteam/vg/wiki/Complex-graph-visualization#visualizing-subgraphs)
     - [Visualizing large subgraphs](https://github.com/vgteam/vg/wiki/Complex-graph-visualization#visualizing-large-subgraphs)
-    - [Using `vg viz`](https://github.com/vgteam/vg/wiki/Complex-graph-visualization#using-vg-viz)
 
 This page assumes you are already familiar with the content of [[Introduction to visualization]]; in particular, you should already understand the sequence graph representation used.
 
@@ -108,12 +107,3 @@ vg mod -g 490 -x 3 graph.pg | vg view -dp - | dot -Tsvg -o subgraph.svg
 ### Visualizing large subgraphs
 
 If you find that you *do* want to draw more graph at a time than `dot` can handle, you can use `neato`, also from graphviz, to draw the graph. In addition to `neato` you can greatly reduce layout time by running the [mars graph layout algorithm](https://github.com/marckhoury/mars) prior to feeding the graphviz format graph into neato.
-
-### Using `vg viz`
-
-If you have a large graph in xg format, and you really *do* want to lay it all out in one image, you can use `vg viz` to draw it. `vg viz` uses a simple linear layout of all the nodes, which it can precalculate before rendering anything, and so it can be much faster. You can run it like this:
-
-<!-- !test check Visualize BRCA2 with viz -->
-```
-vg viz -x graph.xg --out graph.svg
-```
