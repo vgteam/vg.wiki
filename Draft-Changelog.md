@@ -39,6 +39,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * macOS CI OS and dependency versions are updated.
  * macOS CI again tries to uninstall Homebrew packages from the Github base image.
  * Add grouping of walks in `--read-likelihood` genotyping, and remove top-down read-likelihood mode.
+ * `vg viz` is removed (along with submodules `cairo` and `pixman`). Try `odgi viz` [visualizations](https://academic.oup.com/view-large/figure/401864131/btac308f2.tif) instead.
 
 ## Updated Submodules
 
