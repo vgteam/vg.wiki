@@ -42,6 +42,8 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg viz` is removed (along with submodules `cairo` and `pixman`). Try `odgi viz` [visualizations](https://academic.oup.com/view-large/figure/401864131/btac308f2.tif) instead.
  * New `vg unitigs` subcommand: writes the haplotype unitigs of a GBZ as FASTA and GAF, so a linear k-mer tool sees every haplotype k-mer once. With `--gref` it leaves out the k-mers on the gref paths and writes only the junction tigs, each with its place on the gref.
  * New `vg giraffe` `--output-file`/`-O` option, letting you write one or more output files in different formats. This replaces `--output-basename` and steals the `-O` short flag away from `--no-dp`.
+ * vg now uses a `sublinear-Li-Stephens` repo submodule that has its own LICENSE file.
+ * vg CI waits longer for Sequence Tube Map tests
 
 ## Updated Submodules
 
