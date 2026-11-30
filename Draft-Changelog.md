@@ -44,6 +44,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * New `vg giraffe` `--output-file`/`-O` option, letting you write one or more output files in different formats. This replaces `--output-basename` and steals the `-O` short flag away from `--no-dp`.
  * vg now uses a `sublinear-Li-Stephens` repo submodule that has its own LICENSE file.
  * vg CI waits longer for Sequence Tube Map tests
+ * k-mer counting with KMC should no longer fail due to the input reads being FASTA (and not FASTQ) format
 
 ## Updated Submodules
 
