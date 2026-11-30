@@ -45,6 +45,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * vg now uses a `sublinear-Li-Stephens` repo submodule that has its own LICENSE file.
  * vg CI waits longer for Sequence Tube Map tests
  * k-mer counting with KMC should no longer fail due to the input reads being FASTA (and not FASTQ) format
+ * vg README now explains minimum Clang version and how to check and update Clang on Mac
 
 ## Updated Submodules
 
