@@ -95,22 +95,23 @@ To cut a new release:
 10. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Github issues page](https://github.com/vgteam/vg/issues/new), using the checklist template under the `Release process` heading [on this wiki page](https://github.com/vgteam/vg/wiki/Releases).
     1. [ ] Assign it to the milestone.
 11. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
-12. [ ] Gitlab is responsible for building multi-arch (ARM and x86) Docker releases. Make sure that the `production-build-job` on Gitlab succeeded in the [Gitlab CI pipeline for the correct tag of vg](https://ucsc-ci.com/vgteam/vg/-/pipelines?scope=tags&page=1). If something went wrong, you can build and push the multi-arch container manually. You will need to have a working `docker` command (for which you may need to talk to your system administrator), and a Quay account that has been granted access to the https://quay.io/repository/vgteam/vg repository. You will also need to be in an existing vg clone.
-    ```
-    docker login quay.io
-    
-    VG_VERSION="vX.Y.Z"
-    
-    git checkout ${VG_VERSION}
-    git submodule sync
-    git submodule update --init --recursive
-    make clean
-    make version
-
-    docker buildx create --use
-    docker buildx build --platform="linux/amd64,linux/arm64" --build-arg THREADS=8 --target run -t quay.io/vgteam/vg:${VG_VERSION} -f Dockerfile --push .
-    docker buildx build --platform="linux/amd64,linux/arm64" --build-arg THREADS=8 --target run -t quay.io/vgteam/vg:latest -f Dockerfile --push .
-    ```
+12. [ ] Gitlab is responsible for building multi-arch (ARM and x86) Docker releases. Make sure that the `production-build-job` on Gitlab succeeded in the [Gitlab CI pipeline for the correct tag of vg](https://ucsc-ci.com/vgteam/vg/-/pipelines?scope=tags&page=1).
+    1. If (and **only** if) something went wrong, you can build and push the multi-arch container manually. You will need to have a working `docker` command (for which you may need to talk to your system administrator), and a Quay account that has been granted access to the https://quay.io/repository/vgteam/vg repository. You will also need to be in an existing vg clone.
+        ```
+        docker login quay.io
+        
+        VG_VERSION="vX.Y.Z"
+        
+        git checkout ${VG_VERSION}
+        git submodule sync
+        git submodule update --init --recursive
+        make clean
+        make version
+        
+        docker buildx create --use
+        docker buildx build --platform="linux/amd64,linux/arm64" --build-arg THREADS=8 --target run -t quay.io/vgteam/vg:${VG_VERSION} -f Dockerfile --push .
+        docker buildx build --platform="linux/amd64,linux/arm64" --build-arg THREADS=8 --target run -t quay.io/vgteam/vg:latest -f Dockerfile --push .
+        ```
 13. [ ] Once the Docker build is complete, obtain the ARM64 static binary from the container, and upload it to the release.
     ```
     VG_VERSION="vX.Y.Z"
