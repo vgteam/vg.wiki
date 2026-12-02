@@ -134,7 +134,7 @@ To cut a new release:
     (git remote add upstream git@github.com:vgteam/vg.wiki.git || true) && \
     git fetch upstream && \
     git checkout upstream/master && \
-    git branch -D wiki-manpage && \
+    (git branch -D wiki-manpage || true) && \
     git checkout -b wiki-manpage && \
     (cd ../.. && python3 doc/vgmanmd.py >doc/wiki/vg-manpage.md) && \
     git add vg-manpage.md && \
