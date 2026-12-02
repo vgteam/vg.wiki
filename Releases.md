@@ -145,7 +145,7 @@ To cut a new release:
     echo "manpage updated successfully"
     ```
 16. [ ] Contact Rose Miyatsu at UCSC by e-mail to promote the release. Send a couple sentences about the milestones reached in the release, a link to the release on Github, and the [vg logo](https://github.com/vgteam/vg/blob/master/doc/figures/vg_logo.png) or any more relevant image available.
-    1. [ ] Include these relevant Bluesky handles: [@benedictpaten.bsky.social](https://bsky.app/profile/benedictpaten.bsky.social) [@adamnovak.graphs.vg](https://bsky.app/profile/adamnovak.graphs.vg) [@thinks.lol](https://bsky.app/profile/thinks.lol) [@jltsiren.bsky.social](https://bsky.app/profile/jltsiren.bsky.social) [@xian-chang.bsky.social](https://bsky.app/profile/xian-chang.bsky.social) [@jmonlong.bsky.social](https://bsky.app/profile/jmonlong.bsky.social) and topic emojis: 🧪🧬🖥️
+    1. [ ] Include these relevant Bluesky handles: [@benedictpaten.bsky.social](https://bsky.app/profile/benedictpaten.bsky.social) [@adamnovak.graphs.vg](https://bsky.app/profile/adamnovak.graphs.vg) [@thinks.lol](https://bsky.app/profile/thinks.lol) [@jltsiren.bsky.social](https://bsky.app/profile/jltsiren.bsky.social) [@xian-chang.bsky.social](https://bsky.app/profile/xian-chang.bsky.social) [@jmonlong.bsky.social](https://bsky.app/profile/jmonlong.bsky.social) [@parsa-eskandar.bsky.social](https://bsky.app/profile/parsa-eskandar.bsky.social) and topic emojis: 🧪🧬🖥️
 17. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
 
 
