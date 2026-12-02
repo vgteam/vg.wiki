@@ -3,7 +3,7 @@
 
 NAME
 ====
-vg - variation graph tool, vg version v1.78.0 "Sharptooth".
+vg - variation graph tool, vg version v1.79.0 "Rooter".
 
 
 DESCRIPTION
@@ -31,6 +31,7 @@ SYNOPSIS
     - [`vg rna`](#rna): construct splicing graphs and pantranscriptomes. [wiki page](https://github.com/vgteam/vg/wiki/Transcriptomic-analyses). Also see [rpvg](https://github.com/jonassibbesen/rpvg) 
 - **Read mapping**
     - [`vg giraffe`](#giraffe): fast haplotype-aware short read alignment. [wiki page](https://github.com/vgteam/vg/wiki/Mapping-short-reads-with-Giraffe)
+    - [`vg giraffe-server`](#giraffe-server): load Giraffe indexes once and map or surject reads streamed on stdin.
     - [`vg map`](#map): MEM-based read alignment.
     - [`vg mpmap`](#mpmap): splice-aware multipath alignment of short reads. [wiki page](https://github.com/vgteam/vg/wiki/Multipath-alignments-and-vg-mpmap)
 - **Downstream analyses**
@@ -39,6 +40,7 @@ SYNOPSIS
     - [`vg depth`](#depth): calculate path coverage depth or aggregate alignment coverage Also see [vg pack](#pack)
     - [`vg pack`](#pack): convert alignments to a compact coverage index. Used with [vg call](#call)
     - [`vg primers`](#primers): filter primers based on variation in a graph. [wiki page](https://github.com/vgteam/vg/wiki/Primer-Filter)
+    - [`vg unitigs`](#unitigs): cover the haplotype k-mers of a graph with walks, for scanning with linear tools.
 - **Working with read alignments**
     - [`vg augment`](#augment): embed alignments into a graph.
     - [`vg filter`](#filter): filter alignments by properties.
@@ -59,6 +61,7 @@ SYNOPSIS
     - [`vg circularize`](#circularize): connect head and tail nodes to circularize paths.
     - [`vg clip`](#clip): remove variation from a graph.
     - [`vg combine`](#combine): merge graphs into a combined graph. Useful for per-chromosome graphs.
+    - [`vg dedup`](#dedup): chop long nodes so that repeated sequence can be stored once.
     - [`vg mask`](#mask): N-mask regions of a graph.
     - [`vg mod`](#mod): filter, transform, and edit the graph.
     - [`vg gbwt`](#gbwt): manipulate GBWTs and associated indexes. [wiki page](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand)
@@ -285,6 +288,200 @@ support calling options:
                             as opposed to probablistic model
   -b, --het-bias M,N        homozygous alt/ref allele must have >= M/N times
                             more support than the next best allele [6,6]
+read-likelihood calling options (all need --read-likelihood):
+      --read-likelihood     genotype from the likelihood of the reads under
+                            each genotype, instead of from pack support
+      --preset NAME         set options to values suited to a read type;
+                            options given explicitly keep their values:
+                            ont: --read-phasing --regenotype --gap-open 1
+                            --gap-extend 1 --mismap-min 0.05 --read-min-mapq 5
+                            --insertion-nats 0.9 --hp-prior 20
+                            --off-panel-indels 7,0.25,5
+                            hifi: --read-phasing --regenotype --gap-open 1
+                            --gap-extend 1 --mismap-min 0.05 --read-min-mapq 5
+                            --insertion-nats -1.8 --hp-prior 0
+                            --linkage-weight 1 --off-panel-indels 7,0.25,5
+      --enumerate-support   take candidate alleles from read support, which
+                            needs -k, rather than from the GBZ haplotypes
+  read input (give one of --gam, --gaf-reads or --gaf-base; for many reads,
+  such as a whole genome, --gaf-reads with --gaf-index is recommended):
+      --gam FILE            read alignments in GAM format
+      --gaf-reads FILE      read alignments in GAF format, all loaded into
+                            memory unless --gaf-index is given
+      --gam-index FILE      index of --gam (from vg gamsort -i), to fetch
+                            reads as sites need them instead of loading them
+                            all
+      --gaf-index FILE      tabix index of --gaf-reads, to fetch reads from the
+                            GAF file itself as sites need them, with no
+                            GAF-Base database. --gaf-reads must be sorted
+                            (vg gamsort -G), compressed with bgzip and
+                            indexed with tabix -p gaf
+      --gaf-base FILE       GAF-Base database of read alignments (gaf-base
+                            construct, from a sorted GAF), queried as sites
+                            need them through gaf-base batch, which must be
+                            on the PATH
+      --gaf-base-binary P   gaf-base executable to run [gaf-base]
+      --read-window N       node-ID window for indexed read fetches
+                            [16384 for --gaf-base and --gaf-index, 256 for
+                            --gam-index]
+      --read-min-mapq N     ignore reads with MAPQ below N [0]
+  nested snarls:
+      --nested              genotype nested snarls in records of their own,
+                            not as part of the enclosing snarl's alleles [on]
+      --no-nested           report variation inside nested snarls as part of
+                            the enclosing snarl's alleles
+      --group-candidates    choose a snarl's genotype over groups of its
+                            alleles that differ only inside nested snarls,
+                            then the alleles within the chosen groups [on]
+      --no-group-candidates
+                            choose a snarl's genotype over its alleles alone
+      --atomize-blocks      write one record per separate difference between
+                            a called allele and the reference, rather than one
+                            per snarl [on]
+      --no-atomize-blocks   write one record per snarl
+  read scoring:
+      --gap-open N          gap-open penalty for scoring reads [6]
+      --gap-extend N        gap-extension penalty for scoring reads [1]
+      --insertion-nats X    add X nats to a read's log-likelihood for each gap
+                            where the read has bases the allele lacks [0]
+      --optimal-pairing     pair a read's node visits with an allele's
+                            optimally, rather than greedily
+      --no-optimal-pairing  pair them greedily (default)
+      --no-mismap-term      do not model the chance that a read is mismapped
+      --mismap-max P        cap on the mismapping probability derived from a
+                            read's MAPQ [0.95]
+      --mismap-min P        floor on any read's mismapping probability [0.02]
+      --depth-term W        weight of the term ln P(read count | genotype) in
+                            the likelihood; 0 disables it [0.1]
+      --depth-count-raw     count each read as one in the read-count term,
+                            instead of as its chance of being correctly mapped
+  linkage between sites:
+      --linkage-weight W    weight of the linkage model, which favours runs of
+                            genotypes that the -z/-g haplotypes carry; 0
+                            disables it [2]
+      --linkage-scale N     distance scale of linkage decay, in bp [10000]
+      --linkage-prior F     exponent on the haplotypes' allele-frequency prior
+                            [5]
+      --linkage-mutation P  chance that a strand carries another allele than the
+                            haplotype it copies, so that an allele no haplotype
+                            carries is a mutation on one [0.003]
+      --hp-prior F          exponent used instead of --linkage-prior where an
+                            allele differs from the reference only in the
+                            length of a homopolymer run; 0 disables it [0]
+      --hp-prior-run N      shortest homopolymer run for --hp-prior [11]
+      --no-phased           write unphased genotypes, without FORMAT/PS
+      --phased              write phased genotypes, failing if the linkage
+                            model cannot run [on when the linkage model runs]
+  off-panel variants:
+      --off-panel           also call SNVs and indels of 1-49 bp that no graph
+                            walk spells, found as edits recurring in the reads
+                            [on]
+      --no-off-panel        do not call off-panel variants
+      --off-panel-bar B     call a candidate whose ALT is on >= K fragments
+                            and a fraction >= F of them, at GQ >= G and a
+                            depth ratio (DR) <= D (D 0: no limit), with B
+                            given as K,F,G[,D] [7,0.25,0,3]
+      --off-panel-indels B  call an indel candidate whose ALT is on >= K
+                            fragments and a fraction >= F of them, unless its
+                            tract starts with a run of >= H of one base (H 0:
+                            no limit; 1: no indels), with B given as K,F,H
+                            [7,0.25,0]
+  read-based phasing (reliable heterozygous sites are joined into a phase
+  chain by the reads they share; other sites are phased from the chain):
+      --read-phasing        phase heterozygous sites with the reads that span
+                            them, not only with the haplotypes
+      --no-read-phasing     phase with the haplotypes only (default)
+      --phase-min-q N       minimum mean read confidence (phred) for a site to
+                            join the phase chain
+                            [9.5, or 8.5 under --optimal-pairing]
+      --phase-break N       break the phase chain where the reads linking two
+                            neighbouring sites give under N log10 units of
+                            evidence [20]
+      --phase-relink N      sites of the chain used on each side of a break to
+                            decide how to rejoin it [10]
+      --phase-hang N        sites of the chain used to phase a site outside
+                            it: the nearest N/2+1 on each side [4]
+      --phase-prior N       weight, in log10 units, of the haplotypes' phase
+                            when phasing a site that is not in the chain, where
+                            too few sites measure how often it is wrong [3]
+      --phase-cap N         maximum evidence, in log10 units, from the reads
+                            linking two sites, or phasing a site outside the
+                            chain against one read-linked stretch of it; 0 for
+                            no maximum [0]
+      --phase-coherence F   minimum fraction of a site's reads that agree with
+                            their phase at other sites, for the site to stay
+                            in the phase chain; 0 disables the check [0.70]
+      --phase-coh-rounds N  maximum rounds of removing incoherent sites from
+                            the phase chain [2]
+  re-genotyping (a read's strand log-odds, in nats, say which haplotype its
+  other heterozygous sites place it on):
+      --regenotype          re-genotype sites after phasing, weighting each
+                            read toward the haplotype its other sites put it
+                            on (needs --read-phasing)
+      --no-regenotype       do not re-genotype sites (default)
+      --regeno-temper N     scale on each read's strand log-odds; 0 leaves the
+                            genotypes unchanged [fitted to the data]
+      --regeno-passes N     rounds to run, each with one linkage pass,
+                            counting the first, which comes before any
+                            re-genotyping; stops early if genotypes stop
+                            changing. 1 only reports what re-genotyping
+                            would change [2]
+      --regeno-ceiling N    scale on how far a read's haplotype probability
+                            may move from 1/2; 1 means no limit [1]
+      --no-regeno-haploid   at a nested site that only one haplotype carries,
+                            do not down-weight reads whose strand log-odds
+                            place them on the other haplotype
+  anchors:
+      --anchors-out FILE    write assembly anchors to FILE: the reads at each
+                            genotyped snarl's boundaries, grouped by the
+                            called allele they fit, and at points spaced
+                            along unbranched node runs
+      --anchors-het-only    write anchors only at heterozygous sites
+      --anchors-leaf-only   write anchors only at leaf snarls
+      --anchors-reads N     minimum reads per anchor [2]
+      --anchors-min-gqn F   minimum site GQN for a site's anchors [0]
+      --anchors-min-q F     minimum confidence (phred) of a read's placement
+                            [0]
+      --anchors-keep-off-call
+                            keep reads whose best-fitting allele was not
+                            called
+      --anchors-end-new N   write a snarl's end anchor only if it has at least
+                            N reads that its start anchor lacks [0]
+      --anchors-fill N      also pin points every N bp inside unbranched node
+                            runs longer than N bp; 0 turns this off [1000]
+      --anchors-hom-split   with --read-phasing, split the reads at a
+                            homozygous site into two haplotypes by their
+                            strand log-odds
+      --split-min-q N       minimum |strand log-odds|, tempered, for a read
+                            to count as confidently placed when splitting [0.5]
+      --split-min-side N    confidently placed reads needed on each haplotype
+                            to split a homozygous site [10]
+      --no-anchors-phase-hets
+                            place reads at a heterozygous site by allele
+                            match alone, not also by strand log-odds
+      --no-off-ref-nesting  do not genotype chains off the reference just to
+                            write their anchors
+  mosaic:
+      --mosaic-out FILE     write the genome as a mosaic of the -z/-g
+                            haplotypes to FILE (implies --phased)
+      --mosaic-break-unexplained
+                            end a mosaic segment where no haplotype explains
+                            a stretch, instead of continuing the flanking one
+      --no-mosaic-nested    ignore nested sites, following each enclosing
+                            site's haplotype through its nested snarls
+      --no-mosaic-patch-gaps
+                            leave a gap where no haplotype can be followed,
+                            instead of filling it with the reference
+  quality reporting (does not change genotypes):
+      --no-share-quality    do not scale GQ by the fraction of reads the
+                            called genotype explains (GQI is never scaled)
+      --depth-quality A     scale GQ by exp(-A * |ln DR|) at records whose
+                            alleles differ in length by 50 bp or more [0]
+      --min-confidence X    set FILTER to lowconf on records with GQN below X;
+                            0 disables it [0]
+  debugging and evaluation:
+      --flat-mixture        weight a genotype's haplotypes equally, instead of
+                            by the reads each is expected to produce
 GAF options:
   -G, --gaf                 output GAF genotypes instead of VCF
   -T, --traversals          output all candidate traversals in GAF
@@ -296,7 +493,11 @@ general options:
                             to construct input graph with -a)
   -a, --genotype-snarls     genotype every snarl, including reference calls
                             (use to compare multiple samples)
-  -A, --all-snarls          call all snarls including nested (each independent)
+  -A, --all-snarls          genotype every snarl, nested ones included, each
+                            independently of the snarl it is nested in
+      --max-snarl-edges N   call a snarl's children instead of the snarl when
+                            it has more than N edges; 0 for no limit
+                            [0 with --read-likelihood and -z/-g, else 10000]
   -c, --min-length N        genotype only snarls with
                             at least one traversal of length >= N
   -C, --max-length N        genotype only snarls where
@@ -308,7 +509,8 @@ general options:
   -r, --snarls FILE         snarls (from vg snarls) to avoid recomputing.
   -g, --gbwt FILE           only call genotypes present in given GBWT index
   -z, --gbz                 only call genotypes present in GBZ index
-                            (applies only if input graph is GBZ)
+                            (applies only if input graph is GBZ; on by
+                            default with --read-likelihood)
   -N, --translation FILE    node ID translation (from vg gbwt --translation)
                             to apply to snarl names in output
   -O, --gbz-translation     use the ID translation from the input GBZ to
@@ -319,27 +521,34 @@ general options:
                             (cannot use with -p or -P)
   -o, --ref-offset N        offset in reference path (may repeat; 1 per path)
   -l, --ref-length N        override reference length for output VCF contig
-  -d, --ploidy N            ploidy of sample. {1, 2} [2]
-  -R, --ploidy-regex RULES  use this comma-separated list of colon-delimited
-                            REGEX:PLOIDY rules to assign ploidies to contigs
-                            not visited by the selected samples, or to all
-                            contigs simulated from if no samples are used.
-                            Unmatched contigs get ploidy 2 (or that from -d).
-      --top-down            top-down nested calling with genotype propagation
-                            from parent to child snarls (writes LV/PS tags)
-      --bottom-up           bottom-up nested calling with snarl merging
+  -d, --ploidy N            ploidy wherever --ploidy-bed, --ploidy-preset and
+                            -R give none {1, 2} [2]
+      --ploidy-bed FILE     the sample's ploidy by region, overriding -d and
+                            -R, as a BED of CHROM START END PLOIDY with the
+                            VCF contig name as CHROM, intervals that do not
+                            overlap, and ploidy 0 for no calls
+      --ploidy-preset NAME  the sample's ploidy by region from a BED built
+                            into vg for one assembly and karyotype:
+                            chm13v2.XY, chm13v2.XX, grch38.XY, grch38.XX,
+                            grch37.ucsc.XY, grch37.ucsc.XX, grch37.b37.XY or
+                            grch37.b37.XX (cannot use with --ploidy-bed)
+  -R, --ploidy-regex RULES  comma-separated REGEX:PLOIDY rules, each giving
+                            the ploidy of every reference path whose whole
+                            name REGEX matches. The first matching rule wins,
+                            and unmatched paths get the ploidy from -d.
+      --top-down            support-based caller only: genotype nested
+                            snarls after their parents, each child's
+                            candidate alleles taken from its parent's genotype
+      --bottom-up           genotype nested snarls before their parents
   -I, --chains              call chains instead of snarls (experimental)
   -L, --cluster F           merge called alt alleles whose length-weighted
                             similarity is >= F, so 1/2 of two effectively
                             identical alleles becomes 1/1 [1.0; experimental]
-      --cluster-min-len N   only apply -L merging at sites whose core length
-                            -- the longest allele after stripping the prefix
-                            and suffix common to all alleles -- is >= N bp
-                            (0 = every site) [50]
-                            in a nested run (-A/--top-down) a merged parent
-                            disagrees with its own child records by design
-  -Y, --star-allele         use * alleles for spanning haplotypes
-                            (requires --top-down)
+      --cluster-min-len N   apply -L only at sites whose longest allele, less
+                            the prefix and suffix all alleles share, is at
+                            least N bp; 0 for every site [50]
+  -Y, --star-allele         support-based caller only: use * alleles for
+                            spanning haplotypes (requires --top-down)
       --progress            show progress
   -t, --threads N           number of threads to use
   -h, --help                print this help message to stderr and exit
@@ -489,8 +698,16 @@ depth clipping options:
 stub clipping options:
   -s, --stubs                clip out all stubs, i.e. nodes with degree-0 sides
                              that aren't on reference
-  -S, --stubbify-paths       clip out all edges neccessary so that selected
-                             reference paths have exactly two stubs
+  -S, --stubbify-paths       clip out the edges on the outer sides of selected
+                             reference paths' end nodes, so the paths end in
+                             stubs (edges a reference path walks are kept)
+  -k, --keep-connected       with -S, only clip edges from an end back into
+                             the graph, and edges tying a piece to more than one
+                             end: a piece hanging off one end stays attached, so
+                             no node is cut off the reference (a dead end of a
+                             piece that only loops gets a tip, by cutting the
+                             edges on one side of one node). run it after any
+                             -s or -d, which can leave an end on a cycle again
 snarl selection and clipping options:
   -n, --min-nodes N          clip out snarls with >N nodes
   -e, --min-edges N          clip out snarls with >N edges
@@ -507,14 +724,17 @@ snarl selection and clipping options:
   -g, --net-edges            only clip net-edges inside snarls
   -G, --top-net-edges        only clip net-edges inside top-level snarls
 big deletion edge clipping options:
-  -D, --max-deletion-edge N  clip out all edges whose endpoints have
-                             distance > N on a reference path
+  -D, --max-deletion-edge N  clip out edges so that no jump found within the
+                             -c context spans > N bp on a reference path
+                             (one edge per jump, the one fewest paths cross;
+                             edges that reference paths walk are never clipped)
   -c, --context N            search up to at most N steps from reference paths
-                             for candidate deletion edges [1]
+                             for candidate deletion edges [the -D value]
 general options: 
   -P, --path-prefix STR      do not clip out alleles on paths beginning with STR
                              (specify such references with -P or -b; may repeat)
   -m, --min-fragment-len N   don't write novel path fragment if < N bp long
+                             (which can leave nodes no path covers)
   -B, --output-bed           write BED-style file of intervals,
                              instead of clipped grap. columns 4-9 are:
                              snarl node-count edge-count shallow-node-count
@@ -736,6 +956,39 @@ options:
   -t, --threads N          use N threads
   -v, --verbose            print some status messages
   -h, --help               print this help message to stderr and exit
+
+```
+
+
+<a id="dedup"/>
+
+## dedup: content-aware node chopping to enable sequence deduplication
+
+
+```
+usage: vg dedup [options] graph
+
+Content-aware node chopping to enable sequence deduplication in GBZ.
+For best results, unchop the graph first.
+
+Output options:
+  -o, --output FILE       write the chopped graph to FILE in the input format
+  -f, --fasta FILE        write the stored strings to FILE in FASTA format
+  -G, --gfa FILE          write the chopped graph to FILE in GFA format, with
+                          the sequences of chopped nodes stored externally
+  -p, --prefix STR        name stored string i STR followed by i [superstring_]
+
+Chopping options:
+  -m, --max-length N      chop nodes over N bp into at most N bp pieces [1024]
+  -w, --piece-weight X    cost of each piece in bp of stored sequence [16]
+  -k, --kmer-length N     k-mers length for picking candidate cuts [16]
+  -r, --anchor-radius N   a candidate cut is the minimum k-mer within N bp [32]
+
+Other options:
+  -t, --threads N         use N threads [160]
+  -v, --verbose           print statistics, running time, and memory usage
+  -h, --help              print this help message to stderr and exit
+
 
 ```
 
@@ -1048,9 +1301,9 @@ GBWT construction parameters (for steps 1 and 4):
 
 Multithreading:
       --num-jobs N        use at most N parallel build jobs
-                          (for -v, -G, -A, -l, -P) [16]
+                          (for -v, -G, -A, -l, -P) [80]
       --num-threads N     use N parallel search threads
-                          (for -b and -r) [32]
+                          (for -b and -r) [160]
 
 Step 1: GBWT construction (requires -o and one of { -v, -G, -Z, -E, A }):
   -v, --vcf-input         index the haplotypes in the VCF files specified in
@@ -1166,7 +1419,7 @@ basic options:
   -p, --progress                show progress
   -t, --threads N               number of mapping threads to use
   -b, --parameter-preset NAME   set computational parameters [default]
-                                (chaining-sr / default / fast / hifi / r10 / srold)
+                                (blat / chaining-sr / default / fast / hifi / r10 / srold)
   -h, --help                    print full help with all available options
 input options:
   -G, --gam-in FILE             read and realign these GAM-format reads
@@ -1188,7 +1441,9 @@ haplotype sampling:
                                 --haplotype-sampling)
       --set-reference STR       include this sample as a reference
                                 in the personalized graph (may repeat)
-      --num-haplotypes N        haplotypes candidates to sample (default: 32)
+      --sampling-preset STR     use this haplotype sampling preset
+                                {default / haploid / diploid / hifi / ont}
+      --num-haplotypes N        override the number of sampled haplotypes
       --no-diploid-sampling     turn off downsampling candidates to best diploid
 alternate graphs:
   -x, --xg-name FILE            map to this graph (if no -Z / -g),
@@ -1198,8 +1453,13 @@ alternate graphs:
 output options:
   -N, --sample NAME             add this sample name
   -R, --read-group NAME         add this read group
-  -o, --output-format NAME      output the alignments in NAME format [gam]
+  -o, --output-format NAME      write the alignments to standard output in
+                                NAME format [gam]
                                 {gam / gaf / json / tsv / SAM / BAM / CRAM} 
+  -O, --output-file FILE        write the alignments to FILE instead of standard
+                                output. File must have a supported extension.
+                                {gam / gaf / json / tsv / sam / bam / cram}
+                                (may repeat, one file per format)
       --ref-paths FILE          ordered list of paths in the graph, one per line
                                 or HTSlib .dict, for HTSLib @SQ headers
       --ref-name NAME           name of reference in the graph for HTSlib output
@@ -1210,14 +1470,12 @@ output options:
       --off-ref-position        annotate off-reference mappings in HTSLib output
                                 with the nearest reference position in NR tag
   -n, --discard                 discard all output alignments (for profiling)
-      --output-basename NAME    write output to a GAM file with the given prefix
-                                for each setting combination. Setting values for
-                                many other options can be provided as ranges
-                                in the format start[:end[:step]], with end
-                                being inclusive.
-      --report-name FILE        write a TSV of output file and mapping speed
+      --report-name FILE        write a TSV of output files and mapping speed
       --show-work               log how the mapper comes to its conclusions
                                 about mapping locations (use one read at a time)
+
+Setting values for many options can be provided as ranges in the format
+start[:end[:step]], with end being inclusive. This maps the reads for eachcombination of values, to files with the settings added before the extension.
 Giraffe parameters:
   -E, --rec-mode                activate recombination-aware mode
       --no-rec-mode             deactivate recombination-aware mode
@@ -1274,7 +1532,7 @@ computational parameters:
   --max-extension-mismatches INT            maximum number of mismatches to pass through in a gapless extension [4]
   -v, --extension-score INT                 only align extensions if their score is within INT of the best score [1]
   -w, --extension-set FLOAT                 only align extension sets if their score is within INT of the best score [20]
-  -O, --no-dp                               disable all gapped alignment
+  --no-dp                                   disable all gapped alignment
   --dp                                      opposite of --no-dp
   -r, --rescue-attempts INT                 attempt up to INT rescues per read in a pair [15]
   -L, --max-fragment-length INT             assume that fragment lengths should be smaller than INT when estimating the fragment length distribution [2000]
@@ -1304,11 +1562,13 @@ long-read/chaining parameters:
   --max-read-lookback-bases-per-base FLOAT  maximum distance to look back in the read when chaining, per read base [1]
   --max-indel-bases INT                     maximum indel length in a transition when chaining [2000]
   --max-indel-bases-per-base FLOAT          maximum indel length in a transition when chaining, per read base [0.2]
+  --allow-seed-overlap                      allow seeds to overlap when chaining
+  --no-allow-seed-overlap                   opposite of --allow-seed-overlap
   --item-bonus INT                          bonus for taking each item when chaining [0]
   --gap-scale FLOAT                         scale for gap scores when chaining [1]
   --rec-penalty INT                         penalty for a recombination in recombination-aware mode [0]
   --rec-consistency-bonus INT               untracked bonus for chains staying consistent with haplotypes to avoid recombinations in recombination-aware mode [0]
-  --chain-score-threshold FLOAT             only align chains if their score is within this many points of the best score [100]
+  --chain-score-threshold INT               only align chains if their score is within this many points of the best score [100]
   --target-alignment-attempts INT           ignore score threshold (but not min score) to get this many chains aligned [4]
   --min-chain-score-per-base FLOAT          do not align chains with less than this score per read base [0.01]
   --max-min-chain-score INT                 accept chains with this score or more regardless of read length [200]
@@ -1330,9 +1590,87 @@ long-read/chaining parameters:
   --wfa-max-distance INT                    band distance to allow in the longest WFA connection or tail [200]
   --rec-penalty-aln INT                     penalty per recombination for final alignment scoring in recombination-aware mode [0]
   --softclip-penalty FLOAT                  penalize candidate alignment scores this many points per softclipped base [0]
-  --sort-by-chain-score                     order alignment candidates by chain score instead of base-level score
-  --no-sort-by-chain-score                  opposite of --sort-by-chain-score
   --min-unique-node-fraction FLOAT          minimum fraction of an alignment that must be from distinct oriented nodes for the alignment to be distinct [0]
+
+```
+
+
+<a id="giraffe-server"/>
+
+## giraffe-server: server-style in-process giraffe mapper
+
+
+```
+usage: vg giraffe-server [options]
+Loads Giraffe indexes once and maps sequence batches from stdin.
+
+required options:
+  -Z, --gbz FILE               GBZ index path
+  -m, --minimizer FILE         minimizer index path
+  -d, --distance FILE          distance index path
+  -z, --zipcodes FILE          zipcode index path
+
+optional:
+  -t, --threads N              threads for mapping and surjection [1]
+  -M, --max-multimaps N        max mappings per read (reporting is capped by
+                               max-alignments) [the preset's value]
+  -b, --batch-size N           input reads per mapping batch [256]
+      --emit-header            emit GAF header lines before output
+      --parameter-preset NAME  vg giraffe parameter preset [hifi]
+      --set NAME[=VALUE]       set any vg giraffe option by its long name,
+                               e.g. mapq-score-window=150; a flag takes no
+                               value (may repeat)
+  -E, --rec-mode               map recombination-aware, as vg giraffe does
+      --no-rec-mode            don't (default: on for long-read presets when
+                               the minimizer index stores paths)
+  -S, --surject-target NAME    pre-index this haplotype path for surjection
+                               (may be repeated; required for per-read targets)
+  -h, --help                   show help
+
+stdin protocol:
+  SEQUENCE
+  NAME<TAB>SEQUENCE
+  NAME<TAB>SEQUENCE<TAB>QUALITY
+  NAME<TAB>SEQUENCE<TAB>QUALITY<TAB>SURJ_TARGET
+                               (QUALITY may be empty when SURJ_TARGET is set)
+  QUALITY is FASTQ phred+33 ASCII; if non-empty, must match SEQUENCE length.
+  Without QUALITY, MAPQ is not capped by base quality (as for FASTA input).
+  PROCESS_BATCH   (map any buffered reads now)
+  Reads are buffered, and mapped when --batch-size of them have come, at
+  PROCESS_BATCH, before a SURJECT_WITH_ANCHORS request, or at end of input.
+
+  SURJECT_WITH_ANCHORS<TAB>NAME<TAB>TARGET<TAB>PATH_LEN<TAB>N_ANCHORS
+    followed by N_ANCHORS tab-separated anchor lines (6 fields each):
+      step_begin_node, step_begin_offset, step_end_node, step_end_offset,
+      path_off_begin, path_off_end
+    followed by ONE graph-alignment GAF line.
+    Response: READ<TAB>NAME<TAB>1 then one GAF line
+    carrying the surjection tags (sj:Z:..., sn:Z:..., etc.).
+
+stdout:
+  GAF header lines first, with --emit-header. Then one frame per request:
+    READ<TAB>NAME<TAB>N, then N GAF lines, one per reported alignment (an
+      unmapped read gets one unmapped line)
+    ERROR<TAB>NAME<TAB>MESSAGE for a request that failed. NAME is * for a
+      line that is not a request.
+  Reads are answered in input order. The answer to a SURJECT_WITH_ANCHORS
+  request can come after the answers to later requests.
+  Each GAF line of a read has extra tags. They describe the longest segment of
+  the path that some haplotype follows without a break:
+    hp:Z haplotypes that follow it (comma-separated)  hn:i their count
+    hb:Z representative haplotype  hf:i 1 if it is a reference
+    hc:i GBWT sequences that follow it  ht:i 1 if hp was capped
+    hl:i, hr:i enclosing snarl's boundary nodes (only when found)
+    hq:i 1 if the segment is the whole path  hv:i % of the path it covers
+    hs:i number of segments  hm:Z bp:count:name per segment (if several)
+  With a SURJ_TARGET: sj:Z status (ok, empty, unknown_path, not_indexed,
+    incompatible or failed), and if ok sn:Z path, sp:i position, sr:i reverse,
+    ss:i score, sm:i MAPQ, sc:Z CIGAR, sM/sX/sI/sD:i matched, mismatched,
+    inserted and deleted bases.
+
+The requests, the frames and every tag are described in full at
+https://github.com/vgteam/vg/wiki/Giraffe-server-protocol
+
 
 ```
 
@@ -1370,7 +1708,8 @@ Options for generating haplotype information:
                                visiting them multiple times
 
 Options for sampling haplotypes:
-      --preset STR             use preset X {default, haploid, diploid}
+      --preset STR             preset X (use as the first sampling option)
+                               {default, haploid, diploid, hifi, ont}
       --coverage N             kmer coverage in KFF file (default: estimate)
       --num-haplotypes N       generate N haplotypes [4]
                                with --diploid-sampling, use N candidates [32]
@@ -1378,6 +1717,7 @@ Options for sampling haplotypes:
                                [0.9]
       --het-adjustment F       adjust scores for heterozygous kmers by F [0.05]
       --absent-score F         score absent kmers -F/+F [0.8]
+      --ignore-homopolymers N  ignore homopolymers of length N or more 
       --haploid-scoring        use a scoring model without heterozygous kmers
       --diploid-sampling       choose the best pair from the sampled haplotypes
       --extra-fragments        select all candidates in bad subchains
@@ -1423,7 +1763,7 @@ Developer options:
 
 
 ```
-vg: variation graph tool, version v1.78.0 "Sharptooth"
+vg: variation graph tool, version v1.79.0 "Rooter"
 
 usage: vg <command> [options]
 
@@ -1443,6 +1783,7 @@ main mapping and calling pipeline:
 useful graph tools:
   -- deconstruct       create a VCF from variation in the graph
   -- gbwt              build and manipulate GBWT and GBZ files
+  -- giraffe-server    server-style in-process giraffe mapper
   -- haplotypes        haplotype sampling based on kmer counts
   -- ids               manipulate node ids
   -- minimizer         build a minimizer index or a syncmer index
@@ -1462,6 +1803,7 @@ specialized graph tools:
   -- clip              remove BED regions (other other nodes from their snarls) from a graph
   -- combine           merge multiple graph files together
   -- convert           convert graphs between handle-graph compliant formats as well as GFA
+  -- dedup             content-aware node chopping to enable sequence deduplication
   -- depth             estimate sequencing depth
   -- describe          identify and describe files
   -- dotplot           generate the dotplot matrix from the embedded paths in an xg index
@@ -1476,6 +1818,7 @@ specialized graph tools:
   -- simplify          graph simplification
   -- surject           map alignments onto specific paths
   -- trace             trace haplotypes
+  -- unitigs           cover haplotype k-mers with walks for linear scanning
   -- vectorize         transform alignments to simple ML-compatible vectors
 
 developer commands:
@@ -1995,6 +2338,8 @@ output path data:
   -F, --extract-fasta       print the paths in FASTA format
   -c, --coverage            print the coverage stats for selected paths
                             (not including cycles)
+  -N, --node-list FILE      given a set of nodes (one per line), print the path
+                            offsets of each selected path traversing each node
 path selection:
   -p, --paths-file FILE     select paths named in a file (one per line)
   -Q, --paths-by STR        select paths with the given name prefix
@@ -2087,7 +2432,7 @@ Unfolding options:
 
 Other options:
   -p, --progress         show progress
-  -t, --threads N        use N threads [32]
+  -t, --threads N        use N threads [160]
   -d, --dry-run          determine the validity of the combination of options
   -h, --help             print this help message to stderr and exit
 
@@ -2337,60 +2682,99 @@ usage: vg surject -x graph.gbz --read-length [short|long] [options] <aln.gam> >o
 Transforms alignments to be relative to particular paths.
 
 options:
-  -x, --xg-name FILE        use this graph or XG index (required)
-  -t, --threads N           number of threads to use
-  -D, --read-length TYPE    read length preset: {short, long}
-  -p, --into-path NAME      surject into this path or its subpaths (may repeat)
-                            default: reference, then non-alt generic
-  -F, --into-paths FILE     surject into path names listed in
-                            HTSlib sequence dictionary or path list FILE
-  -n, --into-ref NAME       surject into this reference assembly
-  -M, --multimap            include secondary alignments to all
-                            overlapping paths instead of just primary
-  -G, --gaf-input           input file is GAF instead of GAM
-  -m, --gamp-input          input file is GAMP instead of GAM
-  -c, --cram-output         write CRAM instead of GAM to stdout
-  -b, --bam-output          write BAM instead of GAM to stdout
-  -s, --sam-output          write SAM instead of GAM to stdout
-  -i, --interleaved         input is interleaved paired-ended, so pair reads
-                            when outputting HTS formats (SAM/BAM/CRAM)
-  -U, --force-unpaired      surject reads as unpaired even if they appear paired
-  -f, --max-frag-len N      reads with fragment lengths greater than N won't be
-                            marked properly paired in HTS formats.
-                            0 for unlimited. (default: unlimited)
-  -u, --supplementary       divide into supplementary alignments as necessary
-  -B, --left-align          attempt to left-align indels
-  -l, --subpath-local       let the multipath mapping surjection produce local
-                            (rather than global) alignments
-  -T, --max-tail-len N      only align up to N bases of read tails [10000]
-  -g, --max-graph-scale X   make reads unmapped if alignment target subgraph
-                            size exceeds read length by a factor of X 
-                            (default: 819.2 or 134218 with -S)
-  -P, --prune-low-cplx      prune short/low complexity anchors in realignment
-                            (on by default for long reads)
-      --no-prune-low-cplx   disable anchor pruning
-  -I, --max-slide N         look for offset duplicates of anchors up to N bp
-                            away when pruning (default: 6)
-  -a, --max-anchors N       use <= N anchors per target path [unlimited]
-  -S, --spliced             interpret long deletions against paths
-                            as spliced alignments
-  -A, --qual-adj            adjust scoring for base qualities, if available
-  -E, --extra-gap-cost N    for dynamic programming, add N to the gap open cost
-                            of the 10x-scaled scoring parameters
-  -N, --sample NAME         set this sample name for all reads
-  -R, --read-group NAME     set this read group for all reads
-  -L, --list-all-paths      annotate SAM records with a list of all attempted
-                            re-alignments to paths in SS tag
-  -H, --graph-aln           annotate SAM records with cs-style difference string
-                            of the pre-surjected graph alignment in GR tag
-      --off-ref-position    annotate SAM records that become unmapped during
-                            surject with the nearest ref. position in the NR tag
-  -C, --compression N       level for compression [0-9]
-  -V, --no-validate         skip checking whether alignments plausibly are
-                            against the provided graph
-  -w, --watchdog-timeout N  warn when reads take more than N seconds to surject
-  -r, --progress            show progress
-  -h, --help                print this help message to stderr and exit
+  -x, --xg-name FILE            use this graph or XG index (required)
+  -t, --threads N               number of threads to use
+  -D, --read-length TYPE        read length preset: {short, long}
+  -p, --into-path NAME          surject into this path or its subpaths (may
+                                  repeat)
+                                  default: reference, then non-alt generic
+  -F, --into-paths FILE         surject into path names listed in
+                                  HTSlib sequence dictionary or path list
+                                  FILE
+  -n, --into-ref NAME           surject into this reference assembly
+  -d, --diploid-map NAME        jointly surject placements into a diploid
+                                  assembly NAME
+                                  use -i for consecutive interleaved
+                                  placement pairs
+      --fragment-mean X         paired diploid fragment mean (requires
+                                  --fragment-stdev)
+      --fragment-stdev X        paired diploid fragment standard deviation
+                                  default: learn from confident pairs;
+                                  otherwise score-only
+      --fragment-sample-size N  confident pairs for learning [1000]
+      --fragment-buffer-size N  max read pairs to hold while learning
+                                  fragment lengths [10000]
+  -M, --multimap                include secondary alignments to all
+                                  overlapping paths instead of just primary
+  -G, --gaf-input               input file is GAF instead of GAM
+  -m, --gamp-input              input file is GAMP instead of GAM
+  -c, --cram-output             write CRAM instead of GAM to stdout
+  -b, --bam-output              write BAM instead of GAM to stdout
+  -s, --sam-output              write SAM instead of GAM to stdout
+  -i, --interleaved             input is interleaved paired-ended, so pair
+                                  reads
+                                  when outputting HTS formats (SAM/BAM/CRAM)
+  -U, --force-unpaired          surject reads as unpaired even if they
+                                  appear paired
+  -f, --max-frag-len N          reads with fragment lengths greater than N
+                                  won't be
+                                  marked properly paired in HTS formats.
+                                  0 for unlimited. Paired diploid mode
+                                  defaults to
+                                  mean + 6 standard deviations when a
+                                  fragment-length
+                                  model is available; otherwise unlimited.
+  -u, --supplementary           divide into supplementary alignments as
+                                  necessary
+  -B, --left-align              attempt to left-align indels
+  -l, --subpath-local           let the multipath mapping surjection produce
+                                  local
+                                  (rather than global) alignments
+  -T, --max-tail-len N          only align up to N bases of read tails
+                                  [10000]
+  -g, --max-graph-scale X       make reads unmapped if alignment target
+                                  subgraph
+                                  size exceeds read length by a factor of X 
+                                  (default: 819.2 or 134218 with -S)
+  -P, --prune-low-cplx          prune short/low complexity anchors in
+                                  realignment
+                                  (on by default for long reads)
+      --no-prune-low-cplx       disable anchor pruning
+  -j, --prune-tail-region       prune anchors lying fully inside
+                                  mapper-declared
+                                  tail regions
+  -I, --max-slide N             look for offset duplicates of anchors up to
+                                  N bp
+                                  away when pruning (default: 6)
+  -a, --max-anchors N           use <= N anchors per target path [unlimited]
+  -S, --spliced                 interpret long deletions against paths
+                                  as spliced alignments
+  -A, --qual-adj                adjust scoring for base qualities, if
+                                  available
+  -E, --extra-gap-cost N        for dynamic programming, add N to the gap
+                                  open cost
+                                  of the 10x-scaled scoring parameters
+  -N, --sample NAME             set this sample name for all reads
+  -R, --read-group NAME         set this read group for all reads
+  -L, --list-all-paths          annotate SAM records with a list of all
+                                  attempted
+                                  re-alignments to paths in SS tag
+  -H, --graph-aln               annotate SAM records with cs-style
+                                  difference string
+                                  of the pre-surjected graph alignment in GR
+                                  tag
+      --off-ref-position        annotate SAM records that become unmapped
+                                  during
+                                  surject with the nearest ref. position in
+                                  the NR tag
+  -C, --compression N           level for compression [0-9]
+  -V, --no-validate             skip checking whether alignments plausibly
+                                  are
+                                  against the provided graph
+  -w, --watchdog-timeout N      warn when reads take more than N seconds to
+                                  surject
+  -r, --progress                show progress
+  -h, --help                    print this help message to stderr and exit
 
 ```
 
@@ -2422,6 +2806,60 @@ options:
   -a, --annotation-path FILE  output file for haplotype frequency annotations
   -j, --json                  output subgraph in json instead of protobuf
   -h, --help                  print this help message to stderr and exit
+
+```
+
+
+<a id="unitigs"/>
+
+## unitigs: cover haplotype k-mers with walks for linear scanning
+
+
+```
+usage: vg unitigs [options] graph.gbz > tigs.fa
+Cover every k-mer spelled by the haplotypes in a GBZ with graph walks.
+Scanning the FASTA output sees each canonical haplotype k-mer once.
+
+options:
+  -k, --kmer-length N   k-mer length, at least 2 (required)
+  -r, --gref            leave out k-mers that lie along a gref path (made by
+                        vg paths -u), so the output complements the gref
+  -g, --gaf FILE        write the graph walk of each tig to FILE as GAF, with
+                        the graph's name and this command in its header
+  -n, --name-prefix S   name the tigs S1, S2, ... [u]
+  -t, --threads N       number of threads to use [all available]
+  -p, --progress        show progress and statistics
+  -h, --help            print this help message to stderr and exit
+
+output:
+  With --gref, the FASTA header of a tig has its name and its segments:
+    >u7 PATH:START-END:STRAND[,PATH:START-END:STRAND...]
+  There is one segment for each stretch of the tig that aligns to one gref
+  path, in order along the tig. START-END is the part of the path that the
+  stretch aligns to, 1-based and inclusive, with START <= END. STRAND is - if
+  the tig reads the path in reverse. PATH has no subrange and the coordinates
+  are on the full path, so PATH:START-END is a samtools region for a gref
+  path with no subrange. A tig with no base on the gref has * for its
+  segments. Without --gref the header is the name alone.
+
+  Each tig is written in the orientation that reads more of its gref bases
+  forward. The tigs are numbered in order of their first segment: by PATH
+  without any _<N>_alt, in byte order, with that path before its fragments
+  (PATH_<N>_alt) and the fragments in order of N, then by START. Tigs with
+  no base on the gref come last.
+
+  Each line of the GAF has these tags:
+    sp:i  number of times the paths of the GBZ contain the walk of the tig,
+          in either orientation
+    gr:Z  with --gref, the segments with a CIGAR each, as
+          PATH:START-END:STRAND:CIGAR. The CIGAR (=, X, I, D) aligns the
+          stretch to the path and reads from START to END, so on the -
+          strand it is in the reverse of tig order. Tig bases off the gref
+          are insertions: before the first segment they go at its start,
+          and otherwise at the end, along the tig, of the segment before
+          them. Bases that take the place of the start or the end of a
+          fragment are edits against the fragment instead. A tig with no
+          base on the gref has *:<length>I.
 
 ```
 
