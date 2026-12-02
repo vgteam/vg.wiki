@@ -35,45 +35,51 @@ To cut a new release:
     5. [ ] Publish it (which tags the commit and kicks off the Docker build on our Gitlab)
 3. [ ] Produce a buildable source tarball, containing code for `vg` and all submodules, and upload it to the release. You should actually use *a fresh clone as shown* for this step; we will delete it later.
     ```
-    mkdir source-tarball
-    cd source-tarball
-    git clone https://github.com/vgteam/vg.git
-    cd vg
-    git fetch --tags origin
-    LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)"
-    git checkout "${LATEST_TAG}"
-    git submodule update --init --recursive
-    make version
-    (cd deps/htslib && make htscodecs/htscodecs/version.h)
-    rm -Rf .git
-    find deps -name ".git" -exec rm -Rf "{}" \;
-    cd ..
-    mv vg "vg-${LATEST_TAG}"
-    ((which pax >/dev/null && COPYFILE_DISABLE=1 pax -w "vg-${LATEST_TAG}") || tar -c "vg-${LATEST_TAG}") | gzip -c - >"vg-${LATEST_TAG}.tar.gz"
-    mv "vg-${LATEST_TAG}" "vg-${LATEST_TAG}.in"
+    mkdir source-tarball && \
+    cd source-tarball && \
+    git clone https://github.com/vgteam/vg.git && \
+    cd vg && \
+    git fetch --tags origin && \
+    LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)" && \
+    git checkout "${LATEST_TAG}" && \
+    git submodule update --init --recursive && \
+    make version && \
+    (cd deps/htslib && make htscodecs/htscodecs/version.h) && \
+    rm -Rf .git && \
+    find deps -name ".git" -exec rm -Rf "{}" \; && \
+    cd .. && \
+    mv vg "vg-${LATEST_TAG}" && \
+    ((which pax >/dev/null && COPYFILE_DISABLE=1 pax -w "vg-${LATEST_TAG}") || tar -c "vg-${LATEST_TAG}") | gzip -c - >"vg-${LATEST_TAG}.tar.gz" && \
+    mv "vg-${LATEST_TAG}" "vg-${LATEST_TAG}.in" && \
+    echo "Tarball created successfully"
     ```
 4. [ ] Test the tarball. If it does not build, fix it.
     ```
-    tar -xf "vg-${LATEST_TAG}.tar.gz"
-    (cd "vg-${LATEST_TAG}" && make -j$(nproc))
+    tar -xf "vg-${LATEST_TAG}.tar.gz" && \
+    (cd "vg-${LATEST_TAG}" && make -j$(nproc)) && \
+    echo "Tarball built successfully"
     ```
 5. [ ] Delete the repository after a successful tarball build.
     ```
-    rm -Rf "vg-${LATEST_TAG}" "vg-${LATEST_TAG}.in"
+    rm -Rf "vg-${LATEST_TAG}" "vg-${LATEST_TAG}.in" && \
+    echo "Tarball repository deleted successfully"
     ```
 6. [ ] Build and upload a static Linux binary (/bin/vg file) for the release (Mac OS X can't build static binaries). Do this from an existing vg clone.
     ```
-    cd vg
-    git remote add upstream https://github.com/vgteam/vg.git || true
-    git fetch --tags upstream
-    LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)"
-    git checkout "${LATEST_TAG}"
-    git submodule sync
-    git submodule update --init --recursive
-    rm -f lib/libsdsl.a
-    sed -i s/march=native/march=nehalem/ deps/sdsl-lite/CMakeLists.txt
-    CXXFLAGS=" -march=nehalem " make -j$(nproc) static
-    strip -d bin/vg
+    cd vg && \
+    rm -f bin/vg && \
+    (git remote add upstream https://github.com/vgteam/vg.git || true) && \
+    git fetch --tags upstream && \
+    LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)" && \
+    git checkout "${LATEST_TAG}" && \
+    git submodule sync && \
+    git submodule update --init --recursive && \
+    rm -f lib/libsdsl.a && \
+    sed -i s/march=native/march=nehalem/ deps/sdsl-lite/CMakeLists.txt && \
+    CXXFLAGS=" -march=nehalem " make -j$(nproc) static && \
+    strip -d bin/vg && \
+    echo "vg $(bin/vg version --slug) built successfully"
+
     # You may want to run the test on a different system than you built the binary
     bin/vg test
     ```
@@ -118,23 +124,24 @@ To cut a new release:
 14. [ ] Edit the release and mark it as the latest release.
 15. [ ] Update the [manpage wiki](https://github.com/vgteam/vg/wiki/vg-manpage) to agree with the release code. First, make sure you have ssh key access set up for Github so you can push to the vg repository (and thus its associated wiki repository). Then, from an existing vg clone:
     ```
-    git fetch --tags origin
-    LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)"
-    git checkout "${LATEST_TAG}"
-    git submodule update --init --recursive
-    make -j$(nproc)
-    cd doc/wiki
-    git remote add upstream git@github.com:vgteam/vg.wiki.git
-    git fetch upstream
-    git checkout upstream/master
-    git branch -D wiki-manpage
-    git checkout -b wiki-manpage
-    (cd ../.. && python3 doc/vgmanmd.py >doc/wiki/vg-manpage.md)
-    git add vg-manpage.md
-    git commit -m "Update manpage for vg ${LATEST_TAG}"
-    git push upstream wiki-manpage:master
-    cd ../..
-    git submodule update --init --recursive
+    git fetch --tags origin && \
+    LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)" && \
+    git checkout "${LATEST_TAG}" && \
+    git submodule update --init --recursive && \
+    make -j$(nproc) && \
+    cd doc/wiki && \
+    (git remote add upstream git@github.com:vgteam/vg.wiki.git || true) && \
+    git fetch upstream && \
+    git checkout upstream/master && \
+    git branch -D wiki-manpage && \
+    git checkout -b wiki-manpage && \
+    (cd ../.. && python3 doc/vgmanmd.py >doc/wiki/vg-manpage.md) && \
+    git add vg-manpage.md && \
+    git commit -m "Update manpage for vg ${LATEST_TAG}" && \
+    git push upstream wiki-manpage:master && \
+    cd ../.. && \
+    git submodule update --init --recursive && \
+    echo "manpage updated successfully"
     ```
 16. [ ] Contact Rose Miyatsu at UCSC by e-mail to promote the release. Send a couple sentences about the milestones reached in the release, a link to the release on Github, and the [vg logo](https://github.com/vgteam/vg/blob/master/doc/figures/vg_logo.png) or any more relevant image available.
     1. [ ] Include these relevant Bluesky handles: [@benedictpaten.bsky.social](https://bsky.app/profile/benedictpaten.bsky.social) [@adamnovak.graphs.vg](https://bsky.app/profile/adamnovak.graphs.vg) [@thinks.lol](https://bsky.app/profile/thinks.lol) [@jltsiren.bsky.social](https://bsky.app/profile/jltsiren.bsky.social) [@xian-chang.bsky.social](https://bsky.app/profile/xian-chang.bsky.social) [@jmonlong.bsky.social](https://bsky.app/profile/jmonlong.bsky.social) and topic emojis: 🧪🧬🖥️
