@@ -6,6 +6,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
+* `vg giraffe --batch-size` option description no longer copied from `--watchdog-timeout`
+
 ## Updated Submodules
 
 ## New Submodules
