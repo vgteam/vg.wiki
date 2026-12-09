@@ -45,14 +45,14 @@ There are several steps in the pipeline. Most steps require either one input GBW
 2. Merge multiple GBWT indexes.
 3. Alter the GBWT index.
 4. Build, augment, or replace the GBWT index with a greedy path cover algorithm.
-5. Build a GBWTGraph.
+5. Build a GBZ graph.
 6. Build an r-index.
 7. Print GBWT metadata.
 8. Extract paths from a GBWT index.
 
 The possible input types for step 1 are: VCF, GFA, GBZ, embedded paths, and alignments in GAM/GAF format.
 
-An input graph for GBWTGraph construction can be provided as a graph (option `-x` / `--xg-name`) or by using GFA or GBZ as the input type. These options are mutually exclusive.
+An input graph for GBZ construction can be provided as a graph (option `-x` / `--xg-name`) or by using GFA or GBZ as the input type. These options are mutually exclusive.
 
 If the pipeline produces an output GBWT, it will be written after step 4.
 
@@ -160,17 +160,18 @@ vg gbwt -o walks.gbwt -G walks.gfa
 vg gbwt -o paths.gbwt --path-regex "(.*)_(.*)_(.*)" --path-fields _SCH -G paths.gfa
 ```
 
-A GFA file can be converted into a GBWT index (and optionally a GBWTGraph; see step 5) with option `-G` / `--gfa-input`. This construction option requires one input arg. The construction will convert W-lines or P-lines into GBWT paths. If both line types are present, the P-lines will be interpreted as generic paths. Generic paths will be stored with sample name `_gbwt_ref` and using the path name as contig name.
+A GFA file can be converted into a GBWT index (or a GBZ graph; see step 5) with option `-G` / `--gfa-input`. This construction option requires one input arg. The construction will convert W-lines or P-lines into GBWT paths. If both line types are present, the P-lines will be interpreted as generic paths. Generic paths will be stored with sample name `_gbwt_ref` and using the path name as contig name.
 
 If GFA header contains an `RS` tag (e.g. `RS:Z:GRCh38 CHM13`), vg will consider the paths corresponding to the listed samples reference paths. See [[File Formats]] for further information.
 
-When a GBWTGraph is converted into another graph type with `vg convert`, all paths are included by default. Haplotype paths can be excluded with option `--drop-haplotypes`.
+When a GBZ graph is converted into another graph type with `vg convert`, all paths are included by default. Haplotype paths can be excluded with option `--drop-haplotypes`.
 
 GFA parsing will automatically select an appropriate buffer size for GBWT construction. This can be overridden by setting `--buffer-size` manually.
 
 ### GFA parsing options
 
 * `--max-node N`: Chop segments longer than `N` bp (default 1024, use 0 to disable).
+* `--ext-fasta FILE`: Read external sequences from FASTA file `FILE`. Used for building GBZ version 4 with deduplicated sequences. Disables `--max-node`. See **PLACEHOLDER** for further details.
 * `--path-regex X`: Parse metadata from path names using regex `X` (default `.*`).
 * `--path-fields X`: Map regex submatches to these fields (default `S`).
 * `--translation FILE`: Write the segment to node translation table to `FILE`. A translation table is generated if the segments have string names or if they have to be chopped into multiple nodes.
@@ -203,7 +204,7 @@ GBWT construction from GFA starts by partitioning the graph into weakly connecte
 vg gbwt -o graph.gbwt -Z graph.gbz
 ```
 
-The GBWT index in a GBZ file can be extracted with option `-Z` / `--gbz-input`. This construction option requires one input arg. See step 5 for extracting the GBWTGraph as well.
+The GBWT index in a GBZ file can be extracted with option `-Z` / `--gbz-input`. This construction option requires one input arg. See step 5 for writing the modified GBZ graph.
 
 The segment to node translation table can also be extracted with option `--translation FILE`.
 
@@ -231,7 +232,7 @@ Construction from GAF/GAM input requires an input graph (`-x` / `--xg-name`).
 vg gbwt -x graph.xg -o alignments.gbwt -A aln1.gaf aln2.gaf
 ```
 
-The paths corresponding to alignments can be converted to paths and stored in a GBWT index with option `-A`/ `--alignment-input`. Multiple alignment files can be given as input args, but they will be processed sequentially. The default input format is GAF. Alignment files in the GAM format used by older versions of VG can be indexed with option `--gam-format`.
+The paths corresponding to alignments can be converted to paths and stored in a GBWT index with option `-A`/ `--alignment-input`. Multiple alignment files can be given as input args, but they will be processed sequentially. The default input format is GAF. Alignment files in the GAM format can be indexed with option `--gam-format`.
 
 This option can be parallelized using option `--num-jobs`. The behavior is different from other GBWT construction options. With other inputs, the total number of jobs depends on the weakly connected components in the graph, and `--num-jobs` specifies how many jobs will be run in paralllel. With alignment input, `--num-jobs` has two effects:
 
@@ -445,6 +446,16 @@ vg gbwt -x graph.xg -g sampled.gbz -l haplotypes.gbwt
 vg gbwt -g graph.gbz -G graph.gfa
 ```
 
+### GBZ construction from GFA input with deduplicated sequences
+
+**Example:**
+```
+# Build a GBZ graph from GFA input, with some sequences stored externally.
+vg gbwt -g graph.gbz --ext-fasta superstrings.fa --gbz-version 4 -G graph.gfa
+```
+
+This example requires vg **version 1.80.0**.
+
 ### Building a Useful GBZ
 
 Many times, you will want a single do-everything GBZ file, which contains haplotypes from a set of samples, as well as the generic or reference paths from a base graph. In order to accomplish this, you need to make two separate GBWT files, one for the haplotypes and one for the graph's paths, and then combine them together before building the GBZ.
@@ -487,7 +498,7 @@ vg gbwt --subgraph-of supergraph-output.gbz  -Z subgraph-input.gbz -g subgraph-o
 
 ### GBZ versions
 
-GBZ versions 2 and 3 improve compression over the original file format. VG can read GBZ version 2 since vg **version 1.72.0** and GBZ version 3 since vg **version 1.77.0**. Default GBZ output is version 1 before vg **version 1.72.0** and version 2 since it.
+GBZ versions 2 and 3 improve compression over the original file format. GBZ version 4 reduces the size of in-memory graphs with repetitive sequence content (such as unaligned centromeres), assuming that the sequences have been deduplicated. VG can read GBZ version 2 since vg **version 1.72.0**, GBZ version 3 since vg **version 1.77.0**, and GBZ version 4 since vg **version 1.80.0**. Default GBZ output is version 1 before vg **version 1.72.0** and version 2 since it.
 
 VG **version 1.74.0** introduced option `--gbz-v1` for writing GBZ version 1. VG **version 1.77.0** deprecated it and replaced it with option `--gbz-version` for specifying the desired version.
 
