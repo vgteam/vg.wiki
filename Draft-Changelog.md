@@ -9,6 +9,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe --batch-size` option description no longer copied from `--watchdog-timeout`
 * `gssw` is now compiled with `-fno-strict-aliasing` to prevent gcc-15+ from saving broken DP matrix values
 * vg giraffe now uses stable sorts when ordering minimizers and filtering gapless extensions, so ties are resolved the same way across platforms
+* vg now includes instructions for Anthropic Claude Ship Code Review.
+* vg now includes more admonishments asking that automated pull requests be good and follow the PR template.
 
 ## Updated Submodules
 
