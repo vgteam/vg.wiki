@@ -171,7 +171,7 @@ GFA parsing will automatically select an appropriate buffer size for GBWT constr
 ### GFA parsing options
 
 * `--max-node N`: Chop segments longer than `N` bp (default 1024, use 0 to disable).
-* `--ext-fasta FILE`: Read external sequences from FASTA file `FILE`. Used for building GBZ version 4 with deduplicated sequences. Disables `--max-node`. See **PLACEHOLDER** for further details.
+* `--ext-fasta FILE`: Read external sequences from FASTA file `FILE`. Used for building GBZ version 4 with deduplicated sequences. Disables `--max-node`. See [Sequence deduplication in GBZ version 4](https://github.com/vgteam/vg/wiki/Sequence-deduplication-in-GBZ-version-4) for further details.
 * `--path-regex X`: Parse metadata from path names using regex `X` (default `.*`).
 * `--path-fields X`: Map regex submatches to these fields (default `S`).
 * `--translation FILE`: Write the segment to node translation table to `FILE`. A translation table is generated if the segments have string names or if they have to be chopped into multiple nodes.
