@@ -11,6 +11,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg giraffe now uses stable sorts when ordering minimizers and filtering gapless extensions, so ties are resolved the same way across platforms
 * vg now includes instructions for Anthropic Claude Ship Code Review.
 * vg now includes more admonishments asking that automated pull requests be good and follow the PR template.
+* Supports GBZ version 4 with deduplicated sequences. Default GBZ version is still 2.
+* Multithreaded GFA path writing when using the vg algorithm.
+* `vg dedup` uses less memory.
 
 ## Updated Submodules
 
