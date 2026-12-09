@@ -7,6 +7,8 @@ When you do a release, copy the changelog from this page and clear it out.
 # Changes For Next Release
 
 * `vg giraffe --batch-size` option description no longer copied from `--watchdog-timeout`
+* `gssw` is now compiled with `-fno-strict-aliasing` to prevent gcc-15+ from saving broken DP matrix values
+* vg giraffe now uses stable sorts when ordering minimizers and filtering gapless extensions, so ties are resolved the same way across platforms
 
 ## Updated Submodules
 
