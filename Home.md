@@ -44,6 +44,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Troubleshooting]]
 * [[Giraffe best practices]]
 * [[Building and manipulating GBWTs with vg gbwt|VG GBWT Subcommand]]
+* [[Sequence deduplication in GBZ version 4]]
 * [[Our internal Protobuf data model|Data Model]]
 * [GRef](https://github.com/vgteam/vg/wiki/Graph-Coordinates-(gRef))
 * [RDF](https://github.com/vgteam/vg/wiki/RDF%3A-for-VG)
