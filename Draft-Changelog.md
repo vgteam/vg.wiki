@@ -14,6 +14,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Supports GBZ version 4 with deduplicated sequences. Default GBZ version is still 2.
 * Multithreaded GFA path writing when using the vg algorithm.
 * `vg dedup` uses less memory.
+* `vg mod --collapse-affixes` option added. It does GFAffix natively on vg graphs (saving expensive GFA roundtrip)
 
 ## Updated Submodules
 
