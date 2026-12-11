@@ -15,6 +15,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * Multithreaded GFA path writing when using the vg algorithm.
 * `vg dedup` uses less memory.
 * `vg mod --collapse-affixes` option added. It does GFAffix natively on vg graphs (saving expensive GFA roundtrip)
+* `vg clip` carries graph reference paths (`gref_`, from `vg paths -u`) through clipping without letting them change what is clipped
+* `vg paths -u --exclude-sample` keeps a sample's paths out of the graph reference cover
+* `vg surject` and `vg giraffe` no longer pick `gref_` paths as BAM targets when no reference is named
 * Fix some bugs in `vg depth`
 
 ## Updated Submodules
