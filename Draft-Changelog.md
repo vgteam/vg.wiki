@@ -15,6 +15,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Multithreaded GFA path writing when using the vg algorithm.
 * `vg dedup` uses less memory.
 * `vg mod --collapse-affixes` option added. It does GFAffix natively on vg graphs (saving expensive GFA roundtrip)
+* Fix some bugs in `vg depth`
 
 ## Updated Submodules
 
