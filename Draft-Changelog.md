@@ -22,6 +22,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg now uses the `libbdsg` CMake-based build
 * vg now uses a `libbdsg` with internal function inlining
 * vg should now use static rather than dynamic `libhandlegraph`.
+* Short-read `vg giraffe` should no longer cluster seeds when they are at similar offsets in different components of the same chain
+* Chain clustering should no longer repeatedly load chain values into snarls
 
 ## Updated Submodules
 
