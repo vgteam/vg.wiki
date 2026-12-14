@@ -19,6 +19,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg paths -u --exclude-sample` keeps a sample's paths out of the graph reference cover
 * `vg surject` and `vg giraffe` no longer pick `gref_` paths as BAM targets when no reference is named
 * Fix some bugs in `vg depth`
+* vg now uses the `libbdsg` CMake-based build
+* vg now uses a `libbdsg` with internal function inlining
+* vg should now use static rather than dynamic `libhandlegraph`.
 
 ## Updated Submodules
 
