@@ -28,6 +28,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg now uses a default distance indexing snarl size limit of 500, not 50,000.
 * `vg clip` and other commands that remove many paths at once are faster
 * `vg paths -n` is much faster on graphs with many paths
+* `vg depth` path coverage is much faster on graphs with many paths
 
 ## Updated Submodules
 
