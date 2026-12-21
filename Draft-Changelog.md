@@ -26,6 +26,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Chain clustering should no longer repeatedly load chain values into snarls
 * `vg giraffe` paired-end mapping breaks ties within each read using an RNG seeded from that read alone, so a read's tie-breaking no longer depends on its mate
 * vg now uses a default distance indexing snarl size limit of 500, not 50,000.
+* `vg clip` and other commands that remove many paths at once are faster
 
 ## Updated Submodules
 
