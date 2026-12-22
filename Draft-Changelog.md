@@ -32,6 +32,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg clip -D N` now finds long joins along the paths (two consecutive anchored steps `N` bp or more apart on the reference) and by default cuts only the ones a single haplotype makes, instead of every long edge near the reference. It is much faster on big graphs. New options include `--span-only`, `--protect-prefix`, `--gap-span` and `--join-table`. `-c` is ignored with `-D`.
 * `vg deconstruct` is much faster on sites where most haplotypes differ
 * `vg deconstruct` parses each path name once, not at every site, which saves hours of CPU time on graphs with thousands of haplotypes
+* `vg deconstruct` needs much less memory on big graphs
 
 ## Updated Submodules
 
