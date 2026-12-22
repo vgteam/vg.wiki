@@ -29,6 +29,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg clip` and other commands that remove many paths at once are faster
 * `vg paths -n` is much faster on graphs with many paths
 * `vg depth` path coverage is much faster on graphs with many paths
+* `vg clip -D N` now finds long joins along the paths (two consecutive anchored steps `N` bp or more apart on the reference) and by default cuts only the ones a single haplotype makes, instead of every long edge near the reference. It is much faster on big graphs. New options include `--span-only`, `--protect-prefix`, `--gap-span` and `--join-table`. `-c` is ignored with `-D`.
 
 ## Updated Submodules
 
